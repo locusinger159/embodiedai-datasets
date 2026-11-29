@@ -537,5 +537,42 @@
       "venue": null
     },
     "changelog": []
+  },
+  {
+    "id": "unilab",
+    "name": "UniLab",
+    "institution": "Tsinghua AIR DISCOVER Lab",
+    "toolType": "训练框架",
+    "type": "open",
+    "openness": "open",
+    "license": "Unspecified",
+    "links": {
+      "site": "https://unilabsim.github.io",
+      "paper": "https://arxiv.org/abs/2605.30313",
+      "github": "https://github.com/unilabsim"
+    },
+    "modality": [
+      "仿真状态"
+    ],
+    "tags": [
+      "强化学习",
+      "人形",
+      "四足",
+      "MuJoCo"
+    ],
+    "description": "**UniLab** 是清华 AIR DISCOVER Lab 联合上交、上海创智学院等推出的机器人强化学习训练架构，打破\"GPU 包揽全部\"范式，采用 **CPU 高效仿真 + GPU 策略训练**的异构高吞吐底座。\n\n通过后端原生批量环境执行（MuJoCoUni CPU 批量 MuJoCo 运行时 + MotrixSim 后端），实现分钟级人形/四足运控训练；不绑定 CUDA，Mac 也可本地高效调训。覆盖四足/人形行走与高动态动作跟踪（g1flip、dance 等）。",
+    "notes": "Heterogeneous CPU-sim + GPU-training architecture; minute-level humanoid RL; CUDA-free, Mac-capable; MuJoCoUni + MotrixSim backends.",
+    "scale": "分钟级人形/四足运控训练",
+    "dataFormat": "MuJoCo / MotrixSim",
+    "citation": {
+      "year": 2026,
+      "venue": "arXiv"
+    },
+    "changelog": [
+      {
+        "date": "2026",
+        "text": "arXiv 2605.30313 发布，文档 v1.5.11"
+      }
+    ]
   }
 ]

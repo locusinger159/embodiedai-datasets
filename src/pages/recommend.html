@@ -244,6 +244,7 @@ function recommend(){
       +'</div>'
       +(r.reasons.length?'<div class="rec-reasons">'+r.reasons.map(function(w){return '<span class="rec-reason '+w.cls+'">'+w.text+'</span>'}).join('')+'</div>':'')
       +(r.d.notes?'<div class="rec-result-desc">'+escHtml(r.d.notes)+'</div>':'')
+      +(r.d.usage&&r.d.usage.load?'<details class="rec-recipe"><summary>'+((document.documentElement.lang||'zh').indexOf('en')===0?'Training recipe':'训练配方')+'</summary><pre>'+escHtml(r.d.usage.load)+'</pre>'+(r.d.usage.deps?'<div class="rec-recipe-deps">'+((document.documentElement.lang||'zh').indexOf('en')===0?'Dependencies: ':'依赖：')+escHtml([].concat(r.d.usage.deps).join(', '))+'</div>':'')+(r.d.dataFormat?'<div class="rec-recipe-deps">'+((document.documentElement.lang||'zh').indexOf('en')===0?'Format: ':'格式：')+escHtml(r.d.dataFormat)+'</div>':'')+'</details>':'')
       +'<div class="rec-result-footer">'
       +'<span class="type-badge '+(r.d.type==='open'?'type-open':'type-partial')+'">'+escHtml(tL[r.d.type]||r.d.type)+'</span>'
       +(r.d.robotType||[]).slice(0,3).map(function(rt){return '<span class="data-tag">'+escHtml(rL[rt]||rt)+'</span>'}).join('')

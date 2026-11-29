@@ -22,6 +22,18 @@ const searchWidgetPath = 'src/partials/search-widget.html';
 if (fs.existsSync(searchWidgetPath)) {
   searchWidget = fs.readFileSync(searchWidgetPath, 'utf8');
 }
+// Optional analytics snippet (docs/analytics.html) — injected into <head> when present.
+// Recommended: Umami Cloud free tier or Baidu Tongji (privacy-friendly, free).
+let analyticsSnippet = '';
+if (fs.existsSync('docs/analytics.html')) {
+  analyticsSnippet = fs.readFileSync('docs/analytics.html', 'utf8').trim();
+}
+// Optional newsletter form embed (docs/newsletter-form.html) — replaces the
+// default mailto/RSS subscribe box on /newsletter/ when present.
+let newsletterForm = '';
+if (fs.existsSync('docs/newsletter-form.html')) {
+  newsletterForm = fs.readFileSync('docs/newsletter-form.html', 'utf8').trim();
+}
 
 // ── Shared stylesheet ─────────────────────────────────────
 // Extract inline <style> blocks (head + search widget) into one cacheable
@@ -87,14 +99,18 @@ const UI = {
     sceneLabels: { real: '真机', sim: '仿真', general: '通用' },
     vlaLabels: {
       pi0: 'π0 (Physical Intelligence)',
+      pi05: 'π0.5 (Physical Intelligence)',
       openvla: 'OpenVLA (Stanford/Berkeley)',
-      gr00t: 'GR00T N1 (NVIDIA)',
+      gr00t: 'GR00T 1.7 (NVIDIA)',
       octo: 'Octo (UC Berkeley)',
       'rt-2': 'RT-2/RT-1-X (Google DeepMind)',
       'rdt-1b': 'RDT-1B (Tsinghua)',
       act: 'ACT/ALOHA (Stanford/TRI)',
+      lingbot: 'LingBot-VLA (Robbyant)',
+      'wall-oss': 'WALL-OSS (X Square Robot)',
+      'qwen-robot': 'Qwen-Robot Manip (Alibaba)',
     },
-    vlaShortLabels: { pi0: 'π0', openvla: 'OpenVLA', gr00t: 'GR00T N1', octo: 'Octo', 'rt-2': 'RT-2', 'rdt-1b': 'RDT-1B', act: 'ACT' },
+    vlaShortLabels: { pi0: 'π0', pi05: 'π0.5', openvla: 'OpenVLA', gr00t: 'GR00T 1.7', octo: 'Octo', 'rt-2': 'RT-2', 'rdt-1b': 'RDT-1B', act: 'ACT', lingbot: 'LingBot-VLA', 'wall-oss': 'WALL-OSS', 'qwen-robot': 'Qwen-Robot' },
   },
   en: {
     siteTitle: 'Superdata RobotAI — Robotics Dataset Navigator',
@@ -108,14 +124,18 @@ const UI = {
     sceneLabels: { real: 'Real', sim: 'Simulation', general: 'General' },
     vlaLabels: {
       pi0: 'π0 (Physical Intelligence)',
+      pi05: 'π0.5 (Physical Intelligence)',
       openvla: 'OpenVLA (Stanford/Berkeley)',
-      gr00t: 'GR00T N1 (NVIDIA)',
+      gr00t: 'GR00T 1.7 (NVIDIA)',
       octo: 'Octo (UC Berkeley)',
       'rt-2': 'RT-2/RT-1-X (Google DeepMind)',
       'rdt-1b': 'RDT-1B (Tsinghua)',
       act: 'ACT/ALOHA (Stanford/TRI)',
+      lingbot: 'LingBot-VLA (Robbyant)',
+      'wall-oss': 'WALL-OSS (X Square Robot)',
+      'qwen-robot': 'Qwen-Robot Manip (Alibaba)',
     },
-    vlaShortLabels: { pi0: 'π0', openvla: 'OpenVLA', gr00t: 'GR00T N1', octo: 'Octo', 'rt-2': 'RT-2', 'rdt-1b': 'RDT-1B', act: 'ACT' },
+    vlaShortLabels: { pi0: 'π0', pi05: 'π0.5', openvla: 'OpenVLA', gr00t: 'GR00T 1.7', octo: 'Octo', 'rt-2': 'RT-2', 'rdt-1b': 'RDT-1B', act: 'ACT', lingbot: 'LingBot-VLA', 'wall-oss': 'WALL-OSS', 'qwen-robot': 'Qwen-Robot' },
   }
 };
 
@@ -193,12 +213,13 @@ function buildAll(lang) {
       .replace('{{NAV_TOOLS}}', page === 'tools' ? 'active' : '')
       .replace('{{NAV_SUBMIT}}', page === 'submit' ? 'active' : '')
       .replace('{{NAV_BLOG}}', page === 'blog' ? 'active' : '')
+      .replace('{{NAV_NEWSLETTER}}', page === 'newsletter' ? 'active' : '')
       .replace('{{NAV_RECOMMEND}}', page === 'recommend' ? 'active' : '');
   }
 
   function buildPage(templateFile, replacements) {
     let html = fs.readFileSync(templateFile, 'utf8');
-    const headWithMeta = headHtml.replace('{{META}}', replacements.meta || '');
+    const headWithMeta = headHtml.replace('{{META}}', (replacements.meta || '') + (analyticsSnippet ? '\n' + analyticsSnippet : ''));
     html = html.replace('{{HEAD}}', headWithMeta);
     html = html.replace('{{NAVBAR}}', replacements.nav || navPartial);
     html = html.replace('{{FOOTER}}', footerPartial);
@@ -210,7 +231,7 @@ function buildAll(lang) {
       // Templates use zh-rooted internal links; move content links under /en/.
       // Navbar/footer already use /en/ links, so they are left untouched.
       html = html.replace('<html lang="zh-CN">', '<html lang="en">');
-      html = html.replace(/(href=|location\.href=)(["'])\/(datasets|standards|tools|benchmarks|blog|submit|recommend|formats|standard-proposal)\//g, '$1$2/en/$3/');
+      html = html.replace(/(href=|location\.href=)(["'])\/(datasets|standards|tools|benchmarks|blog|submit|recommend|formats|standard-proposal|newsletter)\//g, '$1$2/en/$3/');
     }
     // Inject search widget before </body> if available
     if (searchWidget) {
@@ -293,6 +314,28 @@ function buildAll(lang) {
       html += '</div>';
     }
     return html;
+  }
+
+  function buildQualityScore(d) {
+    const b = d.qualityScoreBreakdown;
+    if (!b || d.qualityScore == null) return '';
+    const dims = [
+      ['scale', isEn ? 'Scale' : '数据规模', 25],
+      ['diversity', isEn ? 'Diversity' : '多样性', 20],
+      ['annotation', isEn ? 'Annotation' : '标注质量', 20],
+      ['documentation', isEn ? 'Documentation' : '文档完整度', 15],
+      ['openness', isEn ? 'Openness' : '开放性', 10],
+      ['community', isEn ? 'Community' : '社区活跃度', 10]
+    ];
+    const basis = d.qualityScoreBasis || {};
+    const rows = dims.map(([k, label, max]) => {
+      const pts = b[k] || 0;
+      const pct = Math.round(pts / max * 100);
+      const pending = k === 'community';
+      const title = basis[k] ? ` title="${esc(basis[k])}"` : '';
+      return `<div class="qs-row"${title}><span class="qs-label">${label}</span><div class="qs-track"><div class="qs-fill${pending ? ' pending' : ''}" style="width:${pct}%"></div></div><span class="qs-val">${pending ? (isEn ? 'pending' : '待采集') : pts + '/' + max}</span></div>`;
+    }).join('');
+    return `<div class="section-block quality-score-block"><h2>${isEn ? 'Quality Score' : '数据质量评分'}</h2><div class="quality-score-card"><div class="qs-total"><span class="qs-num">${d.qualityScore}</span><span class="qs-max">/100</span></div><div class="qs-bars">${rows}</div><p class="qs-note">${isEn ? 'Auto-computed from public metadata; community activity pending. Hover each dimension for its basis.' : '基于公开元数据自动计算，社区活跃度待采集；悬停各维度可查看得分依据。'}</p></div></div>`;
   }
 
   function buildDetailPage(ds) {
@@ -477,6 +520,7 @@ function buildAll(lang) {
     return buildPage('src/pages/dataset-detail.html', {
       meta: `<title>${esc(ds.name)} | Superdata RobotAI</title><meta name="description" content="${esc((ds.notes || ds.description || '').substring(0, 160))}">` + jsonLd(dsLd),
       nav: getActiveNav('datasets'),
+      QUALITY_SCORE: buildQualityScore(ds),
       NAME: esc(ds.name),
       TYPE_LABEL: typeLabel[ds.type] || ds.type,
       TYPE_CLASS: typeClass[ds.type] || '',
@@ -764,6 +808,7 @@ function buildAll(lang) {
   sortYear: isEn ? 'Time ↓' : '时间排序 ↓',
   sortName: isEn ? 'Name' : '名称排序',
   sortOrg: isEn ? 'Institution' : '机构排序',
+  sortQuality: isEn ? 'Quality ↓' : '质量分 ↓',
   clearFilters: isEn ? 'Clear' : '清除筛选',
   compareTextPrefix: isEn ? 'Selected ' : '已选择 ',
   compareTextSuffix: isEn ? ' datasets' : ' 个数据集',
@@ -1208,6 +1253,7 @@ function buildAll(lang) {
       BLOG_CARDS: blogListCards,
       BLOG_PAGE_TITLE: isEn ? 'Technical Blog' : '技术博客',
       BLOG_PAGE_SUBTITLE: isEn ? 'Deep dives into embodied AI datasets, data standards, and industry trends' : '深入分析具身智能数据集、数据标准与行业趋势',
+      BLOG_NEWSLETTER: isEn ? 'Newsletter' : '订阅周报',
     }));
 
     // Blog detail pages
@@ -1247,6 +1293,48 @@ function buildAll(lang) {
       const rss = '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n<channel>\n  <title>Superdata RobotAI Blog</title>\n  <link>https://superdata-robotai.com/blog/</link>\n  <description>具身智能数据集技术博客</description>\n  <language>zh-CN</language>\n' + rssItems + '\n</channel>\n</rss>';
       fs.writeFileSync('dist/rss.xml', rss);
     }
+  }
+
+  // ── Newsletter ──────────────────────────────────────────
+  {
+    const nlDir = outDir + '/newsletter';
+    fs.mkdirSync(nlDir, { recursive: true });
+    const prefix = isEn ? '/en' : '';
+    const blogArchive = blogPosts.map(p => {
+      const title = isEn ? (p.titleEn || p.title) : p.title;
+      return '<article class="blog-card"><a href="' + prefix + '/blog/' + esc(p.id) + '/" class="blog-card-link"><h2 class="blog-card-title">' + esc(title) + '</h2><time class="blog-card-date">' + esc(p.date) + '</time></a></article>';
+    }).join('');
+    const updates = [];
+    for (const d of dataDatasets) {
+      for (const c of (d.changelog || [])) updates.push({ date: c.date, text: c.text, id: d.id, name: d.name });
+    }
+    updates.sort((a, b) => b.date.localeCompare(a.date));
+    const updatesHtml = updates.slice(0, 30).map(u =>
+      '<div class="changelog-item"><div class="changelog-date">' + esc(u.date) + '</div><div class="changelog-text"><a href="' + prefix + '/datasets/' + esc(u.id) + '/">' + esc(u.name) + '</a> · ' + esc(u.text) + '</div></div>'
+    ).join('');
+    const mailto = 'mailto:embodisets@163.com?subject=' + encodeURIComponent(isEn ? 'Subscribe to Superdata Weekly' : '订阅 Superdata 周报') + '&body=' + encodeURIComponent(isEn ? 'Hi, I would like to subscribe to the Superdata RobotAI weekly newsletter.' : '你好，我希望订阅 Superdata RobotAI 周报。');
+    const subscribeHtml = newsletterForm || (
+      '<div class="newsletter-subscribe">' +
+      '<a class="btn btn-primary" href="' + mailto + '">' + (isEn ? 'Subscribe by email' : '邮件订阅') + '</a>' +
+      '<a class="btn btn-ghost" href="/rss.xml">RSS</a>' +
+      '<a class="btn btn-ghost" href="https://github.com/locusinger159/embodiedai-datasets" target="_blank" rel="noopener">GitHub Watch</a>' +
+      '</div>' +
+      '<p class="newsletter-hint">' + (isEn
+        ? 'Email "subscribe" to embodisets@163.com to join; reply "unsubscribe" to leave. A non-profit project: no ads, no paid content.'
+        : '发送「订阅」至 embodisets@163.com 即可加入；回复「退订」随时离开。纯公益项目：无广告、无付费内容。') + '</p>'
+    );
+    fs.writeFileSync(nlDir + '/index.html', buildPage('src/pages/newsletter.html', {
+      meta: '<title>' + (isEn ? 'Newsletter' : '订阅周报') + ' | Superdata RobotAI</title><meta name="description" content="' + (isEn ? 'Weekly digest of new embodied AI datasets, catalog updates and deep-dive articles. Non-profit, no ads.' : '每周一封：新收录具身智能数据集、条目更新与深度文章。纯公益，无广告。') + '">',
+      nav: getActiveNav('newsletter'),
+      NEWSLETTER_TITLE: isEn ? 'Newsletter' : '订阅周报',
+      NEWSLETTER_SUBTITLE: isEn ? 'One email a week: new datasets, catalog updates, and deep-dive articles. Non-profit, no ads, unsubscribe anytime.' : '每周一封，只发干货：新收录数据集、条目更新与行业深度文章。纯公益，无广告，随时可退。',
+      SUBSCRIBE_HTML: subscribeHtml,
+      ARCHIVE_BLOG_TITLE: isEn ? 'Deep-dive archive' : '深度文章存档',
+      ARCHIVE_BLOG: blogArchive,
+      ARCHIVE_UPDATES_TITLE: isEn ? 'Catalog update feed' : '数据更新动态',
+      ARCHIVE_UPDATES: updatesHtml,
+      NEWSLETTER_NOTE: isEn ? 'The archive is generated automatically from the blog and dataset changelogs. Weekly drafts are produced by scripts/newsletter-draft.cjs and published after human review.' : '存档由博客与数据集 changelog 自动生成；周报草稿由 scripts/newsletter-draft.cjs 生成，经人工审核后发布。',
+    }));
   }
 
   // ── Format panorama ──────────────────────────────────────
@@ -1444,7 +1532,7 @@ function buildAll(lang) {
 }
 
 // ── Clean dist ───────────────────────────────────────────
-fs.rmSync('dist', { recursive: true, force: true });
+fs.rmSync('dist', { recursive: true, force: true, maxRetries: 8, retryDelay: 250 });
 fs.mkdirSync('dist', { recursive: true });
 
 // Shared stylesheet (extracted from head + search widget partials)

@@ -8,31 +8,34 @@
 
 专注收录全球具身智能、人形机器人、机械臂、移动机器人数据集情报。只做信息汇总与申请导航，助力算法研发。
 
-- 📊 收录 **148** 个数据集
-- 📐 收录 **38** 个数据标准与评测基准
+- 📊 收录 **157** 个数据集
+- 📐 收录 **41** 个数据标准与评测基准
 - 🏆 **10 个 Benchmark 排行榜**（LIBERO / CALVIN / Meta-World / VLABench / RoboTwin / EmbodiedBench / LIBERO-Plus / RoboChallenge / BEHAVIOR-1K / GM-100），335 条模型排行数据
 - 🧠 **AI 论文知识库** — 152 篇学术论文全文嵌入，AI 助手可回答方法论级问题
-- 🔧 收录 **18** 个工具与平台
+- 🔧 收录 **19** 个工具与平台
 - 🤖 覆盖 **6** 大机器人类型：人形机器人、机械臂、移动机器人、四足机器人、触觉传感、灵巧手
-- 🎯 覆盖 **12** 种任务类型：操作、家居、装配、交互、抓取、动作捕捉、运动控制、导航、物体交互、人机交互、康养护理、人类操作
+- 🎯 覆盖 **13** 种任务类型：操作、家居、装配、交互、抓取、动作捕捉、运动控制、导航、物体交互、人机交互、康养护理、人类操作、语言推理
 - 🏷️ 热门标签：世界模型、RLDS、遥操作、VLA、大规模、可供性 等
-- 🏛️ 数据来自 **116** 个全球顶级研究机构
+- 🏛️ 数据来自 **124** 个全球顶级研究机构
 
 ## 功能特性
 
 - **AI 语义搜索** — 全站右下角 🔍 浮动搜索，自然语言输入，百炼 text-embedding-v4（2048 维）+ 关键词加权混合检索
-- **反向推荐** — 🎯 6 步配置向导（任务→机器人→模态→场景→VLA→获取），加权打分推荐 Top 8，6 个快捷预设
-- **VLA 框架兼容性** — 标注 7 大 VLA 框架（π0、OpenVLA、GR00T N1、Octo、RT-2、RDT-1B、ACT），数据集详情页和列表页直观展示
+- **反向推荐** — 🎯 6 步配置向导（任务→机器人→模态→场景→VLA→获取），加权打分推荐 Top 8，6 个快捷预设，结果附训练配方（usage.load + 依赖 + 格式）
+- **VLA 框架兼容性** — 标注 11 大 VLA 框架（π0、π0.5、OpenVLA、GR00T 1.7、LingBot-VLA、WALL-OSS、Qwen-Robot、Octo、RT-2、RDT-1B、ACT），数据集详情页和列表页直观展示
+- **五维质量评分** — 规模/多样性/标注质量/文档完整度/开放性自动评分（社区维度待采集），详情页评分卡附得分依据，列表页支持质量分排序
 - **Benchmark 排行榜** — 🏆 10 个标准 benchmark 独立排行榜，335 条模型排行数据可溯源，支持模型排名和训练集排名双模式
 - **论文知识库** — 🧠 152 篇学术论文全文嵌入 AI 助手，回答方法论、实验设计、技术细节等深度问题
 - **数据集详情页** — 每个数据集独立页面，含信息卡片、VLA 兼容性、Benchmark 评测、Schema 图、传感器规格、BibTeX 引用、相关推荐
 - **数据集对比** — 多选横向对比（最多 4 个），高亮差异字段
 - **侧边栏筛选** — 280px 左侧筛选面板（机器人类型/任务/开放程度/热门标签），右侧列表展示，桌面端含 VLA 兼容列
-- **数据标准页** — 38 个行业标准/评测基准，每条含 RFC 2119 规范性要求（MUST/SHOULD/MAY），表格/卡片双视图
-- **工具/平台** — 18 个仿真平台、物理引擎、训练框架、可视化工具，侧边栏按工具类型筛选
-- **技术博客** — 8 篇深度文章：AstraBrain-WBC 小脑 GPT 模型 / Qwen-Robot 矩阵解析 / 7 天 VLA 实战 / AI 搜索实践 / GR-1 测评 / UniACT 解析 / 具身智能落地三支柱方法论，RSS 订阅
+- **数据标准页** — 41 个行业标准/评测基准，每条含 RFC 2119 规范性要求（MUST/SHOULD/MAY），表格/卡片双视图
+- **工具/平台** — 19 个仿真平台、物理引擎、训练框架、可视化工具，侧边栏按工具类型筛选
+- **技术博客** — 11 篇深度文章：2026 下半年行业变局 / VLA 生命周期综述解读 / 数据采集工业化 / AstraBrain-WBC 小脑 GPT 模型 / Qwen-Robot 矩阵解析 / 7 天 VLA 实战 / AI 搜索实践 / GR-1 测评 / UniACT 解析 / 具身智能落地三支柱方法论，RSS 订阅
+- **订阅周报** — `/newsletter/` 订阅入口（邮件 + RSS + GitHub Watch）与自动存档（博客 + 数据更新动态）；`scripts/newsletter-draft.cjs` 生成周报草稿，人工审核后发布
 - **英文站** — 全站英文版（`/en/`），中/EN 一键切换
 - **评论区** — 基于 giscus + GitHub Discussions
+- **可持续维护** — `docs/MAINTENANCE.md` SOP + `scripts/audit.cjs` 陈旧度巡检 + 月度 CI 自动巡检 Issue；可选统计埋点（`docs/analytics.html` 注入）
 
 ## 项目结构
 
@@ -55,14 +58,16 @@ embodiedai-datasets/
 │       ├── submit.html            #   提交页
 │       ├── blog.html / blog-detail.html
 │       ├── formats.html           #   格式全景图
+│       ├── newsletter.html        #   订阅周报
 │       └── standard-proposal.html #   标准草案
-├── docs/data/                          # JSON 数据（从 SQLite 自动导出）
-│   ├── datasets.json / datasets.en.json       # 148 个数据集
-│   ├── standards.json / standards.en.json     # 38 个标准
-│   ├── tools.json / tools.en.json             # 18 个工具
+├── docs/data/                          # JSON 数据（编辑入口，migrate 同步至 SQLite）
+│   ├── datasets.json / datasets.en.json       # 157 个数据集
+│   ├── standards.json / standards.en.json     # 41 个标准
+│   ├── tools.json / tools.en.json             # 19 个工具
 │   └── blog.json                              # 博客文章
+├── docs/MAINTENANCE.md                 # 维护 SOP（编辑流程/节奏/防虚构纪律）
 ├── data/
-│   └── embodiedai.db                    # ★ SQLite 数据库（唯一数据源）
+│   └── embodiedai.db                    # SQLite 数据库（由 JSON 回灌同步）
 ├── scripts/
 │   ├── embed.cjs                 #   嵌入生成脚本（百炼 text-embedding-v4）
 │   ├── embed-papers.cjs          #   论文嵌入生成
@@ -72,7 +77,13 @@ embodiedai-datasets/
 │   ├── normalize.cjs             #   数据规范性清洗
 │   ├── migrate.cjs               #   JSON → SQLite 迁移
 │   ├── export.cjs                #   SQLite → JSON 导出
+│   ├── score.cjs                 #   五维质量评分
+│   ├── audit.cjs                 #   陈旧度/完整度巡检报告
+│   ├── newsletter-draft.cjs      #   周报草稿生成
 │   └── schema.sql                #   数据库 DDL
+├── .github/workflows/
+│   ├── deploy.yml                #   GitHub Pages 部署
+│   └── audit.yml                 #   月度内容巡检（自动开 Issue）
 ├── fc/
 │   ├── index.js                  #   阿里云 FC 搜索后端
 │   ├── package.json
@@ -137,6 +148,21 @@ embodiedai-datasets/
 - 🔀 Pull Request：直接编辑 `docs/data/datasets.json`
 
 ## 版本记录
+
+### v2.20 (2026-11-29)
+
+- 📊 **数据集 148→157** — 新增 9 条（全部一手来源验证）：EgoSuite-Open100K（光轮 × HF，100k 小时 Ego）、HiFi-UMI-2K（Simple AI，2k 小时 UMI）、EgoInfinity（Rice，web 视频→4D 数据引擎）、RoboCap LiDAR-100（BitRobot × 速腾，CoRL 2026）、RoboCap-10k（10k 小时 11 国）、Quad Imaginarium（四足）、MobileVLA-CoT（北大，四足决策推理）、UniBot-V1 Challenge（宇树 160h）、UnifoLM-R1-Dex1（宇树 R1 双臂）
+- 📐 **标准 38→41** — 新增 RoboUniverse-10K（Einsia，10807 个 Real2Sim 环境）、RoboDojo（仿真-真机统一评测）、LocoMuJoCo（全身控制模仿学习基准，2026 升级版）
+- 🔧 **工具 18→19** — 新增 Unilab（清华 AIR，分钟级人形 RL 训练）；LeRobot 强化「事实格式标准」地位；Isaac GR00T 平台更新至 1.7
+- 🔄 **既有条目更新** — AGIBOT WORLD 第四期具身推理（10-22，首批 150h，九类逻辑推理场景）、RoboMIND 全球下载破 5000 万（10-29）、UnifoLM-WBT 2026-11-24 新版（LeRobot v3 + 三种末端）、GR00T N1 数据集条目更新至 GR00T 1.7 生态
+- 🤖 **VLA 阵容 7→11** — 新增 π0.5 / LingBot-VLA / WALL-OSS / Qwen-Robot；GR00T N1 标签更新为 GR00T 1.7（Apache-2.0 可商用）；筛选 chips / 详情 badge / 反向推荐同步
+- 🧮 **五维质量评分（旗舰功能）** — `scripts/score.cjs` 自动计算规模/多样性/标注/文档/开放性（社区维度透明标注待采集），详情页评分卡 + 列表质量分排序，每个维度附得分依据
+- 🍳 **训练配方** — 反向推荐结果卡新增折叠区：usage.load 代码 + 依赖 + 格式提示
+- 📝 **博客复活（8→11 篇）** — 《2026 下半年具身智能变局：机器人进入「打工期」》《VLA 的下一站：从生命周期综述看「可控性与统一」》《数据采集工业化：人类视频如何变成机器人燃料》，全部外链逐一核实（信通院报告 PDF / 新华网 / arXiv / 官方博客）
+- 🧹 **存量内容体检** — 8 个高风险条目经 HF meta/官方页一手核实后补全修正（红夹爪任务实为相机安装、积木堆叠仓库更名 Dex3、Z1 本体类型修正、G1/Z1 末端与相机配置、UnifoLM-R1-Dex1 五仓库规模、Kine2Go 引用）；G1 双臂抓取仓库 404 失效标记 closed 并移除死链
+- 🔧 **管线修复** — SQLite 回灌同步（db 136→157 与 JSON 一致）；明确 JSON 为编辑入口 → migrate → validate → build 流程；build dist 清理修复 macOS ENOTEMPTY 竞态
+- 📬 **运营基础设施** — `/newsletter/` 订阅页（邮件 + RSS + GitHub Watch，存档自动生成）；`scripts/newsletter-draft.cjs` 周报草稿；`scripts/audit.cjs` 陈旧度巡检；`.github/workflows/audit.yml` 月度 CI 巡检 Issue；`docs/MAINTENANCE.md` 维护 SOP；可选统计埋点（`docs/analytics.html` 存在即注入 head）
+- 🧭 **定位更新** — 战略重心「内容权威 + 轻工具」，保持纯公益；差异化守住「中文深度 + 决策证据 + 可信溯源」（对照 OpenBot.ai / RoboAtlas）
 
 ### v2.19 (2026-11-22)
 
