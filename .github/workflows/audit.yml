@@ -1,0 +1,39 @@
+name: Monthly content audit
+
+on:
+  schedule:
+    - cron: '0 3 1 * *'   # 每月 1 日 03:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Validate data (JSON checks, no network)
+        run: node scripts/validate.cjs
+
+      - name: Run staleness & completeness audit
+        run: node scripts/audit.cjs --out=audit-report.md
+
+      - name: Open or update audit issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TITLE="月度内容巡检 $(date +%Y-%m)"
+          NUM=$(gh issue list --state open --search "月度内容巡检 in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$NUM" ]; then
+            gh issue edit "$NUM" --body-file audit-report.md
+            echo "Updated issue #$NUM"
+          else
+            gh issue create --title "$TITLE" --body-file audit-report.md
+          fi
