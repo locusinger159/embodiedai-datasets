@@ -390,7 +390,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{dasari2019roboset,\n  title={RoboNet: Large-Scale Multi-Robot Learning},\n  author={Dasari, Sudeep and Ebert, Frederik and Tian, Stephen and others},\n  journal={arXiv preprint arXiv:1910.11215},\n  year={2019}\n}",
       "year": 2024,
       "venue": null
     },
@@ -418,7 +418,12 @@
       "episodes": "220K 演示轨迹",
       "annotations": []
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "standards": [
       "oxe-schema",
       "rlds"
@@ -486,7 +491,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{liu2023libero,\n  title={LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning},\n  author={Liu, Bo and Zhu, Yifeng and Gao, Chongkai and others},\n  journal={arXiv preprint arXiv:2306.03310},\n  year={2023}\n}",
       "year": 2024,
       "venue": null
     },
@@ -514,7 +519,12 @@
       "episodes": "130+ 任务，240W+ 帧",
       "annotations": []
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "benchmarks": [
       {
         "benchmarkId": "libero",
@@ -1518,7 +1528,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{yu2019metaworld,\n  title={Meta-World: A Benchmark and Evaluation for Multi-Task and Meta Reinforcement Learning},\n  author={Yu, Tianhe and Quillen, Deirdre and He, Zhanpeng and others},\n  journal={arXiv preprint arXiv:1910.10897},\n  year={2019}\n}",
       "year": 2019,
       "venue": null
     },
@@ -1546,7 +1556,12 @@
       "episodes": "50+ 操纵任务",
       "annotations": []
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "standards": [
       "metaworld"
     ],
@@ -1615,7 +1630,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{james2019rlbench,\n  title={RLBench: The Robot Learning Benchmark & Learning Environment},\n  author={James, Stephen and Ma, Zicong and Arrojo, David Rovick and others},\n  journal={arXiv preprint arXiv:1909.12271},\n  year={2019}\n}",
       "year": 2020,
       "venue": null
     },
@@ -1645,7 +1660,12 @@
       "episodes": "100+ 任务",
       "annotations": []
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "benchmarks": [
       {
         "benchmarkId": "rlbench",
@@ -1769,7 +1789,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{gu2023maniskill2,\n  title={ManiSkill2: A Unified Benchmark for Generalizable Manipulation Skills},\n  author={Gu, Jiayuan and Xiang, Fanbo and Li, Xuanlin and others},\n  journal={arXiv preprint arXiv:2302.04659},\n  year={2023}\n}",
       "year": 2023,
       "venue": null
     },
@@ -1798,7 +1818,12 @@
       "episodes": "仿真大规模操纵",
       "annotations": []
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "standards": [
       "maniskill2",
       "maniskill3",
@@ -1870,7 +1895,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{mees2021calvin,\n  title={CALVIN: A Benchmark for Language-Conditioned Policy Learning for Long-Horizon Robot Manipulation Tasks},\n  author={Mees, Oier and Hermann, Lukas and Rosete-Beas, Erick and others},\n  journal={arXiv preprint arXiv:2112.03227},\n  year={2021}\n}",
       "year": 2022,
       "venue": null
     },
@@ -1899,7 +1924,12 @@
       "episodes": "居家长期操纵",
       "annotations": []
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "benchmarks": [
       {
         "benchmarkId": "calvin",
@@ -2228,7 +2258,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{wang2024ario,\n  title={All Robots in One: A New Standard and Unified Dataset for Versatile, General-Purpose Embodied Agents},\n  author={Wang, Zhiqiang and Zheng, Hao and Nie, Yunshuang and others},\n  journal={arXiv preprint arXiv:2408.10899},\n  year={2024}\n}",
       "year": 2024,
       "venue": null
     },
@@ -2256,7 +2286,12 @@
       "episodes": "居家场景操纵数据集",
       "annotations": []
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "standards": [
       "rlds"
     ],
@@ -2327,7 +2362,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{brohan2022rt1data,\n  title={RT-1: Robotics Transformer for Real-World Control at Scale},\n  author={Brohan, Anthony and Brown, Noah and Carbajal, Justice and others},\n  journal={arXiv preprint arXiv:2212.06817},\n  year={2022}\n}",
       "year": 2022,
       "venue": null
     },
@@ -2357,7 +2392,12 @@
       "episodes": "130K 演示",
       "annotations": []
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "benchmarks": [
       {
         "benchmarkId": "simpler-env",
@@ -2446,7 +2486,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{bousmalis2023robocatdata,\n  title={RoboCat: A Self-Improving Generalist Agent for Robotic Manipulation},\n  author={Bousmalis, Konstantinos and Vezzani, Giulia and Rao, Dushyant and others},\n  journal={arXiv preprint arXiv:2306.11706},\n  year={2023}\n}",
       "year": 2023,
       "venue": null
     },
@@ -2475,7 +2515,12 @@
       "episodes": "多机器人操纵数据",
       "annotations": []
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "standards": [
       "oxe-schema",
       "rlds"
@@ -2669,7 +2714,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{wu2024robomind,\n  title={RoboMIND: Benchmark on Multi-embodiment Intelligence Normative Data for Robot Manipulation},\n  author={Wu, Kun and Hou, Chengkai and Liu, Jiaming and others},\n  journal={arXiv preprint arXiv:2412.13877},\n  year={2024}\n}",
       "year": 2024,
       "venue": null
     },
@@ -2711,6 +2756,10 @@
       {
         "date": "2026-10",
         "text": "2026-10-29 全球累计下载突破 5000 万次，成为具身智能领域全球下载量最高、增速最快的开源数据集（北京人形机器人创新中心）"
+      },
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
       }
     ],
     "standards": [
@@ -3174,7 +3223,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{lambeta2020digitdataset,\n  title={DIGIT: A Novel Design for a Low-Cost Compact High-Resolution Tactile Sensor with Application to In-Hand Manipulation},\n  author={Lambeta, Mike and Chou, Po-Wei and Tian, Stephen and others},\n  journal={arXiv preprint arXiv:2005.14679},\n  year={2020}\n}",
       "year": 2020,
       "venue": null
     },
@@ -3202,7 +3251,12 @@
       "episodes": "详见官方链接",
       "annotations": []
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "qualityScore": 51,
     "qualityScoreBreakdown": {
       "scale": 0,
@@ -3435,7 +3489,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{mahler2017dexnet20,\n  title={Dex-Net 2.0: Deep Learning to Plan Robust Grasps with Synthetic Point Clouds and Analytic Grasp Metrics},\n  author={Mahler, Jeffrey and Liang, Jacky and Niyaz, Sherdil and others},\n  journal={arXiv preprint arXiv:1703.09312},\n  year={2017}\n}",
       "year": 2017,
       "venue": null
     },
@@ -3464,7 +3518,12 @@
       "episodes": "670 万抓取点云",
       "annotations": []
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "qualityScore": 79,
     "qualityScoreBreakdown": {
       "scale": 25,
@@ -3524,7 +3583,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{chang2017matterport3d,\n  title={Matterport3D: Learning from RGB-D Data in Indoor Environments},\n  author={Chang, Angel and Dai, Angela and Funkhouser, Thomas and others},\n  journal={arXiv preprint arXiv:1709.06158},\n  year={2017}\n}",
       "year": 2017,
       "venue": null
     },
@@ -3553,7 +3612,12 @@
       "episodes": "详见官方链接",
       "annotations": []
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "standards": [
       "habitat"
     ],
@@ -3619,7 +3683,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{zhao2025humanoideveryd,\n  title={Humanoid Everyday: A Comprehensive Robotic Dataset for Open-World Humanoid Manipulation},\n  author={Zhao, Zhenyu and Jing, Hongyi and Liu, Xiawei and others},\n  journal={arXiv preprint arXiv:2510.08807},\n  year={2025}\n}",
       "year": 2024,
       "venue": null
     },
@@ -3651,7 +3715,12 @@
       "episodes": "10.3K 轨迹，300W+ 帧",
       "annotations": []
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "qualityScore": 79,
     "qualityScoreBreakdown": {
       "scale": 25,
@@ -3710,7 +3779,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{zhang2026dexora,\n  title={Dexora: Open-source VLA for High-DoF Bimanual Dexterity},\n  author={Zhang, Zongzheng and Pang, Jingrui and Yang, Zhuo and others},\n  journal={arXiv preprint arXiv:2605.18722},\n  year={2026}\n}",
       "year": 2024,
       "venue": null
     },
@@ -3740,7 +3809,12 @@
       "episodes": "12.2K 真机 + 100K 仿真",
       "annotations": []
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "qualityScore": 54,
     "qualityScoreBreakdown": {
       "scale": 3,
@@ -3982,7 +4056,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{wu2025robocoin,\n  title={RoboCOIN: An Open-Sourced Bimanual Robotic Data Collection for Integrated Manipulation},\n  author={Wu, Shihan and Liu, Xuecheng and Xie, Shaoxuan and others},\n  journal={arXiv preprint arXiv:2511.17441},\n  year={2025}\n}",
       "year": 2024,
       "venue": null
     },
@@ -4012,7 +4086,12 @@
       "episodes": "18W+ 演示，15 种机器人",
       "annotations": []
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "standards": [
       "rlds"
     ],
@@ -5128,7 +5207,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{guo2023handaldataset,\n  title={HANDAL: A Dataset of Real-World Manipulable Object Categories with Pose Annotations, Affordances, and Reconstructions},\n  author={Guo, Andrew and Wen, Bowen and Yuan, Jianhe and others},\n  journal={arXiv preprint arXiv:2308.01477},\n  year={2023}\n}",
       "year": 2023,
       "venue": null
     },
@@ -5166,7 +5245,12 @@
         "像素级物体分割"
       ]
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "qualityScore": 54,
     "qualityScoreBreakdown": {
       "scale": 3,
@@ -5319,7 +5403,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{ma2025hova500k,\n  title={GLOVER++: Unleashing the Potential of Affordance Learning from Human Behaviors for Robotic Manipulation},\n  author={Ma, Teli and Zheng, Jia and Wang, Zifan and others},\n  journal={arXiv preprint arXiv:2505.11865},\n  year={2025}\n}",
       "year": 2025,
       "venue": null
     },
@@ -5351,7 +5435,12 @@
         "动作类别"
       ]
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "qualityScore": 61,
     "qualityScoreBreakdown": {
       "scale": 25,
@@ -5413,7 +5502,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{wang2025reasonaff,\n  title={Affordance-R1: Reinforcement Learning for Generalizable Affordance Reasoning in Multimodal Large Language Model},\n  author={Wang, Hanqing and Wang, Shaoyang and Zhong, Yiming and others},\n  journal={arXiv preprint arXiv:2508.06206},\n  year={2025}\n}",
       "year": 2025,
       "venue": null
     },
@@ -5447,7 +5536,12 @@
         "可供性中心点"
       ]
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "qualityScore": 37,
     "qualityScoreBreakdown": {
       "scale": 3,
@@ -5508,7 +5602,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{wan2025instructpart,\n  title={InstructPart: Task-Oriented Part Segmentation with Instruction Reasoning},\n  author={Wan, Zifu and Xie, Yaqi and Zhang, Ce and others},\n  journal={arXiv preprint arXiv:2505.18291},\n  year={2025}\n}",
       "year": 2025,
       "venue": null
     },
@@ -5541,7 +5635,12 @@
         "物体/部件类别"
       ]
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "qualityScore": 37,
     "qualityScoreBreakdown": {
       "scale": 3,
@@ -5715,7 +5814,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{hou2025robomind2,\n  title={RoboMIND 2.0: A Multimodal, Bimanual Mobile Manipulation Dataset for Generalizable Embodied Intelligence},\n  author={Hou, Chengkai and Wu, Kun and Liu, Jiaming and others},\n  journal={arXiv preprint arXiv:2512.24653},\n  year={2025}\n}",
       "year": 2025,
       "venue": null
     },
@@ -5754,7 +5853,12 @@
         "成功/失败标志"
       ]
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "qualityScore": 61,
     "qualityScoreBreakdown": {
       "scale": 25,
@@ -5815,7 +5919,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{liu2022hoi4d,\n  title={HOI4D: A 4D Egocentric Dataset for Category-Level Human-Object Interaction},\n  author={Liu, Yunze and Liu, Yun and Jiang, Che and others},\n  journal={arXiv preprint arXiv:2203.01577},\n  year={2022}\n}",
       "year": 2022,
       "venue": null
     },
@@ -5852,7 +5956,12 @@
         "动作分割标签"
       ]
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "qualityScore": 37,
     "qualityScoreBreakdown": {
       "scale": 3,
@@ -5913,7 +6022,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{li2025vitra,\n  title={Scalable Vision-Language-Action Model Pretraining for Robotic Manipulation with Real-Life Human Activity Videos},\n  author={Li, Qixiu and Deng, Yu and Liang, Yaobo and others},\n  journal={arXiv preprint arXiv:2510.21571},\n  year={2025}\n}",
       "year": 2025,
       "venue": null
     },
@@ -5947,7 +6056,12 @@
         "接触帧索引"
       ]
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "qualityScore": 33,
     "qualityScoreBreakdown": {
       "scale": 3,
@@ -6014,7 +6128,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{jang2022bcz,\n  title={BC-Z: Zero-Shot Task Generalization with Robotic Imitation Learning},\n  author={Jang, Eric and Irpan, Alex and Khansari, Mohi and others},\n  journal={arXiv preprint arXiv:2202.02005},\n  year={2022}\n}",
       "year": 2022,
       "venue": "NeurIPS"
     },
@@ -6047,7 +6161,12 @@
         "DAgger 自主/遥操标签"
       ]
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "standards": [
       "oxe-schema",
       "rlds"
@@ -6116,7 +6235,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{zhao2023alohadataset,\n  title={Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware},\n  author={Zhao, Tony Z. and Kumar, Vikash and Levine, Sergey and others},\n  journal={arXiv preprint arXiv:2304.13705},\n  year={2023}\n}",
       "year": 2023,
       "venue": "RSS"
     },
@@ -6151,7 +6270,12 @@
         "任务描述（部分）"
       ]
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "standards": [
       "lerobot",
       "oxe-schema",
@@ -6218,7 +6342,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{zhong2025internscenes,\n  title={InternScenes: A Large-scale Simulatable Indoor Scene Dataset with Realistic Layouts},\n  author={Zhong, Weipeng and Cao, Peizhou and Jin, Yichen and others},\n  journal={arXiv preprint arXiv:2509.10813},\n  year={2025}\n}",
       "year": 2025,
       "venue": "arXiv"
     },
@@ -6253,7 +6377,12 @@
         "物理属性"
       ]
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "qualityScore": 61,
     "qualityScoreBreakdown": {
       "scale": 25,
@@ -6417,7 +6546,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{nvidia2025grootn1dataset,\n  title={GR00T N1: An Open Foundation Model for Generalist Humanoid Robots},\n  author={NVIDIA and : and Bjorck, Johan and others},\n  journal={arXiv preprint arXiv:2503.14734},\n  year={2025}\n}",
       "year": 2025,
       "venue": "GTC / arXiv"
     },
@@ -6457,6 +6586,10 @@
       {
         "date": "2026",
         "text": "GR00T 系列升级至 1.7：首个开放可商用人形 VLA（Apache-2.0，3B 基座 + Cosmos-Reason2-2B），训练语料基于 LeRobot 格式"
+      },
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
       }
     ],
     "standards": [
@@ -6624,7 +6757,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{zhong2025dexgraspvla,\n  title={DexGraspVLA: A Vision-Language-Action Framework Towards General Dexterous Grasping},\n  author={Zhong, Yifan and Huang, Xuchuan and Li, Ruochong and others},\n  journal={arXiv preprint arXiv:2502.20900},\n  year={2025}\n}",
       "year": 2025,
       "venue": "arXiv / ICCV 2025"
     },
@@ -6658,7 +6791,12 @@
         "部件语义"
       ]
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "qualityScore": 61,
     "qualityScoreBreakdown": {
       "scale": 25,
@@ -6723,7 +6861,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{deng2025graspvlasyngra,\n  title={GraspVLA: a Grasping Foundation Model Pre-trained on Billion-scale Synthetic Action Data},\n  author={Deng, Shengliang and Yan, Mi and Wei, Songlin and others},\n  journal={arXiv preprint arXiv:2505.03233},\n  year={2025}\n}",
       "year": 2025,
       "venue": "CoRL"
     },
@@ -6758,7 +6896,12 @@
         "语言指令"
       ]
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "qualityScore": 70,
     "qualityScoreBreakdown": {
       "scale": 25,
@@ -9615,7 +9758,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{chen2025robotwin2,\n  title={RoboTwin 2.0: A Scalable Data Generator and Benchmark with Strong Domain Randomization for Robust Bimanual Robotic Manipulation},\n  author={Chen, Tianxing and Chen, Zanxin and Chen, Baijun and others},\n  journal={arXiv preprint arXiv:2506.18088},\n  year={2025}\n}",
       "year": 2024,
       "venue": "arXiv"
     },
@@ -9635,7 +9778,12 @@
         "任务标签"
       ]
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "benchmarks": [
       {
         "benchmarkId": "robotwin",
@@ -12319,12 +12467,17 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{zhang2024vlabench,\n  title={VLABench: A Large-Scale Benchmark for Language-Conditioned Robotics Manipulation with Long-Horizon Reasoning Tasks},\n  author={Zhang, Shiduo and Xu, Zhe and Liu, Peiju and others},\n  journal={arXiv preprint arXiv:2412.18194},\n  year={2024}\n}",
       "year": 2024,
       "venue": "arXiv"
     },
     "licenseNotes": "Apache 2.0",
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "benchmarks": [
       {
         "benchmarkId": "vlabench",
@@ -12644,11 +12797,16 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{yu2019metaworld,\n  title={Meta-World: A Benchmark and Evaluation for Multi-Task and Meta Reinforcement Learning},\n  author={Yu, Tianhe and Quillen, Deirdre and He, Zhanpeng and others},\n  journal={arXiv preprint arXiv:1910.10897},\n  year={2019}\n}",
       "year": 2020,
       "venue": "CoRL"
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "benchmarks": [
       {
         "benchmarkId": "metaworld",
@@ -12987,12 +13145,17 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{fei2025liberoplus,\n  title={LIBERO-Plus: In-depth Robustness Analysis of Vision-Language-Action Models},\n  author={Fei, Senyu and Wang, Siyin and Shi, Junhao and others},\n  journal={arXiv preprint arXiv:2510.13626},\n  year={2025}\n}",
       "year": 2025,
       "venue": "arXiv"
     },
     "licenseNotes": "Apache 2.0",
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "benchmarks": [
       {
         "benchmarkId": "libero-plus",
@@ -14128,12 +14291,17 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{yakefu2025robochallenge,\n  title={RoboChallenge: Large-scale Real-robot Evaluation of Embodied Policies},\n  author={Yakefu, Adina and Xie, Bin and Xu, Chongyang and others},\n  journal={arXiv preprint arXiv:2510.17950},\n  year={2025}\n}",
       "year": 2025,
       "venue": "arXiv"
     },
     "licenseNotes": "CC BY 4.0",
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "benchmarks": [
       {
         "benchmarkId": "robochallenge",
@@ -14550,12 +14718,17 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{zhou2025liberopro,\n  title={LIBERO-PRO: Towards Robust and Fair Evaluation of Vision-Language-Action Models Beyond Memorization},\n  author={Zhou, Xueyang and Xu, Yangming and Tie, Guiyao and others},\n  journal={arXiv preprint arXiv:2510.03827},\n  year={2025}\n}",
       "year": 2025,
       "venue": "arXiv"
     },
     "licenseNotes": "Apache 2.0",
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "standards": [
       "lerobot",
       "libero-pro",
@@ -14620,11 +14793,16 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{liu2022asutabletop,\n  title={Robot Learning on the Job: Human-in-the-Loop Autonomy and Learning During Deployment},\n  author={Liu, Huihan and Nasiriany, Soroush and Zhang, Lance and others},\n  journal={arXiv preprint arXiv:2211.08416},\n  year={2022}\n}",
       "year": 2023,
       "venue": "CoRL"
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "standards": [
       "rlds"
     ],
@@ -14685,11 +14863,16 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{zhu2021austinbuds,\n  title={Bottom-Up Skill Discovery from Unsegmented Demonstrations for Long-Horizon Robot Manipulation},\n  author={Zhu, Yifeng and Stone, Peter and Zhu, Yuke},\n  journal={arXiv preprint arXiv:2109.13841},\n  year={2021}\n}",
       "year": 2022,
       "venue": "RA-L"
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "standards": [
       "rlds"
     ],
@@ -14753,11 +14936,16 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{nasiriany2022austinsailor,\n  title={Learning and Retrieval from Prior Data for Skill-based Imitation Learning},\n  author={Nasiriany, Soroush and Gao, Tian and Mandlekar, Ajay and others},\n  journal={arXiv preprint arXiv:2210.11435},\n  year={2022}\n}",
       "year": 2022,
       "venue": "CoRL"
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "standards": [
       "rlds"
     ],
@@ -14818,11 +15006,16 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{pari2021nyudooropening,\n  title={The Surprising Effectiveness of Representation Learning for Visual Imitation},\n  author={Pari, Jyothish and Shafiullah, Nur Muhammad and Arunachalam, Sridhar Pandian and others},\n  journal={arXiv preprint arXiv:2112.01511},\n  year={2021}\n}",
       "year": 2022,
       "venue": "CoRL"
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "standards": [
       "rlds"
     ],
@@ -14886,11 +15079,16 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{rosetebeas2022tacoplay,\n  title={Latent Plans for Task-Agnostic Offline Reinforcement Learning},\n  author={Rosete-Beas, Erick and Mees, Oier and Kalweit, Gabriel and others},\n  journal={arXiv preprint arXiv:2209.08959},\n  year={2022}\n}",
       "year": 2022,
       "venue": "CoRL"
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "standards": [
       "oxe-schema",
       "rlds"
@@ -14957,11 +15155,16 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{stone2023totobenchmark,\n  title={Open-World Object Manipulation using Pre-trained Vision-Language Models},\n  author={Stone, Austin and Xiao, Ted and Lu, Yao and others},\n  journal={arXiv preprint arXiv:2303.00905},\n  year={2023}\n}",
       "year": 2023,
       "venue": "ICRA"
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "standards": [
       "oxe-schema",
       "rlds"
@@ -15025,11 +15228,16 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{zhu2022viola,\n  title={VIOLA: Imitation Learning for Vision-Based Manipulation with Object Proposal Priors},\n  author={Zhu, Yifeng and Joshi, Abhishek and Stone, Peter and others},\n  journal={arXiv preprint arXiv:2210.11339},\n  year={2022}\n}",
       "year": 2022,
       "venue": "CoRL"
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "standards": [
       "rlds"
     ],
@@ -15096,11 +15304,16 @@
       "hasSplit": false
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{zhang2024brmdata,\n  title={Empowering Embodied Manipulation: A Bimanual-Mobile Robot Manipulation Dataset for Household Tasks},\n  author={Zhang, Tianle and Li, Dongjiang and Li, Yihang and others},\n  journal={arXiv preprint arXiv:2405.18860},\n  year={2024}\n}",
       "year": 2024,
       "venue": "arXiv"
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "qualityScore": 58,
     "qualityScoreBreakdown": {
       "scale": 5,
@@ -15159,11 +15372,16 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{ye2025robofac,\n  title={RoboFAC: A Comprehensive Framework for Robotic Failure Analysis and Correction},\n  author={Ye, Zewei and Lu, Weifeng and Ye, Minghao and others},\n  journal={arXiv preprint arXiv:2505.12224},\n  year={2025}\n}",
       "year": 2025,
       "venue": "arXiv"
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "qualityScore": 61,
     "qualityScoreBreakdown": {
       "scale": 15,
@@ -15224,11 +15442,16 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{zhao2024rp1m,\n  title={RP1M: A Large-Scale Motion Dataset for Piano Playing with Bi-Manual Dexterous Robot Hands},\n  author={Zhao, Yi and Chen, Le and Schneider, Jan and others},\n  journal={arXiv preprint arXiv:2408.11048},\n  year={2024}\n}",
       "year": 2024,
       "venue": "CoRL"
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "qualityScore": 71,
     "qualityScoreBreakdown": {
       "scale": 25,
@@ -15284,11 +15507,16 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{lenz2013cornellgraspin,\n  title={Deep Learning for Detecting Robotic Grasps},\n  author={Lenz, Ian and Lee, Honglak and Saxena, Ashutosh},\n  journal={arXiv preprint arXiv:1301.3592},\n  year={2013}\n}",
       "year": 2013,
       "venue": "IJRR"
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "qualityScore": 48,
     "qualityScoreBreakdown": {
       "scale": 3,
@@ -15412,11 +15640,16 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{vuong2024graspanything,\n  title={Language-driven Grasp Detection},\n  author={Vuong, An Dinh and Vu, Minh Nhat and Huang, Baoru and others},\n  journal={arXiv preprint arXiv:2406.09489},\n  year={2024}\n}",
       "year": 2024,
       "venue": "CVPR"
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "qualityScore": 67,
     "qualityScoreBreakdown": {
       "scale": 25,
@@ -15477,11 +15710,16 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@article{ye2025dex1b,\n  title={Dex1B: Learning with 1B Demonstrations for Dexterous Manipulation},\n  author={Ye, Jianglong and Wang, Keyi and Yuan, Chengjing and others},\n  journal={arXiv preprint arXiv:2506.17198},\n  year={2025}\n}",
       "year": 2025,
       "venue": "RSS"
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      }
+    ],
     "qualityScore": 71,
     "qualityScoreBreakdown": {
       "scale": 25,
