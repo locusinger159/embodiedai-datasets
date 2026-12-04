@@ -17043,5 +17043,80 @@
       "openness": "open",
       "community": "待采集"
     }
+  },
+  {
+    "id": "hann-real-world-manipulation",
+    "name": "HANN Intelligence 真实场景具身操作数据",
+    "institution": "HANN Intelligence（澜元智能）",
+    "description": "**商业定制采集服务**（非开放数据集）：按客户定义的任务，在新加坡、马来西亚与中国的真实工业/家庭场景采集三类数据——\n\n- **第一人称手部动作数据**：头戴视角双手完成任务，含原始视频、时间戳、任务与场景元数据\n- **腕部/多视角数据**：手物接触近景，RGB + 深度（按项目配置）+ 相机参数\n- **处理与标注**：任务分段、时间索引、21 点手部关键点（估计值）与人工审核记录\n\n交付走四步付费试采流程（定范围 → 样本确认 → 采集与 QC → 交付验收），分辨率/帧率/格式按项目确认；使用权、保密与数据所有权由合同约定。官网提供仅用于评估的预览短片。",
+    "modality": [
+      "RGB",
+      "深度",
+      "3D手部姿态",
+      "动作"
+    ],
+    "robotType": [
+      "通用"
+    ],
+    "task": [
+      "操作",
+      "人类操作"
+    ],
+    "type": "apply",
+    "openness": "apply",
+    "license": "Other",
+    "licenseNotes": "商业合同约定（使用权/保密/数据所有权按项目）；HF 标记 license:other；付费试采为第一步",
+    "links": {
+      "site": "https://hannhq.com",
+      "huggingface": "https://huggingface.co/datasets/HANN-Intelligence/real-world-manipulation-spec"
+    },
+    "scale": "按项目定制采集，无公开固定规模；HF 卡注明尚未托管数据文件，样本按需索取",
+    "dataFormat": "按项目确认（分辨率/帧率/文件格式）",
+    "year": 2026,
+    "tags": [
+      "人类视频",
+      "第一视角",
+      "手部运动",
+      "遥操作",
+      "商业定制",
+      "真实场景"
+    ],
+    "notes": "商业数据服务条目：定制采集 + 付费试采，申请联系 hello@hannhq.com。HF spec card 明确「No data files are hosted here yet」，仅作能力说明与样本入口。官网合规声明：不承诺未测量的精度/通过率、不虚构客户与体量、演示与生成内容单独标注。采集前确认场地授权与参与者同意，交付附 SHA-256 校验与 QC 记录。",
+    "vlaCompatible": [],
+    "quality": {
+      "collection": "人工采集（真实场景）",
+      "annotation": "部分人工标注",
+      "realWorld": "100%真机",
+      "hasSplit": false
+    },
+    "citation": {
+      "bibtex": null,
+      "year": 2026,
+      "venue": "HuggingFace"
+    },
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "2026-12-04 收机构提交邮件，经官网与 HF spec card（2026-12-03 创建）核实收录；商业定制采集服务，付费试采申请制；HF 卡注明尚未托管数据文件、样本按需索取"
+      }
+    ],
+    "standards": [],
+    "qualityScore": 41,
+    "qualityScoreBreakdown": {
+      "scale": 3,
+      "diversity": 8,
+      "annotation": 16,
+      "documentation": 6,
+      "openness": 4,
+      "community": 0
+    },
+    "qualityScoreBasis": {
+      "scale": "有规模描述（量级未明）",
+      "diversity": "2-4 任务/场景",
+      "annotation": "部分人工标注",
+      "documentation": "官网/详细描述",
+      "openness": "apply",
+      "community": "待采集"
+    }
   }
 ]

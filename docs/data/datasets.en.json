@@ -17043,5 +17043,80 @@
       "openness": "open",
       "community": "待采集"
     }
+  },
+  {
+    "id": "hann-real-world-manipulation",
+    "name": "HANN Intelligence Real-World Manipulation Data",
+    "institution": "HANN Intelligence",
+    "description": "**Commercial custom-capture service** (not an open dataset): capture around client-defined tasks in real industrial and home settings across Singapore, Malaysia and China, delivering three data kinds —\n\n- **First-person hand-action data**: head-mounted view of both hands performing the task, with raw video, timestamps, task & scene metadata\n- **Wrist / multi-view data**: close-range hand-object contact views, RGB + depth (per project) + camera parameters\n- **Processing & labels**: task segments, time indexes, 21-point hand keypoints (estimated) and human review records\n\nDelivery follows a four-step paid pilot (scope → sample sign-off → capture & QC → deliver & accept); resolution, frame rate and formats are confirmed per project. Usage rights, confidentiality and data ownership are set in the contract. The official site offers preview clips for evaluation only.",
+    "modality": [
+      "RGB",
+      "深度",
+      "3D手部姿态",
+      "动作"
+    ],
+    "robotType": [
+      "通用"
+    ],
+    "task": [
+      "操作",
+      "人类操作"
+    ],
+    "type": "apply",
+    "openness": "apply",
+    "license": "Other",
+    "licenseNotes": "Commercial contract (usage rights / confidentiality / ownership per project); HF tagged license:other; paid pilot as the first step",
+    "links": {
+      "site": "https://hannhq.com",
+      "huggingface": "https://huggingface.co/datasets/HANN-Intelligence/real-world-manipulation-spec"
+    },
+    "scale": "Custom capture per project, no public fixed scale; HF card states no data files hosted yet, samples on request",
+    "dataFormat": "Confirmed per project (resolution / frame rate / file formats)",
+    "year": 2026,
+    "tags": [
+      "人类视频",
+      "第一视角",
+      "手部运动",
+      "遥操作",
+      "商业定制",
+      "真实场景"
+    ],
+    "notes": "Commercial data-service entry: custom capture + paid pilot; apply via hello@hannhq.com. The HF spec card explicitly states \"No data files are hosted here yet\" and serves as a capability description and sample entry point. Official compliance statements: no unmeasured accuracy/pass-rate claims, no invented clients or volumes, demos and generated content labeled separately. Site authorization and participant consent confirmed before capture; deliveries include SHA-256 checks and QC records.",
+    "vlaCompatible": [],
+    "quality": {
+      "collection": "人工采集（真实场景）",
+      "annotation": "部分人工标注",
+      "realWorld": "100%真机",
+      "hasSplit": false
+    },
+    "citation": {
+      "bibtex": null,
+      "year": 2026,
+      "venue": "HuggingFace"
+    },
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "2026-12-04 收机构提交邮件，经官网与 HF spec card（2026-12-03 创建）核实收录；商业定制采集服务，付费试采申请制；HF 卡注明尚未托管数据文件、样本按需索取"
+      }
+    ],
+    "standards": [],
+    "qualityScore": 41,
+    "qualityScoreBreakdown": {
+      "scale": 3,
+      "diversity": 8,
+      "annotation": 16,
+      "documentation": 6,
+      "openness": 4,
+      "community": 0
+    },
+    "qualityScoreBasis": {
+      "scale": "有规模描述（量级未明）",
+      "diversity": "2-4 任务/场景",
+      "annotation": "部分人工标注",
+      "documentation": "官网/详细描述",
+      "openness": "apply",
+      "community": "待采集"
+    }
   }
 ]
