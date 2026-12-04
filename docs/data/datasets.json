@@ -367,7 +367,7 @@
     "license": "Unspecified",
     "links": {
       "site": "https://robopen.github.io/roboset/",
-      "paper": "https://arxiv.org/abs/1910.11215"
+      "paper": "https://arxiv.org/abs/2309.01918"
     },
     "scale": "220K 演示轨迹",
     "dataFormat": "详见官方链接 — episode → step → observation（multi-view RGB + depth + proprioception）/ action（end-effector pose + gripper）, HDF5",
@@ -390,7 +390,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": "@article{dasari2019roboset,\n  title={RoboNet: Large-Scale Multi-Robot Learning},\n  author={Dasari, Sudeep and Ebert, Frederik and Tian, Stephen and others},\n  journal={arXiv preprint arXiv:1910.11215},\n  year={2019}\n}",
+      "bibtex": "@article{bharadhwaj2023roboset,\n  title={RoboAgent: Generalization and Efficiency in Robot Manipulation via Semantic Augmentations and Action Chunking},\n  author={Bharadhwaj, Homanga and Vakil, Jay and Sharma, Mohit and others},\n  journal={arXiv preprint arXiv:2309.01918},\n  year={2023}\n}",
       "year": 2024,
       "venue": null
     },
@@ -422,6 +422,10 @@
       {
         "date": "2026-12",
         "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      },
+      {
+        "date": "2026-12",
+        "text": "引用纠错：原 paper 链接误指 RoboNet（1910.11215），改为 RoboSet 来源论文 RoboAgent（2309.01918，CMU）；经 arXiv 官方元数据与 RoboAgent 项目页核实"
       }
     ],
     "standards": [
