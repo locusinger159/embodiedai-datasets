@@ -32,7 +32,7 @@ jobs:
           TITLE="月度内容巡检 $(date +%Y-%m)"
           NUM=$(gh issue list --state open --search "月度内容巡检 in:title" --json number --jq '.[0].number // empty')
           if [ -n "$NUM" ]; then
-            gh issue edit "$NUM" --body-file audit-report.md
+            gh issue edit "$NUM" --title "$TITLE" --body-file audit-report.md
             echo "Updated issue #$NUM"
           else
             gh issue create --title "$TITLE" --body-file audit-report.md
