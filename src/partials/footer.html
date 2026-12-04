@@ -88,6 +88,8 @@
         if(p<1)requestAnimationFrame(step);
       }
       requestAnimationFrame(step);
+      // Safety net: guarantee the final value even if rAF stalls (background tab, throttling)
+      setTimeout(function(){ el.textContent = target; }, dur + 200);
     }
     if('IntersectionObserver' in window){
       var cobs=new IntersectionObserver(function(es){

@@ -745,7 +745,6 @@ function buildAll(lang) {
   const catalogPreview = `<div class="catalog-preview">`
     + `<div class="catalog-preview-header"><span class="catalog-preview-title">Dataset index</span><span>${dataDatasets.length} ${isEn ? 'entries' : '条记录'}</span></div>`
     + catalogRows
-    + `<div class="catalog-preview-footer"><span>Standards · Benchmarks · Tools</span><a href="${isEn ? '/en/datasets/' : '/datasets/'}">${isEn ? 'Browse all →' : '浏览全部 →'}</a></div>`
     + `</div>`;
 
   fs.mkdirSync(outDir, { recursive: true });
@@ -782,6 +781,9 @@ function buildAll(lang) {
   tableRobot: isEn ? 'Robot' : '机器人类型',
   tableTask: isEn ? 'Task' : '任务类型',
   tableOpenness: isEn ? 'Access' : '开放程度',
+  tableQuality: isEn ? 'Quality' : '质量分',
+  qualityShort: isEn ? 'Score' : '质量分',
+  qualityTitle: isEn ? 'Data quality score (0-100)' : '数据质量评分（0-100）',
   tableVla: isEn ? 'VLA' : 'VLA 兼容',
   tableLinks: isEn ? 'Links' : '相关链接',
   datasetsUnit: isEn ? 'datasets' : '个数据集',

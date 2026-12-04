@@ -149,6 +149,13 @@ embodiedai-datasets/
 
 ## 版本记录
 
+### v2.22 (2026-12-04)
+
+- ✂️ **去冗余** — 首页删除 H1 上方「Dataset index · N entries」小字、目录预览底部「Standards · Benchmarks · Tools」行、两个 section 眉标；博客区标题「动手实践与深度解析」→「技术博客」（英文 Technical blog）
+- 📐 **留白与对齐** — 列表页 hero 上内距 88→52px（移动端 36px）；详情页容器 1360→1080px，正文解除全局 `p{max-width:70ch}` 限制铺满（根因：段落限宽 630px 导致右侧空白）；订阅页弃用博客双栏容器、存档卡片改独立网格，消除错位与多余 80px 间距
+- ⭐ **质量分进列表** — 数据集表格新增「质量分」列（Quality），卡片视图新增分数徽标
+- 🛡 Hero 数字动画兜底（rAF 被节流时强制写终值）
+
 ### v2.21 (2026-12-04)
 
 - 🎨 **UI 装潢（UICraft 评审驱动，P1–P3 全清）** — 详情页吸顶锚点 TOC（mono 编号）；列表机构列限宽省略+悬停全名；热门标签渐进披露（top 8 + 展开/收起）；克制 scroll reveal + hero 统计 count-up（尊重 reduced-motion、无 JS 全可见）；表格行新增显式「详情/Details」操作项；分页 15→20/页
