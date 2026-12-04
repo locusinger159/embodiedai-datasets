@@ -12366,7 +12366,8 @@
     "links": {
       "paper": "https://arxiv.org/abs/2510.08022",
       "github": "https://github.com/MrKeee/FastUMI-100K",
-      "site": "https://github.com/MrKeee/FastUMI-100K"
+      "site": "https://github.com/MrKeee/FastUMI-100K",
+      "huggingface": "https://huggingface.co/datasets/IPEC-COMMUNITY/FastUMI_100k_lerobot"
     },
     "scale": "100,000+ 条演示轨迹, ~600 小时交互, 54 类任务",
     "dataFormat": "LeRobot / 自定义",
@@ -12390,7 +12391,12 @@
       "venue": "arXiv"
     },
     "licenseNotes": "未明确",
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 usage 官方加载代码与 HF 仓库链接（官方 README，LeRobot v2.1）"
+      }
+    ],
     "standards": [
       "lerobot"
     ],
@@ -12410,6 +12416,15 @@
       "documentation": "论文/官网/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
+    },
+    "usage": {
+      "load": "from huggingface_hub import snapshot_download\nfrom lerobot.datasets.lerobot_dataset import LeRobotDataset\n\nlocal_dir = snapshot_download(\n    repo_id=\"IPEC-COMMUNITY/FastUMI_100k_lerobot\",\n    repo_type=\"dataset\",\n    allow_patterns=\"single_arm/take_items_out_of_drawer/*\",\n    local_dir=\"./my_local_dataset\"\n)\ndataset_single = LeRobotDataset(root=\"./my_local_dataset/single_arm/take_items_out_of_drawer\")\nframe = dataset_single[0]",
+      "deps": [
+        "lerobot",
+        "huggingface_hub"
+      ],
+      "preprocess": "20 FPS; states/actions in relative end-effector frame: single-arm 7-dim [x,y,z,roll,pitch,yaw,gripper], dual-arm 14-dim; for dual-arm tasks switch allow_patterns to dual_arm/<task>/*.",
+      "notes": "Loading code from the official README (LeRobot v2.1 format); the README pins LeRobot commit d602e81."
     }
   },
   {
