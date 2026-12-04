@@ -273,7 +273,13 @@
     "scale": "20K 视频，120+ 任务",
     "dataFormat": "HDF5 / MP4 — video → frame → RGB+Depth+action",
     "year": 2023,
-    "tags": [],
+    "tags": [
+      "RGB-D",
+      "家居任务",
+      "模仿学习",
+      "视频预测",
+      "大规模"
+    ],
     "notes": "高质量居家机器人视频数据集，适合日常任务学习。",
     "vlaCompatible": [
       "rdt-1b"
@@ -366,7 +372,13 @@
     "scale": "220K 演示轨迹",
     "dataFormat": "详见官方链接 — episode → step → observation（multi-view RGB + depth + proprioception）/ action（end-effector pose + gripper）, HDF5",
     "year": 2022,
-    "tags": [],
+    "tags": [
+      "多视角",
+      "操作",
+      "策略学习",
+      "扩散模型",
+      "3D理解"
+    ],
     "notes": "适合策略学习、扩散模型研究。多视角数据便于3D理解。",
     "vlaCompatible": [
       "rdt-1b"
@@ -453,7 +465,13 @@
     "scale": "130+ 任务，240W+ 帧",
     "dataFormat": "详见官方链接 — episode → step → observation（RGB + proprioception + depth）/ action（7-DoF end-effector）/ reward / done, HDF5, robomimic 兼容",
     "year": 2023,
-    "tags": [],
+    "tags": [
+      "基准",
+      "终生学习",
+      "语言条件",
+      "泛化评测",
+      "遥操作"
+    ],
     "notes": "长程任务 benchmark，适合指令跟随和任务规划研究。",
     "vlaCompatible": [
       "pi0",
@@ -1481,7 +1499,14 @@
     "scale": "50+ 操纵任务",
     "dataFormat": "详见官方链接 — episode → step → observation（MuJoCo state）/ action / reward / done, Gymnasium API, 50 tasks × N variants",
     "year": 2019,
-    "tags": [],
+    "tags": [
+      "基准",
+      "强化学习",
+      "元学习",
+      "多任务",
+      "MuJoCo",
+      "仿真"
+    ],
     "notes": "最常用强化学习基准之一，适合元学习和多任务学习。",
     "vlaCompatible": [
       "pi0"
@@ -1570,7 +1595,14 @@
     "scale": "100+ 任务",
     "dataFormat": "详见官方链接 — task → variation → episode → observation（RGB + depth + point_cloud + proprioception）/ action（end-effector pose + gripper）/ reward, HDF5/NPZ",
     "year": 2019,
-    "tags": [],
+    "tags": [
+      "基准",
+      "语言描述",
+      "CoppeliaSim",
+      "泛化评测",
+      "模仿学习",
+      "仿真"
+    ],
     "notes": "任务多样，视觉信息丰富，适合模仿学习研究。",
     "vlaCompatible": [
       "openvla",
@@ -1717,7 +1749,14 @@
     "scale": "仿真大规模操纵",
     "dataFormat": "详见官方链接 — episode → step → observation（RGB-D + segmentation + proprioception）/ action（end-effector pose + gripper）（SAPIEN, HDF5, GPU 并行生成）",
     "year": 2023,
-    "tags": [],
+    "tags": [
+      "基准",
+      "SAPIEN",
+      "点云",
+      "GPU并行",
+      "仿真",
+      "大规模"
+    ],
     "notes": "基于 SAPIEN 的高质量仿真数据，支持点云输入。",
     "vlaCompatible": [
       "pi0",
@@ -1810,7 +1849,14 @@
     "scale": "居家长期操纵",
     "dataFormat": "详见官方链接 — episode → step → observation（RGB + proprioception）/ action（7-DoF + gripper）/ language_instruction, HDF5, PyBullet, ABCD 4-fold",
     "year": 2022,
-    "tags": [],
+    "tags": [
+      "基准",
+      "语言条件",
+      "长程",
+      "PyBullet",
+      "泛化评测",
+      "仿真"
+    ],
     "notes": "语言条件 long-horizon 任务，适合指令理解和执行研究。",
     "vlaCompatible": [
       "pi0",
@@ -2166,8 +2212,14 @@
     "scale": "居家场景操纵数据集",
     "dataFormat": "详见官方链接 — episode → step → observation / action（multi-embodiment unified format, RLDS）",
     "year": 2024,
-    "tags": [],
-    "notes": "大规模日常操纵数据，适合泛化策略学习。",
+    "tags": [
+      "跨具身",
+      "多机器人",
+      "标准化格式",
+      "基础模型预训练",
+      "大规模"
+    ],
+    "notes": "CMU 的 All Robots In One 大规模多具身数据集：整合多种机器人形态的操作数据，提供标准化数据格式与联合训练管线，面向跨具身基础模型预训练与泛化策略学习。",
     "vlaCompatible": [],
     "quality": {
       "collection": "遥操作采集",
@@ -2253,7 +2305,13 @@
     "scale": "130K 演示",
     "dataFormat": "详见官方链接 — episode → step → observation（RGB + natural_language_instruction）/ action（7-DoF + gripper + base）, RLDS",
     "year": 2022,
-    "tags": [],
+    "tags": [
+      "真机",
+      "RT-1",
+      "RT-2",
+      "多任务",
+      "大规模"
+    ],
     "notes": "RT-1 训练数据，适合真实机器人策略学习。",
     "vlaCompatible": [
       "pi0",
@@ -2371,7 +2429,12 @@
     "scale": "多机器人操纵数据",
     "dataFormat": "详见官方链接 — episode → step → observation（RGB + proprioception）/ action（multi-embodiment, various DoF）, RLDS",
     "year": 2023,
-    "tags": [],
+    "tags": [
+      "跨具身",
+      "多任务",
+      "少样本泛化",
+      "自我提升"
+    ],
     "notes": "自我提升的机器人智能体数据，适合多任务学习。",
     "vlaCompatible": [
       "rt-2"
@@ -3266,8 +3329,14 @@
     "scale": "10 亿+ 抓取标注",
     "dataFormat": "详见官方链接 — scene → camera（kinect / realsense）→ RGB-D / segmentation / annotation / rect_grasp / grasp_label（per-object NPZ, 1.1B+ grasps）",
     "year": 2019,
-    "tags": [],
-    "notes": "超大规模抓取检测数据集。",
+    "tags": [
+      "抓取",
+      "点云",
+      "RGB-D",
+      "十亿级标注",
+      "基准"
+    ],
+    "notes": "目前规模最大的抓取基准：10 亿+ 抓取姿态标注、190+ 物体，提供 RGB-D 与点云；适用于通用抓取检测、抓取规划与未知物体抓取研究。",
     "vlaCompatible": [],
     "quality": {
       "collection": "遥操作采集",
@@ -3350,8 +3419,14 @@
     "scale": "670 万抓取点云",
     "dataFormat": "详见官方链接 — object → point_cloud / mesh / grasp_candidate（with GQ-CNN robust_ferrari_canny score）, 6.7M+ grasps, HDF5",
     "year": 2017,
-    "tags": [],
-    "notes": "抓取姿态规划经典数据集。",
+    "tags": [
+      "抓取",
+      "抓取规划",
+      "点云",
+      "仿真",
+      "基准"
+    ],
+    "notes": "抓取规划经典数据集：基于物理仿真的 670 万+ 抓取标注，覆盖多种平行夹爪与物体形状；适用于鲁棒抓取检测与抓取规划研究。",
     "vlaCompatible": [],
     "quality": {
       "collection": "遥操作采集",
@@ -3433,8 +3508,14 @@
     "scale": null,
     "dataFormat": "详见官方链接 — building → floor → room → 3D_mesh（GLB/glTF）/ panorama_images（RGB-D）/ camera_poses / semantic_labels（90 buildings）",
     "year": 2017,
-    "tags": [],
-    "notes": "大规模室内场景数据集，常用于导航研究。",
+    "tags": [
+      "室内场景",
+      "3D扫描",
+      "导航",
+      "Habitat",
+      "真实场景"
+    ],
+    "notes": "大规模真实室内 3D 场景数据集：90 个完整建筑楼层的 3D 扫描，覆盖住宅/办公室/酒店；是 Habitat、Gibson 等仿真平台的标准场景源，常用于导航与具身感知研究。",
     "vlaCompatible": [],
     "quality": {
       "collection": "仿真生成",
@@ -3706,7 +3787,13 @@
     "scale": "3000㎡训练中心，多场景",
     "dataFormat": "详见官方链接 — object → multi-view_RGB-D_images / point_cloud / 3D_mesh（high-precision scan）, HDF5",
     "year": 2026,
-    "tags": [],
+    "tags": [
+      "真机",
+      "力控",
+      "多场景",
+      "多模态",
+      "训练中心"
+    ],
     "notes": "2026年发布，北京人形机器人数据训练中心采集，多模态完整度100%。",
     "vlaCompatible": [],
     "quality": {
@@ -4493,7 +4580,14 @@
     "scale": "4.8 万+ 演示，12 任务，4 种机械臂",
     "dataFormat": "HDF5（Hugging Face 托管） — demonstration → states / actions / rewards / dones (robomimic 兼容)",
     "year": 2023,
-    "tags": [],
+    "tags": [
+      "数据生成",
+      "仿真",
+      "少量演示",
+      "跨机器人",
+      "robomimic",
+      "CoRL"
+    ],
     "notes": "NVIDIA CoRL 2023。从少量人类演示自动生成大规模仿真轨迹，跨机器人、跨物体泛化。Hugging Face 托管，兼容 robomimic。",
     "vlaCompatible": [
       "pi0"
@@ -9150,7 +9244,13 @@
     "scale": "2144 个众包遥操作演示，Sawyer 机器人 3 任务",
     "dataFormat": "HDF5 — episode → step → observation / action",
     "year": 2019,
-    "tags": [],
+    "tags": [
+      "众包",
+      "遥操作",
+      "Sawyer",
+      "模仿学习",
+      "真机"
+    ],
     "notes": "众包遥操作平台。2144 个真实 Sawyer 演示，3 任务（叠衣/搭塔/搜索），可扩展的模仿学习。",
     "vlaCompatible": [],
     "quality": {
@@ -9326,7 +9426,12 @@
     "scale": "8260 人机交互演示，20 种不同机器人任务",
     "dataFormat": "自定义 — episode → step → video / state / action",
     "year": 2018,
-    "tags": [],
+    "tags": [
+      "人机交互",
+      "模仿学习",
+      "多任务",
+      "早期数据集"
+    ],
     "notes": "早期人机交互数据集。8260 个演示覆盖 20 种任务，从简单推物到复杂家居物品堆叠。",
     "vlaCompatible": [],
     "quality": {
@@ -9407,7 +9512,13 @@
     "scale": "手持式数据采集设备，同步音频+视觉反馈",
     "dataFormat": "自定义 — episode → step → audio / video / state / action",
     "year": 2024,
-    "tags": [],
+    "tags": [
+      "音频",
+      "视听融合",
+      "手持采集",
+      "接触丰富",
+      "人类演示"
+    ],
     "notes": "ManiWAV 手持采集设备，同步音频+视觉反馈。从人类演示中学习接触丰富的操作策略。",
     "vlaCompatible": [],
     "quality": {
@@ -9707,7 +9818,13 @@
     "scale": "220,847 视频，174 动作类别",
     "dataFormat": "视频文件 + JSON — video → action_label",
     "year": 2017,
-    "tags": [],
+    "tags": [
+      "人类视频",
+      "动作理解",
+      "视觉预训练",
+      "细粒度动作",
+      "大规模"
+    ],
     "notes": "⚠️ 人类操作数据，非机器人数据集。220K 视频 174 动作类，广泛用于动作理解预训练。VLA 社区用于训练视觉表征。",
     "vlaCompatible": [],
     "quality": {
@@ -10657,7 +10774,14 @@
     "scale": "未明确轨迹数，3视角 RGB 视频",
     "dataFormat": "LeRobot / Parquet",
     "year": 2024,
-    "tags": [],
+    "tags": [
+      "人形机器人",
+      "灵巧手",
+      "遥操作",
+      "AVP",
+      "精细操作",
+      "Unitree G1"
+    ],
     "notes": "Unitree G1 人形机器人 + Dex3-1 三指灵巧手，Apple Vision Pro 遥操作采集。头部立体摄像头 + 左右手腕 RealSense D405，分辨率 640×480。宇树开源的 5 大 G1 操作数据集之一。",
     "vlaCompatible": [],
     "quality": {
