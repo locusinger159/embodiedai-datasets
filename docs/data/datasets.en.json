@@ -2605,7 +2605,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@misc{agibotworld2024,\n  title={AGIBOT WORLD 2026},\n  author={{智元机器人 AGIBOT}},\n  year={2024},\n  howpublished={\\url{https://huggingface.co/datasets/agibot-world/AgiBotWorld2026}}\n}",
       "year": 2026,
       "venue": "AGIBOT"
     },
@@ -2659,6 +2659,10 @@
       {
         "date": "2026-10",
         "text": "2026-10-22 第四期「具身推理」(Physical Reasoning) 开源：首批 150 小时真机数据，行业首个真实场景 Physical Agent 数据集，任务设计从\"操作难度\"转向\"决策难度\"，围绕物品数量/遮挡关系/位置占用/任务进度构造同一任务不同状态的决策场景，覆盖属性选择、条件判断、操作可行性评估、目标搜索、长程规划、过程记忆等九类逻辑推理。"
+      },
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（仓库/官网 @misc，无公开论文）"
       }
     ],
     "standards": [
@@ -2839,7 +2843,7 @@
       "hasSplit": false
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@misc{gr1dataset2024,\n  title={Fourier ActionNet（GR-1 真机数据集）},\n  author={{傅利叶智能 Fourier Intelligence}},\n  year={2024},\n  howpublished={\\url{https://huggingface.co/datasets/FourierIntelligence/ActionNet}}\n}",
       "year": 2025,
       "venue": null
     },
@@ -2875,7 +2879,12 @@
         "动作标签"
       ]
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（仓库/官网 @misc，无公开论文）"
+      }
+    ],
     "standards": [
       "lerobot"
     ],
@@ -2940,7 +2949,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@misc{nvidiagr1simulation2024,\n  title={NVIDIA GR-1 仿真数据集},\n  author={{NVIDIA}},\n  year={2024},\n  howpublished={\\url{https://huggingface.co/datasets/nvidia/Arena-GR1-Manipulation-Task}}\n}",
       "year": 2025,
       "venue": null
     },
@@ -2977,7 +2986,12 @@
         "动作标签"
       ]
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（仓库/官网 @misc，无公开论文）"
+      }
+    ],
     "standards": [
       "lerobot"
     ],
@@ -3136,7 +3150,7 @@
       "hasSplit": false
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@misc{unifolmwbtdataset2026,\n  title={UnifoLM-WBT 全身遥操作真机数据集},\n  author={{宇树科技 Unitree Robotics}},\n  year={2026},\n  howpublished={\\url{https://huggingface.co/collections/unitreerobotics/unifolm-wbt-dataset}}\n}",
       "year": 2026,
       "venue": null
     },
@@ -3176,6 +3190,10 @@
       {
         "date": "2026-11",
         "text": "2026-11-24 新版发布：LeRobot v3 格式，末端扩展 Brainco/Inspire 灵巧手与 Dex1 夹爪，动作空间覆盖双臂/双腿/腰部/底盘移动及末端位姿（边走边操作移动操作），聚焦家居与护理场景"
+      },
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（仓库/官网 @misc，无公开论文）"
       }
     ],
     "standards": [
@@ -3322,7 +3340,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@misc{tactipdatasets2019,\n  title={TacTip Datasets},\n  author={{布里斯托大学 University of Bristol}},\n  year={2019},\n  howpublished={\\url{https://data.bristol.ac.uk/data/}}\n}",
       "year": 2018,
       "venue": null
     },
@@ -3350,7 +3368,12 @@
       "episodes": "详见官方链接",
       "annotations": []
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（仓库/官网 @misc，无公开论文）"
+      }
+    ],
     "qualityScore": 48,
     "qualityScoreBreakdown": {
       "scale": 0,
@@ -3411,7 +3434,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@inproceedings{fang2020graspnet,\n  title={GraspNet-1Billion: A Large-Scale Benchmark for General Object Grasping},\n  author={Fang, Hao-Shu and Wang, Chenxi and Gou, Minghao and Lu, Cewu},\n  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},\n  pages={11444--11453},\n  year={2020}\n}",
       "year": 2020,
       "venue": null
     },
@@ -3441,7 +3464,12 @@
       "episodes": "10 亿+ 抓取标注",
       "annotations": []
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（CVF 官方会议元数据）"
+      }
+    ],
     "qualityScore": 79,
     "qualityScoreBreakdown": {
       "scale": 25,
@@ -3889,7 +3917,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@misc{realsource2026,\n  title={RealSource},\n  author={{RealMan Robotics}},\n  year={2026},\n  howpublished={\\url{https://realmanrobot.github.io/real_source_dataset/#/index}}\n}",
       "year": 2024,
       "venue": null
     },
@@ -3923,6 +3951,10 @@
       {
         "date": "2026-12",
         "text": "描述纠错：官方页证实为睿尔曼真机多模态数据集（外骨骼遥操作），原「RoboCo 3D 扫描」描述错误；移除误标为 paper 的官网链接与无来源规模表述"
+      },
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（仓库/官网 @misc，无公开论文）"
       }
     ],
     "qualityScore": 51,
@@ -3981,7 +4013,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@misc{10khrealomni2025,\n  title={10Kh RealOmni-Open},\n  author={{简智机器人 GenRobot}},\n  year={2025},\n  howpublished={\\url{https://huggingface.co/datasets/genrobot2025/10Kh-RealOmin-OpenData}}\n}",
       "year": 2025,
       "venue": null
     },
@@ -4011,7 +4043,12 @@
       "episodes": "10000+ 小时，近百万片段",
       "annotations": []
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（仓库/官网 @misc，无公开论文）"
+      }
+    ],
     "standards": [
       "lerobot"
     ],
@@ -4169,7 +4206,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@misc{openlet2026,\n  title={OpenLET},\n  author={{乐聚机器人 Leju Robot}},\n  year={2026},\n  howpublished={\\url{https://openlet.openatom.tech/}}\n}",
       "year": 2025,
       "venue": null
     },
@@ -4200,7 +4237,12 @@
       "episodes": "60000+ 分钟，117 原子技能",
       "annotations": []
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（仓库/官网 @misc，无公开论文）"
+      }
+    ],
     "qualityScore": 51,
     "qualityScoreBreakdown": {
       "scale": 3,
@@ -5327,7 +5369,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@InProceedings{Qian_2023_ICCV,\n  author = {Qian, Shengyi and Fouhey, David F.},\n  title = {Understanding 3D Object Interaction from a Single Image},\n  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},\n  month = {October},\n  year = {2023},\n  pages = {21753-21763}\n}",
       "year": 2023,
       "venue": null
     },
@@ -5361,7 +5403,12 @@
         "2D 边界框"
       ]
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（CVF 官方会议元数据）"
+      }
+    ],
     "qualityScore": 54,
     "qualityScoreBreakdown": {
       "scale": 3,
@@ -5721,7 +5768,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@InProceedings{Delitzas_2024_CVPR,\n  author = {Delitzas, Alexandros and Takmaz, Ayca and Tombari, Federico and Sumner, Robert and Pollefeys, Marc and Engelmann, Francis},\n  title = {SceneFun3D: Fine-Grained Functionality and Affordance Understanding in 3D Scenes},\n  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},\n  month = {June},\n  year = {2024},\n  pages = {14531-14542}\n}",
       "year": 2024,
       "venue": null
     },
@@ -5757,7 +5804,12 @@
         "6-DoF 位姿"
       ]
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（CVF 官方会议元数据）"
+      }
+    ],
     "qualityScore": 54,
     "qualityScoreBreakdown": {
       "scale": 3,
@@ -6461,7 +6513,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@misc{kairoshomeworld2025,\n  title={Kairos-HomeWorld},\n  author={{大晓机器人 ACE Robotics}},\n  year={2025},\n  howpublished={\\url{https://kairos-homeworld.github.io/}}\n}",
       "year": 2025,
       "venue": null
     },
@@ -6495,7 +6547,12 @@
         "可交互标签"
       ]
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（仓库/官网 @misc，无公开论文）"
+      }
+    ],
     "qualityScore": 58,
     "qualityScoreBreakdown": {
       "scale": 25,
@@ -6673,7 +6730,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@InProceedings{Fan_2025_ICCV,\n  author = {Fan, Ke and Lu, Shunlin and Dai, Minyue and Yu, Runyi and Xiao, Lixing and Dou, Zhiyang and Dong, Junting and Ma, Lizhuang and Wang, Jingbo},\n  title = {Go to Zero: Towards Zero-shot Motion Generation with Million-scale Data},\n  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},\n  month = {October},\n  year = {2025},\n  pages = {13336-13348}\n}",
       "year": 2025,
       "venue": "arXiv"
     },
@@ -6709,7 +6766,12 @@
         "关节角度"
       ]
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（CVF 官方会议元数据）"
+      }
+    ],
     "qualityScore": 61,
     "qualityScoreBreakdown": {
       "scale": 25,
@@ -10956,12 +11018,17 @@
       "hasSplit": false
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@misc{g1camerapackaging2024,\n  title={G1 摄像头包装数据集},\n  author={{宇树科技 Unitree Robotics}},\n  year={2024},\n  howpublished={\\url{https://huggingface.co/datasets/unitreerobotics/G1_CameraPackaging_Dataset}}\n}",
       "year": 2024,
       "venue": "HuggingFace"
     },
     "licenseNotes": "Apache 2.0",
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（仓库/官网 @misc，无公开论文）"
+      }
+    ],
     "standards": [
       "lerobot"
     ],
@@ -11534,12 +11601,17 @@
       "hasSplit": false
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@misc{alohasiminsertionscripted2024,\n  title={ALOHA 仿真插入数据集 (脚本版)},\n  author={{LeRobot HuggingFace}},\n  year={2024},\n  howpublished={\\url{https://huggingface.co/datasets/lerobot/aloha_sim_insertion_scripted}}\n}",
       "year": 2024,
       "venue": "HuggingFace"
     },
     "licenseNotes": "Apache 2.0",
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（仓库/官网 @misc，无公开论文）"
+      }
+    ],
     "standards": [
       "lerobot"
     ],
@@ -11601,12 +11673,17 @@
       "hasSplit": false
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@misc{alohasiminsertionhuman2024,\n  title={ALOHA 仿真插入数据集 (人类演示版)},\n  author={{LeRobot HuggingFace}},\n  year={2024},\n  howpublished={\\url{https://huggingface.co/datasets/lerobot/aloha_sim_insertion_human}}\n}",
       "year": 2024,
       "venue": "HuggingFace"
     },
     "licenseNotes": "Apache 2.0",
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（仓库/官网 @misc，无公开论文）"
+      }
+    ],
     "standards": [
       "lerobot"
     ],
@@ -11668,12 +11745,17 @@
       "hasSplit": false
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@misc{boxpnplerobot2024,\n  title={Box Pick-and-Place 数据集 (LeRobot)},\n  author={{LeRobot HuggingFace}},\n  year={2024},\n  howpublished={\\url{https://huggingface.co/datasets/lerobot/box_pnp}}\n}",
       "year": 2024,
       "venue": "HuggingFace"
     },
     "licenseNotes": "Apache 2.0",
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（仓库/官网 @misc，无公开论文）"
+      }
+    ],
     "standards": [
       "lerobot"
     ],
@@ -11736,12 +11818,17 @@
       "hasSplit": false
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@misc{orangecubepnpforce2024,\n  title={Orange Cube Pick-and-Place 带力反馈数据集},\n  author={{LeRobot HuggingFace}},\n  year={2024},\n  howpublished={\\url{https://huggingface.co/datasets/lerobot/orange_cube_pnp_with_force}}\n}",
       "year": 2024,
       "venue": "HuggingFace"
     },
     "licenseNotes": "Apache 2.0",
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（仓库/官网 @misc，无公开论文）"
+      }
+    ],
     "standards": [
       "lerobot"
     ],
@@ -15873,7 +15960,7 @@
       "hasSplit": false
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@misc{daimoninfinity2026,\n  title={Daimon-Infinity},\n  author={{Daimon Robotics}},\n  year={2026},\n  howpublished={\\url{https://huggingface.co/datasets/daimonrobotics/Daimon-Infinity}}\n}",
       "year": 2026,
       "venue": "官方发布"
     },
@@ -15885,6 +15972,10 @@
       {
         "date": "2026-04-15",
         "text": "首批 1,000 小时开源，联合 Google DeepMind 等数十家机构发布"
+      },
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（仓库/官网 @misc，无公开论文）"
       }
     ],
     "standards": [
@@ -16717,7 +16808,7 @@
       "hasSplit": false
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@misc{ubtechchallenge20262026,\n  title={UBTECH Challenge 2026 Dataset},\n  author={{UBTECH Robotics}},\n  year={2026},\n  howpublished={\\url{https://huggingface.co/datasets/UBTECH-Robotics/challenge2026_dataset}}\n}",
       "year": 2026,
       "venue": "官方发布"
     },
@@ -16729,6 +16820,10 @@
       {
         "date": "2026-08-26",
         "text": "随第二届世界人形机器人运动会闭幕式发布"
+      },
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（仓库/官网 @misc，无公开论文）"
       }
     ],
     "standards": [
@@ -16795,7 +16890,8 @@
     },
     "citation": {
       "year": 2026,
-      "venue": "Lightwheel AI × Hugging Face"
+      "venue": "Lightwheel AI × Hugging Face",
+      "bibtex": "@misc{egosuiteopen100k2026,\n  title={EgoSuite-Open100K},\n  author={{Lightwheel AI}},\n  year={2026},\n  howpublished={\\url{https://huggingface.co/datasets/LightwheelAI/EgoStandard}}\n}"
     },
     "usage": {
       "load": "from lerobot.common.datasets import LeRobotDataset\nds = LeRobotDataset('LightwheelAI/EgoStandard')",
@@ -16808,6 +16904,10 @@
       {
         "date": "2026-08",
         "text": "2026-08-07 联合 Hugging Face 发布首批，100,000 小时规模，其余分批开放"
+      },
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（仓库/官网 @misc，无公开论文）"
       }
     ],
     "qualityScore": 71,
@@ -17023,12 +17123,17 @@
     },
     "citation": {
       "year": 2026,
-      "venue": "CoRL 2026"
+      "venue": "CoRL 2026",
+      "bibtex": "@misc{robocaplidar1002026,\n  title={RoboCap LiDAR-100},\n  author={{BitRobot}},\n  year={2026},\n  howpublished={\\url{https://robocap.io/}}\n}"
     },
     "changelog": [
       {
         "date": "2026-11",
         "text": "CoRL 2026 发布，首批 50 小时开放（1,964 episodes / 37 类别），其余 50 小时待发布"
+      },
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（仓库/官网 @misc，无公开论文）"
       }
     ],
     "qualityScore": 49,
@@ -17308,7 +17413,8 @@
     },
     "citation": {
       "year": 2026,
-      "venue": "Unitree Robotics"
+      "venue": "Unitree Robotics",
+      "bibtex": "@misc{unibotv1challenge2026,\n  title={UniBot-V1 Challenge Dataset},\n  author={{Unitree Robotics}},\n  year={2026},\n  howpublished={\\url{https://huggingface.co/collections/unitreerobotics/unibot-v1-challenge-dataset}}\n}"
     },
     "usage": {
       "load": "from lerobot.common.datasets import LeRobotDataset\nds = LeRobotDataset('unitreerobotics/unibot-v1-challenge')",
@@ -17321,6 +17427,10 @@
       {
         "date": "2026-10",
         "text": "2026-10-15 宇树官方开源，160+ 小时 32 项桌面任务"
+      },
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（仓库/官网 @misc，无公开论文）"
       }
     ],
     "qualityScore": 56,
@@ -17469,7 +17579,7 @@
       "hasSplit": false
     },
     "citation": {
-      "bibtex": null,
+      "bibtex": "@misc{hannrealworldmanipulation2026,\n  title={HANN Intelligence Real-World Manipulation Data},\n  author={{HANN Intelligence}},\n  year={2026},\n  howpublished={\\url{https://huggingface.co/datasets/HANN-Intelligence/real-world-manipulation-spec}}\n}",
       "year": 2026,
       "venue": "HuggingFace"
     },
@@ -17477,6 +17587,10 @@
       {
         "date": "2026-12",
         "text": "2026-12-04 收机构提交邮件，经官网与 HF spec card（2026-12-03 创建）核实收录；商业定制采集服务，付费试采申请制；HF 卡注明尚未托管数据文件、样本按需索取"
+      },
+      {
+        "date": "2026-12",
+        "text": "补充 BibTeX 引用（仓库/官网 @misc，无公开论文）"
       }
     ],
     "standards": [],
