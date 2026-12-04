@@ -432,12 +432,12 @@
       "oxe-schema",
       "rlds"
     ],
-    "qualityScore": 54,
+    "qualityScore": 58,
     "qualityScoreBreakdown": {
       "scale": 3,
       "diversity": 4,
       "annotation": 20,
-      "documentation": 12,
+      "documentation": 15,
       "openness": 10,
       "community": 0
     },
@@ -445,7 +445,7 @@
       "scale": "有规模描述（量级未明）",
       "diversity": "单一任务",
       "annotation": "人工标注",
-      "documentation": "论文/官网/加载代码/详细描述",
+      "documentation": "论文/官网/加载代码/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -1471,12 +1471,12 @@
       "libero",
       "libero-plus"
     ],
-    "qualityScore": 70,
+    "qualityScore": 73,
     "qualityScoreBreakdown": {
       "scale": 25,
       "diversity": 4,
       "annotation": 12,
-      "documentation": 12,
+      "documentation": 15,
       "openness": 10,
       "community": 0
     },
@@ -1484,7 +1484,7 @@
       "scale": "≥10万轨迹当量",
       "diversity": "单一任务",
       "annotation": "自动标注",
-      "documentation": "论文/官网/加载代码/详细描述",
+      "documentation": "论文/官网/加载代码/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -1569,12 +1569,12 @@
     "standards": [
       "metaworld"
     ],
-    "qualityScore": 46,
+    "qualityScore": 49,
     "qualityScoreBreakdown": {
       "scale": 3,
       "diversity": 4,
       "annotation": 12,
-      "documentation": 12,
+      "documentation": 15,
       "openness": 10,
       "community": 0
     },
@@ -1582,7 +1582,7 @@
       "scale": "有规模描述（量级未明）",
       "diversity": "单一任务",
       "annotation": "自动标注",
-      "documentation": "论文/官网/加载代码/详细描述",
+      "documentation": "论文/官网/加载代码/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -1730,12 +1730,12 @@
     "standards": [
       "rlbench"
     ],
-    "qualityScore": 46,
+    "qualityScore": 49,
     "qualityScoreBreakdown": {
       "scale": 3,
       "diversity": 4,
       "annotation": 12,
-      "documentation": 12,
+      "documentation": 15,
       "openness": 10,
       "community": 0
     },
@@ -1743,7 +1743,7 @@
       "scale": "有规模描述（量级未明）",
       "diversity": "单一任务",
       "annotation": "自动标注",
-      "documentation": "论文/官网/加载代码/详细描述",
+      "documentation": "论文/官网/加载代码/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -1751,8 +1751,8 @@
   {
     "id": "maniskill2",
     "name": "ManiSkill2",
-    "institution": "斯坦福大学 (Stanford University) / 清华大学 (Tsinghua University)",
-    "description": "**ManiSkill2** 是由北京大学提出的通用机器人操作基准。\n\n在 SAPIEN 引擎中构建了 **2,000+ 物体、4,000+ 任务变体**，支持刚体、铰链和流体操作。提供 GPU 并行渲染加速数据采集，独创任务生成管线可自动生成大量多样化训练数据。",
+    "institution": "加州大学圣迭戈分校 (UC San Diego) / 清华大学 (Tsinghua University)",
+    "description": "**ManiSkill2** 是由 UC San Diego 与清华大学（Hao Su 团队）提出的通用机器人操作基准（ICLR 2023）。\n\n在 SAPIEN 引擎中覆盖 **20 种操作技能、2,000+ 物体**，提供 **400 万+ 帧演示数据**，支持刚体、铰链与软体操作及固定/移动底盘、单/双臂任务。提供 GPU 并行渲染加速数据采集与原生点云观测，任务生成管线可自动生成多样化训练数据。",
     "modality": [
       "点云",
       "视觉"
@@ -1770,7 +1770,7 @@
       "site": "https://maniskill2.github.io",
       "paper": "https://arxiv.org/abs/2302.04659"
     },
-    "scale": "仿真大规模操纵",
+    "scale": "20 技能 / 2,000+ 物体 / 400 万+ 演示帧",
     "dataFormat": "详见官方链接 — episode → step → observation（RGB-D + segmentation + proprioception）/ action（end-effector pose + gripper）（SAPIEN, HDF5, GPU 并行生成）",
     "year": 2023,
     "tags": [
@@ -1793,7 +1793,7 @@
       "hasSplit": true
     },
     "citation": {
-      "bibtex": "@article{gu2023maniskill2,\n  title={ManiSkill2: A Unified Benchmark for Generalizable Manipulation Skills},\n  author={Gu, Jiayuan and Xiang, Fanbo and Li, Xuanlin and others},\n  journal={arXiv preprint arXiv:2302.04659},\n  year={2023}\n}",
+      "bibtex": "@inproceedings{gu2023maniskill2,\n  title={ManiSkill2: A Unified Benchmark for Generalizable Manipulation Skills},\n  author={Gu, Jiayuan and Xiang, Fanbo and Li, Xuanlin and Ling, Zhan and Liu, Xiqiang and Mu, Tongzhou and Tang, Yihe and Tao, Stone and Wei, Xinyue and Yao, Yunchao and Yuan, Xiaodi and Xie, Pengwei and Huang, Zhiao and Chen, Rui and Su, Hao},\n  booktitle={International Conference on Learning Representations},\n  year={2023}\n}",
       "year": 2023,
       "venue": null
     },
@@ -1826,6 +1826,10 @@
       {
         "date": "2026-12",
         "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      },
+      {
+        "date": "2026-12",
+        "text": "机构纠错：官方项目页署名 UC San Diego / 清华（原误写 Stanford / 描述误写北大）；规模按官网更新（20 技能 / 2000+ 物体 / 4M+ 帧）；引用替换为官方 ICLR BibTeX"
       }
     ],
     "standards": [
@@ -1834,20 +1838,20 @@
       "oxe-schema",
       "rlds"
     ],
-    "qualityScore": 46,
+    "qualityScore": 73,
     "qualityScoreBreakdown": {
-      "scale": 3,
+      "scale": 25,
       "diversity": 4,
       "annotation": 12,
-      "documentation": 12,
+      "documentation": 15,
       "openness": 10,
       "community": 0
     },
     "qualityScoreBasis": {
-      "scale": "有规模描述（量级未明）",
+      "scale": "≥10万轨迹当量",
       "diversity": "单一任务",
       "annotation": "自动标注",
-      "documentation": "论文/官网/加载代码/详细描述",
+      "documentation": "论文/官网/加载代码/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -1855,8 +1859,8 @@
   {
     "id": "calvin",
     "name": "CALVIN",
-    "institution": "博世人工智能中心 (Bosch Center for AI) / 图宾根大学 (University of Tübingen)",
-    "description": "**CALVIN** 是由 ETH Zurich 提出的语言条件长序列机器人操作基准。\n\n定义了一套标准化的任务定义格式、评估协议和数据划分（ABCD 四分割），测试策略在未见环境、未见指令、未见物体上的泛化能力。基于 PyBullet 仿真，提供 20,000+ 条遥操作演示数据。",
+    "institution": "弗莱堡大学 (University of Freiburg)",
+    "description": "**CALVIN** 是由弗莱堡大学团队（Mees / Burgard 等）提出的语言条件长序列机器人操作基准。\n\n定义标准化任务格式、评估协议与 ABCD 四环境划分，测试策略在未见环境、未见指令、未见物体上的泛化能力。基于 PyBullet 仿真，提供 **约 24 小时遥操作非结构化 play 数据 + 20K 语言指令**，支持 RGB-D（静态 + 夹爪相机）、本体状态与视觉触觉传感组合。",
     "modality": [
       "视觉",
       "语言"
@@ -1875,7 +1879,7 @@
       "site": "https://github.com/mees/calvin",
       "paper": "https://arxiv.org/abs/2112.03227"
     },
-    "scale": "居家长期操纵",
+    "scale": "约 24h 遥操作 play 数据 + 20K 语言指令（ABCD 四环境）",
     "dataFormat": "详见官方链接 — episode → step → observation（RGB + proprioception）/ action（7-DoF + gripper）/ language_instruction, HDF5, PyBullet, ABCD 4-fold",
     "year": 2022,
     "tags": [
@@ -1932,6 +1936,10 @@
       {
         "date": "2026-12",
         "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      },
+      {
+        "date": "2026-12",
+        "text": "机构纠错：论文原文署名全体作者 University of Freiburg（原误写 Bosch / 图宾根 / 描述误写 ETH）；规模按论文原文修正（~24h play + 20K 指令，原误写 2 万+ 演示）"
       }
     ],
     "benchmarks": [
@@ -2203,20 +2211,20 @@
     "standards": [
       "calvin"
     ],
-    "qualityScore": 46,
+    "qualityScore": 62,
     "qualityScoreBreakdown": {
-      "scale": 3,
+      "scale": 15,
       "diversity": 4,
       "annotation": 12,
-      "documentation": 12,
+      "documentation": 15,
       "openness": 10,
       "community": 0
     },
     "qualityScoreBasis": {
-      "scale": "有规模描述（量级未明）",
+      "scale": "≥1千轨迹当量",
       "diversity": "单一任务",
       "annotation": "自动标注",
-      "documentation": "论文/官网/加载代码/详细描述",
+      "documentation": "论文/官网/加载代码/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -2299,12 +2307,12 @@
     "standards": [
       "rlds"
     ],
-    "qualityScore": 54,
+    "qualityScore": 58,
     "qualityScoreBreakdown": {
       "scale": 3,
       "diversity": 4,
       "annotation": 20,
-      "documentation": 12,
+      "documentation": 15,
       "openness": 10,
       "community": 0
     },
@@ -2312,7 +2320,7 @@
       "scale": "有规模描述（量级未明）",
       "diversity": "单一任务",
       "annotation": "人工标注",
-      "documentation": "论文/官网/加载代码/详细描述",
+      "documentation": "论文/官网/加载代码/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -2430,12 +2438,12 @@
       "oxe-schema",
       "rlds"
     ],
-    "qualityScore": 54,
+    "qualityScore": 58,
     "qualityScoreBreakdown": {
       "scale": 3,
       "diversity": 4,
       "annotation": 20,
-      "documentation": 12,
+      "documentation": 15,
       "openness": 10,
       "community": 0
     },
@@ -2443,7 +2451,7 @@
       "scale": "有规模描述（量级未明）",
       "diversity": "单一任务",
       "annotation": "人工标注",
-      "documentation": "论文/官网/加载代码/详细描述",
+      "documentation": "论文/官网/加载代码/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -2529,12 +2537,12 @@
       "oxe-schema",
       "rlds"
     ],
-    "qualityScore": 51,
+    "qualityScore": 54,
     "qualityScoreBreakdown": {
       "scale": 3,
       "diversity": 4,
       "annotation": 20,
-      "documentation": 9,
+      "documentation": 12,
       "openness": 10,
       "community": 0
     },
@@ -2542,7 +2550,7 @@
       "scale": "有规模描述（量级未明）",
       "diversity": "单一任务",
       "annotation": "人工标注",
-      "documentation": "论文/加载代码/详细描述",
+      "documentation": "论文/加载代码/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -2769,12 +2777,12 @@
     "standards": [
       "rlds"
     ],
-    "qualityScore": 73,
+    "qualityScore": 77,
     "qualityScoreBreakdown": {
       "scale": 20,
       "diversity": 4,
       "annotation": 20,
-      "documentation": 12,
+      "documentation": 15,
       "openness": 10,
       "community": 0
     },
@@ -2782,7 +2790,7 @@
       "scale": "≥1万轨迹当量",
       "diversity": "单一任务",
       "annotation": "人工标注",
-      "documentation": "论文/官网/加载代码/详细描述",
+      "documentation": "论文/官网/加载代码/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -3261,12 +3269,12 @@
         "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
       }
     ],
-    "qualityScore": 51,
+    "qualityScore": 54,
     "qualityScoreBreakdown": {
       "scale": 0,
       "diversity": 4,
       "annotation": 20,
-      "documentation": 12,
+      "documentation": 15,
       "openness": 10,
       "community": 0
     },
@@ -3274,7 +3282,7 @@
       "scale": "规模未知",
       "diversity": "单一任务",
       "annotation": "人工标注",
-      "documentation": "论文/官网/加载代码/详细描述",
+      "documentation": "论文/官网/加载代码/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -3528,12 +3536,12 @@
         "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
       }
     ],
-    "qualityScore": 79,
+    "qualityScore": 82,
     "qualityScoreBreakdown": {
       "scale": 25,
       "diversity": 4,
       "annotation": 20,
-      "documentation": 12,
+      "documentation": 15,
       "openness": 10,
       "community": 0
     },
@@ -3541,7 +3549,7 @@
       "scale": "≥10万轨迹当量",
       "diversity": "单一任务",
       "annotation": "人工标注",
-      "documentation": "论文/官网/加载代码/详细描述",
+      "documentation": "论文/官网/加载代码/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -3625,12 +3633,12 @@
     "standards": [
       "habitat"
     ],
-    "qualityScore": 42,
+    "qualityScore": 46,
     "qualityScoreBreakdown": {
       "scale": 0,
       "diversity": 4,
       "annotation": 12,
-      "documentation": 12,
+      "documentation": 15,
       "openness": 10,
       "community": 0
     },
@@ -3638,7 +3646,7 @@
       "scale": "规模未知",
       "diversity": "单一任务",
       "annotation": "自动标注",
-      "documentation": "论文/官网/加载代码/详细描述",
+      "documentation": "论文/官网/加载代码/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -3725,12 +3733,12 @@
         "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
       }
     ],
-    "qualityScore": 79,
+    "qualityScore": 82,
     "qualityScoreBreakdown": {
       "scale": 25,
       "diversity": 4,
       "annotation": 20,
-      "documentation": 12,
+      "documentation": 15,
       "openness": 10,
       "community": 0
     },
@@ -3738,7 +3746,7 @@
       "scale": "≥10万轨迹当量",
       "diversity": "单一任务",
       "annotation": "人工标注",
-      "documentation": "论文/官网/加载代码/详细描述",
+      "documentation": "论文/官网/加载代码/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -3819,12 +3827,12 @@
         "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
       }
     ],
-    "qualityScore": 54,
+    "qualityScore": 58,
     "qualityScoreBreakdown": {
       "scale": 3,
       "diversity": 4,
       "annotation": 20,
-      "documentation": 12,
+      "documentation": 15,
       "openness": 10,
       "community": 0
     },
@@ -3832,7 +3840,7 @@
       "scale": "有规模描述（量级未明）",
       "diversity": "单一任务",
       "annotation": "人工标注",
-      "documentation": "论文/官网/加载代码/详细描述",
+      "documentation": "论文/官网/加载代码/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -3841,28 +3849,28 @@
     "id": "realsource",
     "name": "RealSource",
     "institution": "睿尔曼 (RealMan)",
-    "description": "**RealSource** 是由 RoboCo 团队发布的真实物体 3D 扫描数据集。\n\n包含大量日常物品的高精度 3D 模型，适用于机器人抓取仿真、Sim-to-Real 迁移和场景重建研究。",
+    "description": "**RealSource** 是睿尔曼（RealMan Robotics）官方开源的真机多模态数据集，官方定位「模态数最多的高质量真机开源数据集」。\n\n全链路模态覆盖：RGB/深度图像、关节位置/速度、末端六维力、末端位姿、动作指令、纳秒级时间戳与相机标定参数。采集采用**外骨骼同构遥操作**（主从同构、无需 IK 解算、系统延迟 <10ms），视觉传感器硬件级时间硬同步、丢帧率 <0.5%、出厂级高精度标定。采集平台 21 自由度（双 7 自由度臂，单臂负载 9kg）。",
     "modality": [
       "RGB",
+      "深度",
+      "本体状态",
       "力控",
-      "本体状态"
+      "动作"
     ],
     "robotType": [
       "机械臂",
-      "人形机器人"
+      "移动机器人"
     ],
     "task": [
-      "操作",
-      "装配"
+      "操作"
     ],
     "type": "open",
     "openness": "open",
     "license": "Unspecified",
     "links": {
-      "site": "https://realmanrobot.github.io/real_source_dataset/#/index",
-      "paper": "https://realmanrobot.github.io/real_source_dataset/#/index"
+      "site": "https://realmanrobot.github.io/real_source_dataset/#/index"
     },
-    "scale": "3000㎡训练中心，多场景",
+    "scale": "未公开汇总规模（见官方 HF 仓库）",
     "dataFormat": "详见官方链接 — object → multi-view_RGB-D_images / point_cloud / 3D_mesh（high-precision scan）, HDF5",
     "year": 2026,
     "tags": [
@@ -3872,7 +3880,7 @@
       "多模态",
       "训练中心"
     ],
-    "notes": "2026年发布，北京人形机器人数据训练中心采集，多模态完整度100%。",
+    "notes": "外骨骼同构遥操作采集，硬件级时间同步、丢帧率 <0.5%、附出厂标定参数；采集平台 21 自由度、双 7 自由度臂。经官方页核实：原描述「RoboCo 3D 扫描」有误；原 notes 中「3000㎡ 训练中心 / 多模态完整度 100%」无来源，已移除。",
     "vlaCompatible": [],
     "quality": {
       "collection": "遥操作采集",
@@ -3911,13 +3919,18 @@
       "episodes": "3000㎡训练中心，多场景",
       "annotations": []
     },
-    "changelog": [],
-    "qualityScore": 54,
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "描述纠错：官方页证实为睿尔曼真机多模态数据集（外骨骼遥操作），原「RoboCo 3D 扫描」描述错误；移除误标为 paper 的官网链接与无来源规模表述"
+      }
+    ],
+    "qualityScore": 51,
     "qualityScoreBreakdown": {
       "scale": 3,
       "diversity": 4,
       "annotation": 20,
-      "documentation": 12,
+      "documentation": 9,
       "openness": 10,
       "community": 0
     },
@@ -3925,7 +3938,7 @@
       "scale": "有规模描述（量级未明）",
       "diversity": "单一任务",
       "annotation": "人工标注",
-      "documentation": "论文/官网/加载代码/详细描述",
+      "documentation": "官网/加载代码/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -4099,12 +4112,12 @@
     "standards": [
       "rlds"
     ],
-    "qualityScore": 79,
+    "qualityScore": 82,
     "qualityScoreBreakdown": {
       "scale": 25,
       "diversity": 4,
       "annotation": 20,
-      "documentation": 12,
+      "documentation": 15,
       "openness": 10,
       "community": 0
     },
@@ -4112,7 +4125,7 @@
       "scale": "≥10万轨迹当量",
       "diversity": "单一任务",
       "annotation": "人工标注",
-      "documentation": "论文/官网/加载代码/详细描述",
+      "documentation": "论文/官网/加载代码/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -5255,12 +5268,12 @@
         "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
       }
     ],
-    "qualityScore": 54,
+    "qualityScore": 58,
     "qualityScoreBreakdown": {
       "scale": 3,
       "diversity": 4,
       "annotation": 20,
-      "documentation": 12,
+      "documentation": 15,
       "openness": 10,
       "community": 0
     },
@@ -5268,7 +5281,7 @@
       "scale": "有规模描述（量级未明）",
       "diversity": "单一任务",
       "annotation": "人工标注",
-      "documentation": "论文/官网/加载代码/详细描述",
+      "documentation": "论文/官网/加载代码/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -5445,12 +5458,12 @@
         "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
       }
     ],
-    "qualityScore": 61,
+    "qualityScore": 64,
     "qualityScoreBreakdown": {
       "scale": 25,
       "diversity": 4,
       "annotation": 4,
-      "documentation": 12,
+      "documentation": 15,
       "openness": 10,
       "community": 0
     },
@@ -5458,7 +5471,7 @@
       "scale": "≥10万轨迹当量",
       "diversity": "单一任务",
       "annotation": "自动标注（半自动化管线）",
-      "documentation": "论文/官网/加载代码/详细描述",
+      "documentation": "论文/官网/加载代码/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -5546,12 +5559,12 @@
         "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
       }
     ],
-    "qualityScore": 37,
+    "qualityScore": 40,
     "qualityScoreBreakdown": {
       "scale": 3,
       "diversity": 4,
       "annotation": 4,
-      "documentation": 12,
+      "documentation": 15,
       "openness": 10,
       "community": 0
     },
@@ -5559,7 +5572,7 @@
       "scale": "有规模描述（量级未明）",
       "diversity": "单一任务",
       "annotation": "自动标注（GPT-4o）+ 人工验证",
-      "documentation": "论文/官网/加载代码/详细描述",
+      "documentation": "论文/官网/加载代码/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -5645,12 +5658,12 @@
         "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
       }
     ],
-    "qualityScore": 37,
+    "qualityScore": 40,
     "qualityScoreBreakdown": {
       "scale": 3,
       "diversity": 4,
       "annotation": 4,
-      "documentation": 12,
+      "documentation": 15,
       "openness": 10,
       "community": 0
     },
@@ -5658,7 +5671,7 @@
       "scale": "有规模描述（量级未明）",
       "diversity": "单一任务",
       "annotation": "人工标注 + GPT 辅助 + 人工核验",
-      "documentation": "论文/官网/加载代码/详细描述",
+      "documentation": "论文/官网/加载代码/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -5863,12 +5876,12 @@
         "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
       }
     ],
-    "qualityScore": 61,
+    "qualityScore": 64,
     "qualityScoreBreakdown": {
       "scale": 25,
       "diversity": 4,
       "annotation": 4,
-      "documentation": 12,
+      "documentation": 15,
       "openness": 10,
       "community": 0
     },
@@ -5876,7 +5889,7 @@
       "scale": "≥10万轨迹当量",
       "diversity": "单一任务",
       "annotation": "自动标注（Gemini 语言标注）+ 人工核验",
-      "documentation": "论文/官网/加载代码/详细描述",
+      "documentation": "论文/官网/加载代码/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -5966,12 +5979,12 @@
         "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
       }
     ],
-    "qualityScore": 37,
+    "qualityScore": 40,
     "qualityScoreBreakdown": {
       "scale": 3,
       "diversity": 4,
       "annotation": 4,
-      "documentation": 12,
+      "documentation": 15,
       "openness": 10,
       "community": 0
     },
@@ -5979,7 +5992,7 @@
       "scale": "有规模描述（量级未明）",
       "diversity": "单一任务",
       "annotation": "半自动标注 + 人工核验",
-      "documentation": "论文/官网/加载代码/详细描述",
+      "documentation": "论文/官网/加载代码/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -6066,12 +6079,12 @@
         "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
       }
     ],
-    "qualityScore": 33,
+    "qualityScore": 37,
     "qualityScoreBreakdown": {
       "scale": 3,
       "diversity": 4,
       "annotation": 4,
-      "documentation": 9,
+      "documentation": 12,
       "openness": 10,
       "community": 0
     },
@@ -6079,7 +6092,7 @@
       "scale": "有规模描述（量级未明）",
       "diversity": "单一任务",
       "annotation": "自动标注（VLM + SAM3 跟踪 + 深度反投影）",
-      "documentation": "论文/加载代码/详细描述",
+      "documentation": "论文/加载代码/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -6175,12 +6188,12 @@
       "oxe-schema",
       "rlds"
     ],
-    "qualityScore": 37,
+    "qualityScore": 40,
     "qualityScoreBreakdown": {
       "scale": 3,
       "diversity": 4,
       "annotation": 4,
-      "documentation": 12,
+      "documentation": 15,
       "openness": 10,
       "community": 0
     },
@@ -6188,7 +6201,7 @@
       "scale": "有规模描述（量级未明）",
       "diversity": "单一任务",
       "annotation": "人工标注（自然语言任务指令）",
-      "documentation": "论文/官网/加载代码/详细描述",
+      "documentation": "论文/官网/加载代码/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -6285,12 +6298,12 @@
       "oxe-schema",
       "rlds"
     ],
-    "qualityScore": 37,
+    "qualityScore": 40,
     "qualityScoreBreakdown": {
       "scale": 3,
       "diversity": 4,
       "annotation": 4,
-      "documentation": 12,
+      "documentation": 15,
       "openness": 10,
       "community": 0
     },
@@ -6298,7 +6311,7 @@
       "scale": "有规模描述（量级未明）",
       "diversity": "单一任务",
       "annotation": "自动标注（动作记录）",
-      "documentation": "论文/官网/加载代码/详细描述",
+      "documentation": "论文/官网/加载代码/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -6387,12 +6400,12 @@
         "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
       }
     ],
-    "qualityScore": 61,
+    "qualityScore": 64,
     "qualityScoreBreakdown": {
       "scale": 25,
       "diversity": 4,
       "annotation": 4,
-      "documentation": 12,
+      "documentation": 15,
       "openness": 10,
       "community": 0
     },
@@ -6400,7 +6413,7 @@
       "scale": "≥10万轨迹当量",
       "diversity": "单一任务",
       "annotation": "自动标注 + 人工核验",
-      "documentation": "论文/官网/加载代码/详细描述",
+      "documentation": "论文/官网/加载代码/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -6599,12 +6612,12 @@
     "standards": [
       "lerobot"
     ],
-    "qualityScore": 61,
+    "qualityScore": 64,
     "qualityScoreBreakdown": {
       "scale": 25,
       "diversity": 4,
       "annotation": 4,
-      "documentation": 12,
+      "documentation": 15,
       "openness": 10,
       "community": 0
     },
@@ -6612,7 +6625,7 @@
       "scale": "≥10万轨迹当量",
       "diversity": "单一任务",
       "annotation": "自动标注（VLM + 逆动力学推断）",
-      "documentation": "论文/官网/加载代码/详细描述",
+      "documentation": "论文/官网/加载代码/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -6801,12 +6814,12 @@
         "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
       }
     ],
-    "qualityScore": 61,
+    "qualityScore": 64,
     "qualityScoreBreakdown": {
       "scale": 25,
       "diversity": 4,
       "annotation": 4,
-      "documentation": 12,
+      "documentation": 15,
       "openness": 10,
       "community": 0
     },
@@ -6814,7 +6827,7 @@
       "scale": "≥10万轨迹当量",
       "diversity": "单一任务",
       "annotation": "自动标注（仿真）+ 人工标注（遥操作）",
-      "documentation": "论文/官网/加载代码/详细描述",
+      "documentation": "论文/官网/加载代码/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -6906,12 +6919,12 @@
         "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
       }
     ],
-    "qualityScore": 70,
+    "qualityScore": 73,
     "qualityScoreBreakdown": {
       "scale": 25,
       "diversity": 4,
       "annotation": 12,
-      "documentation": 12,
+      "documentation": 15,
       "openness": 10,
       "community": 0
     },
@@ -6919,7 +6932,7 @@
       "scale": "≥10万轨迹当量",
       "diversity": "单一任务",
       "annotation": "自动标注",
-      "documentation": "论文/官网/加载代码/详细描述",
+      "documentation": "论文/官网/加载代码/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -9839,12 +9852,12 @@
       "rlds",
       "robotwin"
     ],
-    "qualityScore": 42,
+    "qualityScore": 46,
     "qualityScoreBreakdown": {
       "scale": 3,
       "diversity": 4,
       "annotation": 12,
-      "documentation": 9,
+      "documentation": 12,
       "openness": 10,
       "community": 0
     },
@@ -9852,7 +9865,7 @@
       "scale": "有规模描述（量级未明）",
       "diversity": "单一任务",
       "annotation": "自动标注",
-      "documentation": "论文/官网/详细描述",
+      "documentation": "论文/官网/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -12742,12 +12755,12 @@
       "rlds",
       "vlabench"
     ],
-    "qualityScore": 47,
+    "qualityScore": 50,
     "qualityScoreBreakdown": {
       "scale": 3,
       "diversity": 8,
       "annotation": 12,
-      "documentation": 9,
+      "documentation": 12,
       "openness": 10,
       "community": 0
     },
@@ -12755,7 +12768,7 @@
       "scale": "有规模描述（量级未明）",
       "diversity": "2-4 任务/场景",
       "annotation": "自动标注",
-      "documentation": "论文/官网/详细描述",
+      "documentation": "论文/官网/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -13088,12 +13101,12 @@
         "conditions": ""
       }
     ],
-    "qualityScore": 42,
+    "qualityScore": 46,
     "qualityScoreBreakdown": {
       "scale": 3,
       "diversity": 4,
       "annotation": 12,
-      "documentation": 9,
+      "documentation": 12,
       "openness": 10,
       "community": 0
     },
@@ -13101,7 +13114,7 @@
       "scale": "有规模描述（量级未明）",
       "diversity": "单一任务",
       "annotation": "自动标注",
-      "documentation": "论文/官网/详细描述",
+      "documentation": "论文/官网/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -14234,12 +14247,12 @@
       "libero",
       "libero-plus"
     ],
-    "qualityScore": 42,
+    "qualityScore": 46,
     "qualityScoreBreakdown": {
       "scale": 3,
       "diversity": 4,
       "annotation": 12,
-      "documentation": 9,
+      "documentation": 12,
       "openness": 10,
       "community": 0
     },
@@ -14247,7 +14260,7 @@
       "scale": "有规模描述（量级未明）",
       "diversity": "单一任务",
       "annotation": "自动标注",
-      "documentation": "论文/官网/详细描述",
+      "documentation": "论文/官网/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -14664,12 +14677,12 @@
       "lerobot",
       "robochallenge"
     ],
-    "qualityScore": 56,
+    "qualityScore": 59,
     "qualityScoreBreakdown": {
       "scale": 3,
       "diversity": 8,
       "annotation": 20,
-      "documentation": 9,
+      "documentation": 12,
       "openness": 10,
       "community": 0
     },
@@ -14677,7 +14690,7 @@
       "scale": "有规模描述（量级未明）",
       "diversity": "2-4 任务/场景",
       "annotation": "人工标注",
-      "documentation": "论文/官网/详细描述",
+      "documentation": "论文/官网/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -14738,12 +14751,12 @@
       "libero-pro",
       "rlds"
     ],
-    "qualityScore": 39,
+    "qualityScore": 42,
     "qualityScoreBreakdown": {
       "scale": 3,
       "diversity": 4,
       "annotation": 12,
-      "documentation": 6,
+      "documentation": 9,
       "openness": 10,
       "community": 0
     },
@@ -14751,7 +14764,7 @@
       "scale": "有规模描述（量级未明）",
       "diversity": "单一任务",
       "annotation": "自动标注",
-      "documentation": "论文/详细描述",
+      "documentation": "论文/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -14810,12 +14823,12 @@
     "standards": [
       "rlds"
     ],
-    "qualityScore": 60,
+    "qualityScore": 63,
     "qualityScoreBreakdown": {
       "scale": 10,
       "diversity": 8,
       "annotation": 20,
-      "documentation": 6,
+      "documentation": 9,
       "openness": 10,
       "community": 0
     },
@@ -14823,7 +14836,7 @@
       "scale": "≥100轨迹当量",
       "diversity": "2-4 任务/场景",
       "annotation": "人工标注",
-      "documentation": "论文/详细描述",
+      "documentation": "论文/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -14880,12 +14893,12 @@
     "standards": [
       "rlds"
     ],
-    "qualityScore": 47,
+    "qualityScore": 50,
     "qualityScoreBreakdown": {
       "scale": 10,
       "diversity": 4,
       "annotation": 12,
-      "documentation": 6,
+      "documentation": 9,
       "openness": 10,
       "community": 0
     },
@@ -14893,7 +14906,7 @@
       "scale": "≥100轨迹当量",
       "diversity": "单一任务",
       "annotation": "自动标注",
-      "documentation": "论文/详细描述",
+      "documentation": "论文/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -14953,12 +14966,12 @@
     "standards": [
       "rlds"
     ],
-    "qualityScore": 60,
+    "qualityScore": 63,
     "qualityScoreBreakdown": {
       "scale": 10,
       "diversity": 8,
       "annotation": 20,
-      "documentation": 6,
+      "documentation": 9,
       "openness": 10,
       "community": 0
     },
@@ -14966,7 +14979,7 @@
       "scale": "≥100轨迹当量",
       "diversity": "2-4 任务/场景",
       "annotation": "人工标注",
-      "documentation": "论文/详细描述",
+      "documentation": "论文/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -15023,12 +15036,12 @@
     "standards": [
       "rlds"
     ],
-    "qualityScore": 47,
+    "qualityScore": 50,
     "qualityScoreBreakdown": {
       "scale": 10,
       "diversity": 4,
       "annotation": 12,
-      "documentation": 6,
+      "documentation": 9,
       "openness": 10,
       "community": 0
     },
@@ -15036,7 +15049,7 @@
       "scale": "≥100轨迹当量",
       "diversity": "单一任务",
       "annotation": "自动标注",
-      "documentation": "论文/详细描述",
+      "documentation": "论文/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -15097,12 +15110,12 @@
       "oxe-schema",
       "rlds"
     ],
-    "qualityScore": 52,
+    "qualityScore": 56,
     "qualityScoreBreakdown": {
       "scale": 15,
       "diversity": 4,
       "annotation": 12,
-      "documentation": 6,
+      "documentation": 9,
       "openness": 10,
       "community": 0
     },
@@ -15110,7 +15123,7 @@
       "scale": "≥1千轨迹当量",
       "diversity": "单一任务",
       "annotation": "自动标注",
-      "documentation": "论文/详细描述",
+      "documentation": "论文/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -15173,12 +15186,12 @@
       "oxe-schema",
       "rlds"
     ],
-    "qualityScore": 64,
+    "qualityScore": 68,
     "qualityScoreBreakdown": {
       "scale": 15,
       "diversity": 4,
       "annotation": 20,
-      "documentation": 9,
+      "documentation": 12,
       "openness": 10,
       "community": 0
     },
@@ -15186,7 +15199,7 @@
       "scale": "≥1千轨迹当量",
       "diversity": "单一任务",
       "annotation": "人工标注",
-      "documentation": "论文/官网/详细描述",
+      "documentation": "论文/官网/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -15245,12 +15258,12 @@
     "standards": [
       "rlds"
     ],
-    "qualityScore": 56,
+    "qualityScore": 59,
     "qualityScoreBreakdown": {
       "scale": 10,
       "diversity": 4,
       "annotation": 20,
-      "documentation": 6,
+      "documentation": 9,
       "openness": 10,
       "community": 0
     },
@@ -15258,7 +15271,7 @@
       "scale": "≥100轨迹当量",
       "diversity": "单一任务",
       "annotation": "人工标注",
-      "documentation": "论文/详细描述",
+      "documentation": "论文/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -15318,12 +15331,12 @@
         "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
       }
     ],
-    "qualityScore": 58,
+    "qualityScore": 61,
     "qualityScoreBreakdown": {
       "scale": 5,
       "diversity": 8,
       "annotation": 20,
-      "documentation": 9,
+      "documentation": 12,
       "openness": 10,
       "community": 0
     },
@@ -15331,7 +15344,7 @@
       "scale": "小规模",
       "diversity": "2-4 任务/场景",
       "annotation": "人工标注",
-      "documentation": "论文/官网/详细描述",
+      "documentation": "论文/官网/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -15386,12 +15399,12 @@
         "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
       }
     ],
-    "qualityScore": 61,
+    "qualityScore": 64,
     "qualityScoreBreakdown": {
       "scale": 15,
       "diversity": 4,
       "annotation": 20,
-      "documentation": 6,
+      "documentation": 9,
       "openness": 10,
       "community": 0
     },
@@ -15399,7 +15412,7 @@
       "scale": "≥1千轨迹当量",
       "diversity": "单一任务",
       "annotation": "人工标注",
-      "documentation": "论文/详细描述",
+      "documentation": "论文/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -15456,12 +15469,12 @@
         "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
       }
     ],
-    "qualityScore": 71,
+    "qualityScore": 74,
     "qualityScoreBreakdown": {
       "scale": 25,
       "diversity": 8,
       "annotation": 12,
-      "documentation": 9,
+      "documentation": 12,
       "openness": 10,
       "community": 0
     },
@@ -15469,7 +15482,7 @@
       "scale": "≥10万轨迹当量",
       "diversity": "2-4 任务/场景",
       "annotation": "自动标注",
-      "documentation": "论文/官网/详细描述",
+      "documentation": "论文/官网/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -15521,12 +15534,12 @@
         "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
       }
     ],
-    "qualityScore": 48,
+    "qualityScore": 51,
     "qualityScoreBreakdown": {
       "scale": 3,
       "diversity": 4,
       "annotation": 20,
-      "documentation": 6,
+      "documentation": 9,
       "openness": 10,
       "community": 0
     },
@@ -15534,7 +15547,7 @@
       "scale": "有规模描述（量级未明）",
       "diversity": "单一任务",
       "annotation": "人工标注",
-      "documentation": "论文/详细描述",
+      "documentation": "论文/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -15654,12 +15667,12 @@
         "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
       }
     ],
-    "qualityScore": 67,
+    "qualityScore": 70,
     "qualityScoreBreakdown": {
       "scale": 25,
       "diversity": 4,
       "annotation": 12,
-      "documentation": 9,
+      "documentation": 12,
       "openness": 10,
       "community": 0
     },
@@ -15667,7 +15680,7 @@
       "scale": "≥10万轨迹当量",
       "diversity": "单一任务",
       "annotation": "自动标注",
-      "documentation": "论文/官网/详细描述",
+      "documentation": "论文/官网/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
@@ -15724,12 +15737,12 @@
         "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
       }
     ],
-    "qualityScore": 71,
+    "qualityScore": 74,
     "qualityScoreBreakdown": {
       "scale": 25,
       "diversity": 8,
       "annotation": 12,
-      "documentation": 9,
+      "documentation": 12,
       "openness": 10,
       "community": 0
     },
@@ -15737,7 +15750,7 @@
       "scale": "≥10万轨迹当量",
       "diversity": "2-4 任务/场景",
       "annotation": "自动标注",
-      "documentation": "论文/官网/详细描述",
+      "documentation": "论文/官网/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
