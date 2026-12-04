@@ -61,6 +61,8 @@
   window.addEventListener('scroll', onScroll, { passive:true });
   backToTop.addEventListener('click', function(){ window.scrollTo({ top:0, behavior:'smooth' }); });
   // Fade-in scroll animations with stagger
+  // Mount reveal hooks at runtime (no-JS stays fully visible)
+  document.querySelectorAll('.section-header, .feature-card, .blog-home-card, .blog-card, .catalog-preview, .info-grid').forEach(function(el){ el.classList.add('fade-in'); });
   if('IntersectionObserver' in window){
     var obs = new IntersectionObserver(function(entries){
       entries.forEach(function(e){
@@ -70,6 +72,29 @@
     document.querySelectorAll('.fade-in, .scroll-animate').forEach(function(el){ obs.observe(el); });
   } else {
     document.querySelectorAll('.fade-in, .scroll-animate').forEach(function(el){ el.classList.add('visible'); });
+  }
+  // Hero stat count-up (once, in view; respects reduced motion)
+  var counters=document.querySelectorAll('[data-countup]');
+  if(counters.length){
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function countUp(el){
+      var target=parseInt(el.textContent.replace(/\D/g,''),10)||0;
+      if(reduce){el.textContent=target;return;}
+      var t0=null,dur=900;
+      function step(ts){
+        if(!t0)t0=ts;
+        var p=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-p,3);
+        el.textContent=Math.round(target*e);
+        if(p<1)requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    if('IntersectionObserver' in window){
+      var cobs=new IntersectionObserver(function(es){
+        es.forEach(function(e){if(e.isIntersecting){countUp(e.target);cobs.unobserve(e.target);}});
+      },{threshold:.4});
+      counters.forEach(function(el){cobs.observe(el);});
+    } else counters.forEach(countUp);
   }
 })();
 </script>

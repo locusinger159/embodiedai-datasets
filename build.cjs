@@ -832,6 +832,9 @@ function buildAll(lang) {
   siteLabel: isEn ? 'Site' : '官网',
   paperLabel: isEn ? 'Paper' : '论文',
   viewDetail: isEn ? 'View →' : '查看 →',
+  detailLabel: isEn ? 'Details' : '详情',
+  expandTags: isEn ? 'more' : '展开',
+  collapseTags: isEn ? 'Collapse' : '收起',
   resultCount: isEn ? 'Found' : '找到',
   // Recommend page
   recTitle: isEn ? 'Reverse Recommendation' : '反向推荐',

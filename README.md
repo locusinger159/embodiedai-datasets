@@ -149,6 +149,13 @@ embodiedai-datasets/
 
 ## 版本记录
 
+### v2.21 (2026-12-04)
+
+- 🎨 **UI 装潢（UICraft 评审驱动，P1–P3 全清）** — 详情页吸顶锚点 TOC（mono 编号）；列表机构列限宽省略+悬停全名；热门标签渐进披露（top 8 + 展开/收起）；克制 scroll reveal + hero 统计 count-up（尊重 reduced-motion、无 JS 全可见）；表格行新增显式「详情/Details」操作项；分页 15→20/页
+- 🔤 **中文排版升级** — 自托管 Noto Sans SC 子集（400/500/600，按站内用字子集化共 ~656KB，缺字回退系统 CJK）；再生脚本 `scripts/subset-noto.py`；--ink-muted 对比度 4.51→~4.8
+- 📱 **移动端补语言切换**（<900px 原先无法切换中/EN）；blog-card 冲突死规则清理
+- 🐛 修复：标签展开按钮函数名错误；standards 页 i18n 变量误用致列表瘫痪（施工期发现并修复，jsdom 运行时复测三列表页全绿）
+
 ### v2.20 (2026-11-29)
 
 - 📊 **数据集 148→157** — 新增 9 条（全部一手来源验证）：EgoSuite-Open100K（光轮 × HF，100k 小时 Ego）、HiFi-UMI-2K（Simple AI，2k 小时 UMI）、EgoInfinity（Rice，web 视频→4D 数据引擎）、RoboCap LiDAR-100（BitRobot × 速腾，CoRL 2026）、RoboCap-10k（10k 小时 11 国）、Quad Imaginarium（四足）、MobileVLA-CoT（北大，四足决策推理）、UniBot-V1 Challenge（宇树 160h）、UnifoLM-R1-Dex1（宇树 R1 双臂）

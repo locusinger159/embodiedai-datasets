@@ -12,6 +12,7 @@
   </div>
   <p class="detail-org">{{INSTITUTION}}</p>
   <div class="detail-desc">{{DESCRIPTION}}</div>
+  <nav class="detail-toc" id="detailToc" aria-label="Page sections"></nav>
 
   <div class="info-grid">
     <div class="info-card"><div class="info-card-label">{{LABEL_INSTITUTION}}</div><div class="info-card-value">{{INSTITUTION}}</div></div>
@@ -110,6 +111,20 @@
   </div>
 </main>
 {{FOOTER}}
-
+<script>
+(function(){
+  var toc=document.getElementById('detailToc');if(!toc)return;
+  var heads=document.querySelectorAll('.detail-main .section-block > h2');
+  if(!heads.length){toc.style.display='none';return;}
+  var html=[];
+  heads.forEach(function(h,i){
+    var id='sec-'+(i+1);
+    h.parentNode.id=id;
+    var n=(i+1<10?'0':'')+(i+1);
+    html.push('<a href="#'+id+'"><span class="toc-idx">'+n+'</span>'+h.textContent.trim()+'</a>');
+  });
+  toc.innerHTML=html.join('');
+})();
+</script>
 </body>
 </html>
