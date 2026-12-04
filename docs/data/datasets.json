@@ -8950,7 +8950,12 @@
         "技能标签"
       ]
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 usage 训练配方（TFDS 名经 TensorFlow 官方 catalog 核实）"
+      }
+    ],
     "standards": [
       "oxe-schema",
       "rlds"
@@ -8971,6 +8976,14 @@
       "documentation": "论文/官网/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
+    },
+    "usage": {
+      "load": "import tensorflow_datasets as tfds\nds = tfds.load('cmu_play_fusion', split='train')\nfor episode in ds.take(1):\n    for step in episode['steps']:\n        obs, action = step['observation'], step['action']  # observation sub-keys: see official catalog",
+      "deps": [
+        "tensorflow-datasets"
+      ],
+      "preprocess": "RLDS 格式：episode→steps 结构；observation 子键与 split 以 TFDS 官方 catalog 页为准。",
+      "notes": "TFDS 名经官方 catalog 核实（cmu_play_fusion）。"
     }
   },
   {
@@ -9046,7 +9059,12 @@
         "目标条件"
       ]
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 usage 训练配方（TFDS 名经 TensorFlow 官方 catalog 核实）"
+      }
+    ],
     "standards": [
       "oxe-schema",
       "rlds"
@@ -9067,6 +9085,14 @@
       "documentation": "论文/官网/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
+    },
+    "usage": {
+      "load": "import tensorflow_datasets as tfds\nds = tfds.load('nyu_franka_play_dataset_converted_externally_to_rlds', split='train')\nfor episode in ds.take(1):\n    for step in episode['steps']:\n        obs, action = step['observation'], step['action']  # observation sub-keys: see official catalog",
+      "deps": [
+        "tensorflow-datasets"
+      ],
+      "preprocess": "RLDS 格式：episode→steps 结构；observation 子键与 split 以 TFDS 官方 catalog 页为准。",
+      "notes": "TFDS 名经官方 catalog 核实（nyu_franka_play_dataset_converted_externally_to_rlds）。"
     }
   },
   {
@@ -9139,7 +9165,12 @@
         "动作序列"
       ]
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 usage 训练配方（TFDS 名经 TensorFlow 官方 catalog 核实）"
+      }
+    ],
     "standards": [
       "oxe-schema",
       "rlds"
@@ -9160,6 +9191,14 @@
       "documentation": "官网/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
+    },
+    "usage": {
+      "load": "import tensorflow_datasets as tfds\nds = tfds.load('berkeley_autolab_ur5', split='train')\nfor episode in ds.take(1):\n    for step in episode['steps']:\n        obs, action = step['observation'], step['action']  # observation sub-keys: see official catalog",
+      "deps": [
+        "tensorflow-datasets"
+      ],
+      "preprocess": "RLDS 格式：episode→steps 结构；observation 子键与 split 以 TFDS 官方 catalog 页为准。",
+      "notes": "TFDS 名经官方 catalog 核实（berkeley_autolab_ur5）。"
     }
   },
   {
@@ -9234,7 +9273,12 @@
         "动作序列"
       ]
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 usage 训练配方（TFDS 名经 TensorFlow 官方 catalog 核实）"
+      }
+    ],
     "standards": [
       "oxe-schema",
       "rlds"
@@ -9255,6 +9299,14 @@
       "documentation": "官网/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
+    },
+    "usage": {
+      "load": "import tensorflow_datasets as tfds\nds = tfds.load('berkeley_fanuc_manipulation', split='train')\nfor episode in ds.take(1):\n    for step in episode['steps']:\n        obs, action = step['observation'], step['action']  # observation sub-keys: see official catalog",
+      "deps": [
+        "tensorflow-datasets"
+      ],
+      "preprocess": "RLDS 格式：episode→steps 结构；observation 子键与 split 以 TFDS 官方 catalog 页为准。",
+      "notes": "TFDS 名经官方 catalog 核实（berkeley_fanuc_manipulation）。"
     }
   },
   {
@@ -9323,7 +9375,12 @@
         "原语标签"
       ]
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 usage 训练配方（TFDS 名经 TensorFlow 官方 catalog 核实）"
+      }
+    ],
     "standards": [
       "oxe-schema",
       "rlds"
@@ -9344,6 +9401,14 @@
       "documentation": "论文/官网/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
+    },
+    "usage": {
+      "load": "import tensorflow_datasets as tfds\nds = tfds.load('berkeley_cable_routing', split='train')\nfor episode in ds.take(1):\n    for step in episode['steps']:\n        obs, action = step['observation'], step['action']  # observation sub-keys: see official catalog",
+      "deps": [
+        "tensorflow-datasets"
+      ],
+      "preprocess": "RLDS 格式：episode→steps 结构；observation 子键与 split 以 TFDS 官方 catalog 页为准。",
+      "notes": "TFDS 名经官方 catalog 核实（berkeley_cable_routing）。"
     }
   },
   {
@@ -9417,7 +9482,12 @@
         "动作序列"
       ]
     },
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 usage 训练配方（TFDS 名经 TensorFlow 官方 catalog 核实）"
+      }
+    ],
     "standards": [
       "oxe-schema",
       "rlds"
@@ -9438,6 +9508,14 @@
       "documentation": "论文/官网/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
+    },
+    "usage": {
+      "load": "import tensorflow_datasets as tfds\nds = tfds.load('cmu_stretch', split='train')\nfor episode in ds.take(1):\n    for step in episode['steps']:\n        obs, action = step['observation'], step['action']  # observation sub-keys: see official catalog",
+      "deps": [
+        "tensorflow-datasets"
+      ],
+      "preprocess": "RLDS 格式：episode→steps 结构；observation 子键与 split 以 TFDS 官方 catalog 页为准。",
+      "notes": "TFDS 名经官方 catalog 核实（cmu_stretch）。"
     }
   },
   {
@@ -11027,6 +11105,10 @@
       {
         "date": "2026-12",
         "text": "补充 BibTeX 引用（仓库/官网 @misc，无公开论文）"
+      },
+      {
+        "date": "2026-12",
+        "text": "补充 usage 训练配方（LeRobot 官方加载约定 + 条目 HF 仓库参数）"
       }
     ],
     "standards": [
@@ -11048,6 +11130,13 @@
       "documentation": "官网/详细描述",
       "openness": "open",
       "community": "待采集"
+    },
+    "usage": {
+      "load": "from lerobot.common.datasets import LeRobotDataset\nds = LeRobotDataset('unitreerobotics/G1_CameraPackaging_Dataset')",
+      "deps": [
+        "lerobot"
+      ],
+      "notes": "LeRobot 格式，可从 HF Hub 流式读取；加载代码依 LeRobot 官方文档约定，仓库参数取自条目 HF 链接。"
     }
   },
   {
@@ -11103,6 +11192,10 @@
       {
         "date": "2026-11",
         "text": "经 HF meta/info.json 与 tasks.jsonl 核实：修正任务（相机安装）、规模（201 episodes / 172,649 帧）与末端类型（双夹爪）；补充标签与引用"
+      },
+      {
+        "date": "2026-12",
+        "text": "补充 usage 训练配方（LeRobot 官方加载约定 + 条目 HF 仓库参数）"
       }
     ],
     "standards": [
@@ -11124,6 +11217,13 @@
       "documentation": "官网/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
+    },
+    "usage": {
+      "load": "from lerobot.common.datasets import LeRobotDataset\nds = LeRobotDataset('unitreerobotics/G1_Dex1_MountCameraRedGripper_Dataset')",
+      "deps": [
+        "lerobot"
+      ],
+      "notes": "LeRobot 格式，可从 HF Hub 流式读取；加载代码依 LeRobot 官方文档约定，仓库参数取自条目 HF 链接。"
     }
   },
   {
@@ -11178,6 +11278,10 @@
       {
         "date": "2026-11",
         "text": "经 HF meta/info.json 与数据卡核实：修正末端类型（双夹爪）、任务数（单一任务）与相机配置（4 路）；补充标签与引用"
+      },
+      {
+        "date": "2026-12",
+        "text": "补充 usage 训练配方（LeRobot 官方加载约定 + 条目 HF 仓库参数）"
       }
     ],
     "standards": [
@@ -11199,6 +11303,13 @@
       "documentation": "官网/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
+    },
+    "usage": {
+      "load": "from lerobot.common.datasets import LeRobotDataset\nds = LeRobotDataset('unitreerobotics/G1_Dex1_MountCamera_Dataset')",
+      "deps": [
+        "lerobot"
+      ],
+      "notes": "LeRobot 格式，可从 HF Hub 流式读取；加载代码依 LeRobot 官方文档约定，仓库参数取自条目 HF 链接。"
     }
   },
   {
@@ -11254,6 +11365,10 @@
       {
         "date": "2026-11",
         "text": "经 HF meta 核实：补充规模（301 episodes / 281,196 帧）；仓库更名为 G1_Dex3_BlockStacking_Dataset，更新链接；修正名称与相机配置（4 路）"
+      },
+      {
+        "date": "2026-12",
+        "text": "补充 usage 训练配方（LeRobot 官方加载约定 + 条目 HF 仓库参数）"
       }
     ],
     "standards": [
@@ -11275,6 +11390,13 @@
       "documentation": "官网/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
+    },
+    "usage": {
+      "load": "from lerobot.common.datasets import LeRobotDataset\nds = LeRobotDataset('unitreerobotics/G1_Dex3_BlockStacking_Dataset')",
+      "deps": [
+        "lerobot"
+      ],
+      "notes": "LeRobot 格式，可从 HF Hub 流式读取；加载代码依 LeRobot 官方文档约定，仓库参数取自条目 HF 链接。"
     }
   },
   {
@@ -11328,6 +11450,10 @@
       {
         "date": "2026-11",
         "text": "经 HF meta/info.json 核实：补充规模（254 episodes / 178,104 帧），修正本体类型为双臂单元、末端为双夹爪；补充标签与引用"
+      },
+      {
+        "date": "2026-12",
+        "text": "补充 usage 训练配方（LeRobot 官方加载约定 + 条目 HF 仓库参数）"
       }
     ],
     "standards": [
@@ -11349,6 +11475,13 @@
       "documentation": "官网/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
+    },
+    "usage": {
+      "load": "from lerobot.common.datasets import LeRobotDataset\nds = LeRobotDataset('unitreerobotics/Z1_Dual_Dex1_StackBox_Dataset_V2')",
+      "deps": [
+        "lerobot"
+      ],
+      "notes": "LeRobot 格式，可从 HF Hub 流式读取；加载代码依 LeRobot 官方文档约定，仓库参数取自条目 HF 链接。"
     }
   },
   {
@@ -11402,6 +11535,10 @@
       {
         "date": "2026-11",
         "text": "经 HF meta 核实：补充规模（251 episodes / 133,032 帧），修正本体类型为双臂单元、末端为双夹爪、单路相机；补充标签与引用"
+      },
+      {
+        "date": "2026-12",
+        "text": "补充 usage 训练配方（LeRobot 官方加载约定 + 条目 HF 仓库参数）"
       }
     ],
     "standards": [
@@ -11423,6 +11560,13 @@
       "documentation": "官网/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
+    },
+    "usage": {
+      "load": "from lerobot.common.datasets import LeRobotDataset\nds = LeRobotDataset('unitreerobotics/Z1_Dual_Dex1_CleanupPencils_Dataset')",
+      "deps": [
+        "lerobot"
+      ],
+      "notes": "LeRobot 格式，可从 HF Hub 流式读取；加载代码依 LeRobot 官方文档约定，仓库参数取自条目 HF 链接。"
     }
   },
   {
@@ -11540,7 +11684,12 @@
       "venue": "ICML"
     },
     "licenseNotes": "Apache 2.0",
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 usage 训练配方（LeRobot 官方加载约定 + 条目 HF 仓库参数）"
+      }
+    ],
     "standards": [
       "lerobot"
     ],
@@ -11560,6 +11709,13 @@
       "documentation": "论文/官网/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
+    },
+    "usage": {
+      "load": "from lerobot.common.datasets import LeRobotDataset\nds = LeRobotDataset('lerobot/xarm_lift_medium')",
+      "deps": [
+        "lerobot"
+      ],
+      "notes": "LeRobot 格式，可从 HF Hub 流式读取；加载代码依 LeRobot 官方文档约定，仓库参数取自条目 HF 链接。"
     }
   },
   {
@@ -11610,6 +11766,10 @@
       {
         "date": "2026-12",
         "text": "补充 BibTeX 引用（仓库/官网 @misc，无公开论文）"
+      },
+      {
+        "date": "2026-12",
+        "text": "补充 usage 训练配方（LeRobot 官方加载约定 + 条目 HF 仓库参数）"
       }
     ],
     "standards": [
@@ -11631,6 +11791,13 @@
       "documentation": "官网/详细描述",
       "openness": "open",
       "community": "待采集"
+    },
+    "usage": {
+      "load": "from lerobot.common.datasets import LeRobotDataset\nds = LeRobotDataset('lerobot/aloha_sim_insertion_scripted')",
+      "deps": [
+        "lerobot"
+      ],
+      "notes": "LeRobot 格式，可从 HF Hub 流式读取；加载代码依 LeRobot 官方文档约定，仓库参数取自条目 HF 链接。"
     }
   },
   {
@@ -11682,6 +11849,10 @@
       {
         "date": "2026-12",
         "text": "补充 BibTeX 引用（仓库/官网 @misc，无公开论文）"
+      },
+      {
+        "date": "2026-12",
+        "text": "补充 usage 训练配方（LeRobot 官方加载约定 + 条目 HF 仓库参数）"
       }
     ],
     "standards": [
@@ -11703,6 +11874,13 @@
       "documentation": "官网/详细描述",
       "openness": "open",
       "community": "待采集"
+    },
+    "usage": {
+      "load": "from lerobot.common.datasets import LeRobotDataset\nds = LeRobotDataset('lerobot/aloha_sim_insertion_human')",
+      "deps": [
+        "lerobot"
+      ],
+      "notes": "LeRobot 格式，可从 HF Hub 流式读取；加载代码依 LeRobot 官方文档约定，仓库参数取自条目 HF 链接。"
     }
   },
   {
@@ -11754,6 +11932,10 @@
       {
         "date": "2026-12",
         "text": "补充 BibTeX 引用（仓库/官网 @misc，无公开论文）"
+      },
+      {
+        "date": "2026-12",
+        "text": "补充 usage 训练配方（LeRobot 官方加载约定 + 条目 HF 仓库参数）"
       }
     ],
     "standards": [
@@ -11775,6 +11957,13 @@
       "documentation": "官网/详细描述",
       "openness": "open",
       "community": "待采集"
+    },
+    "usage": {
+      "load": "from lerobot.common.datasets import LeRobotDataset\nds = LeRobotDataset('lerobot/box_pnp')",
+      "deps": [
+        "lerobot"
+      ],
+      "notes": "LeRobot 格式，可从 HF Hub 流式读取；加载代码依 LeRobot 官方文档约定，仓库参数取自条目 HF 链接。"
     }
   },
   {
@@ -11827,6 +12016,10 @@
       {
         "date": "2026-12",
         "text": "补充 BibTeX 引用（仓库/官网 @misc，无公开论文）"
+      },
+      {
+        "date": "2026-12",
+        "text": "补充 usage 训练配方（LeRobot 官方加载约定 + 条目 HF 仓库参数）"
       }
     ],
     "standards": [
@@ -11848,6 +12041,13 @@
       "documentation": "官网/详细描述",
       "openness": "open",
       "community": "待采集"
+    },
+    "usage": {
+      "load": "from lerobot.common.datasets import LeRobotDataset\nds = LeRobotDataset('lerobot/orange_cube_pnp_with_force')",
+      "deps": [
+        "lerobot"
+      ],
+      "notes": "LeRobot 格式，可从 HF Hub 流式读取；加载代码依 LeRobot 官方文档约定，仓库参数取自条目 HF 链接。"
     }
   },
   {
@@ -11967,7 +12167,12 @@
       "venue": "arXiv"
     },
     "licenseNotes": "Apache 2.0",
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "补充 usage 训练配方（LeRobot 官方加载约定 + 条目 HF 仓库参数）"
+      }
+    ],
     "standards": [
       "lerobot",
       "libero",
@@ -11989,6 +12194,13 @@
       "documentation": "论文/官网/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
+    },
+    "usage": {
+      "load": "from lerobot.common.datasets import LeRobotDataset\nds = LeRobotDataset('allenai/MolmoAct-Dataset')",
+      "deps": [
+        "lerobot"
+      ],
+      "notes": "LeRobot 格式，可从 HF Hub 流式读取；加载代码依 LeRobot 官方文档约定，仓库参数取自条目 HF 链接。"
     }
   },
   {
@@ -13258,6 +13470,10 @@
       {
         "date": "2026-12",
         "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      },
+      {
+        "date": "2026-12",
+        "text": "补充 usage 训练配方（LeRobot 官方加载约定 + 条目 HF 仓库参数）"
       }
     ],
     "benchmarks": [
@@ -14350,6 +14566,13 @@
       "documentation": "论文/官网/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
+    },
+    "usage": {
+      "load": "from lerobot.common.datasets import LeRobotDataset\nds = LeRobotDataset('Sylvest/LIBERO-plus')",
+      "deps": [
+        "lerobot"
+      ],
+      "notes": "LeRobot 格式，可从 HF Hub 流式读取；加载代码依 LeRobot 官方文档约定，仓库参数取自条目 HF 链接。"
     }
   },
   {
@@ -14404,6 +14627,10 @@
       {
         "date": "2026-12",
         "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      },
+      {
+        "date": "2026-12",
+        "text": "补充 usage 训练配方（LeRobot 官方加载约定 + 条目 HF 仓库参数）"
       }
     ],
     "benchmarks": [
@@ -14780,6 +15007,13 @@
       "documentation": "论文/官网/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
+    },
+    "usage": {
+      "load": "from lerobot.common.datasets import LeRobotDataset\nds = LeRobotDataset('RoboChallenge/Table30')",
+      "deps": [
+        "lerobot"
+      ],
+      "notes": "LeRobot 格式，可从 HF Hub 流式读取；加载代码依 LeRobot 官方文档约定，仓库参数取自条目 HF 链接。"
     }
   },
   {
@@ -14905,6 +15139,10 @@
       {
         "date": "2026-12",
         "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      },
+      {
+        "date": "2026-12",
+        "text": "补充 usage 训练配方（TFDS 名经 TensorFlow 官方 catalog 核实）"
       }
     ],
     "standards": [
@@ -14926,6 +15164,14 @@
       "documentation": "论文/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
+    },
+    "usage": {
+      "load": "import tensorflow_datasets as tfds\nds = tfds.load('asu_table_top_converted_externally_to_rlds', split='train')\nfor episode in ds.take(1):\n    for step in episode['steps']:\n        obs, action = step['observation'], step['action']  # observation sub-keys: see official catalog",
+      "deps": [
+        "tensorflow-datasets"
+      ],
+      "preprocess": "RLDS 格式：episode→steps 结构；observation 子键与 split 以 TFDS 官方 catalog 页为准。",
+      "notes": "TFDS 名经官方 catalog 核实（asu_table_top_converted_externally_to_rlds）。"
     }
   },
   {
@@ -14975,6 +15221,10 @@
       {
         "date": "2026-12",
         "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      },
+      {
+        "date": "2026-12",
+        "text": "补充 usage 训练配方（TFDS 名经 TensorFlow 官方 catalog 核实）"
       }
     ],
     "standards": [
@@ -14996,6 +15246,14 @@
       "documentation": "论文/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
+    },
+    "usage": {
+      "load": "import tensorflow_datasets as tfds\nds = tfds.load('austin_buds_dataset_converted_externally_to_rlds', split='train')\nfor episode in ds.take(1):\n    for step in episode['steps']:\n        obs, action = step['observation'], step['action']  # observation sub-keys: see official catalog",
+      "deps": [
+        "tensorflow-datasets"
+      ],
+      "preprocess": "RLDS 格式：episode→steps 结构；observation 子键与 split 以 TFDS 官方 catalog 页为准。",
+      "notes": "TFDS 名经官方 catalog 核实（austin_buds_dataset_converted_externally_to_rlds）。"
     }
   },
   {
@@ -15048,6 +15306,10 @@
       {
         "date": "2026-12",
         "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      },
+      {
+        "date": "2026-12",
+        "text": "补充 usage 训练配方（TFDS 名经 TensorFlow 官方 catalog 核实）"
       }
     ],
     "standards": [
@@ -15069,6 +15331,14 @@
       "documentation": "论文/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
+    },
+    "usage": {
+      "load": "import tensorflow_datasets as tfds\nds = tfds.load('austin_sailor_dataset_converted_externally_to_rlds', split='train')\nfor episode in ds.take(1):\n    for step in episode['steps']:\n        obs, action = step['observation'], step['action']  # observation sub-keys: see official catalog",
+      "deps": [
+        "tensorflow-datasets"
+      ],
+      "preprocess": "RLDS 格式：episode→steps 结构；observation 子键与 split 以 TFDS 官方 catalog 页为准。",
+      "notes": "TFDS 名经官方 catalog 核实（austin_sailor_dataset_converted_externally_to_rlds）。"
     }
   },
   {
@@ -15118,6 +15388,10 @@
       {
         "date": "2026-12",
         "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      },
+      {
+        "date": "2026-12",
+        "text": "补充 usage 训练配方（TFDS 名经 TensorFlow 官方 catalog 核实）"
       }
     ],
     "standards": [
@@ -15139,6 +15413,14 @@
       "documentation": "论文/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
+    },
+    "usage": {
+      "load": "import tensorflow_datasets as tfds\nds = tfds.load('nyu_door_opening_surprising_effectiveness', split='train')\nfor episode in ds.take(1):\n    for step in episode['steps']:\n        obs, action = step['observation'], step['action']  # observation sub-keys: see official catalog",
+      "deps": [
+        "tensorflow-datasets"
+      ],
+      "preprocess": "RLDS 格式：episode→steps 结构；observation 子键与 split 以 TFDS 官方 catalog 页为准。",
+      "notes": "TFDS 名经官方 catalog 核实（nyu_door_opening_surprising_effectiveness）。"
     }
   },
   {
@@ -15191,6 +15473,10 @@
       {
         "date": "2026-12",
         "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      },
+      {
+        "date": "2026-12",
+        "text": "补充 usage 训练配方（TFDS 名经 TensorFlow 官方 catalog 核实）"
       }
     ],
     "standards": [
@@ -15213,6 +15499,14 @@
       "documentation": "论文/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
+    },
+    "usage": {
+      "load": "import tensorflow_datasets as tfds\nds = tfds.load('taco_play', split='train')\nfor episode in ds.take(1):\n    for step in episode['steps']:\n        obs, action = step['observation'], step['action']  # observation sub-keys: see official catalog",
+      "deps": [
+        "tensorflow-datasets"
+      ],
+      "preprocess": "RLDS 格式：episode→steps 结构；observation 子键与 split 以 TFDS 官方 catalog 页为准。",
+      "notes": "TFDS 名经官方 catalog 核实（taco_play）。"
     }
   },
   {
@@ -15340,6 +15634,10 @@
       {
         "date": "2026-12",
         "text": "补充 BibTeX 引用（arXiv 官方 API 元数据生成）"
+      },
+      {
+        "date": "2026-12",
+        "text": "补充 usage 训练配方（TFDS 名经 TensorFlow 官方 catalog 核实）"
       }
     ],
     "standards": [
@@ -15361,6 +15659,14 @@
       "documentation": "论文/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
+    },
+    "usage": {
+      "load": "import tensorflow_datasets as tfds\nds = tfds.load('viola', split='train')\nfor episode in ds.take(1):\n    for step in episode['steps']:\n        obs, action = step['observation'], step['action']  # observation sub-keys: see official catalog",
+      "deps": [
+        "tensorflow-datasets"
+      ],
+      "preprocess": "RLDS 格式：episode→steps 结构；observation 子键与 split 以 TFDS 官方 catalog 页为准。",
+      "notes": "TFDS 名经官方 catalog 核实（viola）。"
     }
   },
   {
