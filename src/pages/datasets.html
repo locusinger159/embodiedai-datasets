@@ -171,7 +171,7 @@ function handleSearch(){state.search=document.getElementById('searchInput').valu
 function clearFilters(){state.search='';state.robot=[];state.task=[];state.type=[];state.tags=[];state.page=1;document.getElementById('searchInput').value='';update()}
 function goPage(p){state.page=p;update();window.scrollTo({top:400,behavior:'smooth'})}
 document.getElementById('searchInput').addEventListener('keypress',function(e){if(e.key==='Enter')handleSearch()});
-document.getElementById('sortSelect').addEventListener('change',function(){state.sort=this.value;state.sortDir='desc';update()});
+document.getElementById('sortSelect').addEventListener('change',function(){state.sort=this.value;state.sortDir='desc';state.page=1;update();updateSortIndicators()});
 document.querySelectorAll('.view-btn').forEach(function(b){b.addEventListener('click',function(){state.view=this.dataset.view;document.querySelectorAll('.view-btn').forEach(function(x){x.classList.remove('active')});this.classList.add('active');update()});if(b.dataset.view===state.view){b.classList.add('active');b.parentElement.querySelectorAll('.view-btn').forEach(function(x){if(x!==b)x.classList.remove('active')})}});
 
 function toggleDS(id){if(selectedDS.has(id))selectedDS.delete(id);else{if(selectedDS.size>=4)return alert(I.compareLimit||'最多对比 4 个数据集');selectedDS.add(id)}updateCompareBarDS();update()}
@@ -199,6 +199,39 @@ function toggleHighlightDS(){var checked=document.getElementById('highlightDiffD
 function closeCompareDS(){document.getElementById('compareModalDS').classList.remove('visible')}
 document.getElementById('selectAllDS').addEventListener('change',function(){var f=filterData();if(this.checked)f.forEach(function(d){selectedDS.add(d.id)});else selectedDS.clear();updateCompareBarDS();update()});
 document.getElementById('compareModalDS').addEventListener('click',function(e){if(e.target===this)closeCompareDS()});
+
+// Clickable table headers: sort by name / institution / year / quality score
+var sortFields={thName:'name',thOrg:'org',thYear:'year',thQuality:'qualityScore'};
+function updateSortIndicators(){
+  Object.keys(sortFields).forEach(function(id){
+    var el=document.getElementById(id);if(!el)return;
+    if(!el.dataset.base)el.dataset.base=el.textContent.replace(/\s*[↑↓]\s*$/,'');
+    el.classList.add('sortable');
+    if(sortFields[id]===state.sort){
+      el.textContent=el.dataset.base+(state.sortDir==='asc'?' ↑':' ↓');
+      el.setAttribute('aria-sort',state.sortDir==='asc'?'ascending':'descending');
+    }else{
+      el.textContent=el.dataset.base;
+      el.removeAttribute('aria-sort');
+    }
+  });
+}
+document.addEventListener('DOMContentLoaded',function(){
+  Object.keys(sortFields).forEach(function(id){
+    var el=document.getElementById(id);if(!el)return;
+    if(!el.dataset.base)el.dataset.base=el.textContent.replace(/\s*[↑↓]\s*$/,'');
+    el.classList.add('sortable');
+    el.title=I.sortHint||'点击排序';
+    el.addEventListener('click',function(){
+      var f=sortFields[id];
+      if(state.sort===f){state.sortDir=state.sortDir==='asc'?'desc':'asc';}
+      else{state.sort=f;state.sortDir=(f==='name'||f==='org')?'asc':'desc';}
+      var sel=document.getElementById('sortSelect');if(sel)sel.value=f;
+      state.page=1;update();updateSortIndicators();
+    });
+  });
+  updateSortIndicators();
+});
 
 update();
 </script>

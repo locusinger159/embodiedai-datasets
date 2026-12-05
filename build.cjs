@@ -784,6 +784,7 @@ function buildAll(lang) {
   tableQuality: isEn ? 'Quality' : '质量分',
   qualityShort: isEn ? 'Score' : '质量分',
   qualityTitle: isEn ? 'Data quality score (0-100)' : '数据质量评分（0-100）',
+  sortHint: isEn ? 'Click to sort' : '点击排序',
   tableVla: isEn ? 'VLA' : 'VLA 兼容',
   tableLinks: isEn ? 'Links' : '相关链接',
   datasetsUnit: isEn ? 'datasets' : '个数据集',
