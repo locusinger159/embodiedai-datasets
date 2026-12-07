@@ -8,7 +8,7 @@
 
 专注收录全球具身智能、人形机器人、机械臂、移动机器人数据集情报。只做信息汇总与申请导航，助力算法研发。
 
-- 📊 收录 **157** 个数据集
+- 📊 收录 **162** 个数据集
 - 📐 收录 **41** 个数据标准与评测基准
 - 🏆 **10 个 Benchmark 排行榜**（LIBERO / CALVIN / Meta-World / VLABench / RoboTwin / EmbodiedBench / LIBERO-Plus / RoboChallenge / BEHAVIOR-1K / GM-100），335 条模型排行数据
 - 🧠 **AI 论文知识库** — 152 篇学术论文全文嵌入，AI 助手可回答方法论级问题
@@ -16,7 +16,7 @@
 - 🤖 覆盖 **6** 大机器人类型：人形机器人、机械臂、移动机器人、四足机器人、触觉传感、灵巧手
 - 🎯 覆盖 **13** 种任务类型：操作、家居、装配、交互、抓取、动作捕捉、运动控制、导航、物体交互、人机交互、康养护理、人类操作、语言推理
 - 🏷️ 热门标签：世界模型、RLDS、遥操作、VLA、大规模、可供性 等
-- 🏛️ 数据来自 **124** 个全球顶级研究机构
+- 🏛️ 数据来自 **131** 个全球顶级研究机构
 
 ## 功能特性
 
@@ -148,6 +148,12 @@ embodiedai-datasets/
 - 🔀 Pull Request：直接编辑 `docs/data/datasets.json`
 
 ## 版本记录
+
+### v2.23 (2026-12-07)
+
+- 📊 **数据集 157→162** — 缺口扩张新增 4 条（一手来源验证）：THÖR-MAGNI（Örebro，人机共存动作捕捉，CC BY 4.0 / Zenodo）、RoboSpatial（OSU × NVIDIA，空间推理，CVPR 2025 Oral）、BOP-Ask（NYU × NVIDIA，物体交互推理，CVPR 2026）、QUARD（西湖大学，四足多任务 VLA，ECCV 2024）；四足 4→5、语言推理 1→4、人机交互 2→3
+- 🧾 **usage.load 补全 9 条** — behavior-1k / Ego-Exo4D / EPIC-KITCHENS-100 / YouCook2 / AMASS / LAFAN1 / Something-Something V2 / RoboMimic / RoboTurk，均按官方文档或仓库核实
+- 🔍 **月度体检** — 抽查 14 条老条目官网存活：全部在线（RLBench / CALVIN / LIBERO / GraspNet / RH20T / ALOHA 等 GitHub 仓库经 API 核实未归档）；无失效链接需处理
 
 ### v2.22 (2026-12-04)
 
