@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<link rel="canonical" href="https://superdata-robotai.com/blog/vla-lifecycle-survey-2026/">
+<link rel="alternate" hreflang="zh-CN" href="https://superdata-robotai.com/blog/vla-lifecycle-survey-2026/">
+<link rel="alternate" hreflang="en" href="https://superdata-robotai.com/en/blog/vla-lifecycle-survey-2026/">
+<link rel="alternate" hreflang="x-default" href="https://superdata-robotai.com/blog/vla-lifecycle-survey-2026/">
+<meta property="og:url" content="https://superdata-robotai.com/blog/vla-lifecycle-survey-2026/">
+<meta property="og:site_name" content="Superdata RobotAI">
+<meta property="og:image" content="https://superdata-robotai.com/%E5%AD%A6%E7%94%9Fbot.png">
+<meta name="twitter:card" content="summary">
+<meta property="og:title" content="VLA 的下一站：从生命周期综述看「可控性与统一」 | Superdata RobotAI">
+<meta property="og:description" content="arXiv 2611.18372 用「设计—训练—部署」生命周期框架综述了 89 项 VLA 工作、对比 22 个模型，确认三大趋势：训练数据突破遥操作边界、模型尺寸两极分化、通用 VLA 出现。本文结合 GR00T 1.7、Pi API、LingBot-VLA 2.0、WALL-OSS-1.0 与世界-动作模型（VL">
+<meta property="og:type" content="website">
+<meta name="twitter:title" content="VLA 的下一站：从生命周期综述看「可控性与统一」 | Superdata RobotAI">
+<meta name="twitter:description" content="arXiv 2611.18372 用「设计—训练—部署」生命周期框架综述了 89 项 VLA 工作、对比 22 个模型，确认三大趋势：训练数据突破遥操作边界、模型尺寸两极分化、通用 VLA 出现。本文结合 GR00T 1.7、Pi API、LingBot-VLA 2.0、WALL-OSS-1.0 与世界-动作模型（VL">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VLA 的下一站：从生命周期综述看「可控性与统一」 | Superdata RobotAI</title><meta name="description" content="arXiv 2611.18372 用「设计—训练—部署」生命周期框架综述了 89 项 VLA 工作、对比 22 个模型，确认三大趋势：训练数据突破遥操作边界、模型尺寸两极分化、通用 VLA 出现。本文结合 GR00T 1.7、Pi API、LingBot-VLA 2.0、WALL-OSS-1.0 与世界-动作模型（VL"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"VLA 的下一站：从生命周期综述看「可控性与统一」","description":"arXiv 2611.18372 用「设计—训练—部署」生命周期框架综述了 89 项 VLA 工作、对比 22 个模型，确认三大趋势：训练数据突破遥操作边界、模型尺寸两极分化、通用 VLA 出现。本文结合 GR00T 1.7、Pi API、LingBot-VLA 2.0、WALL-OSS-1.0 与世界-动作模型（VLA-JEPA / LaWAM / Noe-0）的一手来源，解读 2026 年 VLA 格局的「可控性与统一」主线，并给出数据选型的三个新判据。","datePublished":"2026-11-29","url":"https://superdata-robotai.com/blog/vla-lifecycle-survey-2026/","inLanguage":"zh-CN","author":{"@type":"Organization","name":"Superdata RobotAI"}}</script>
+<link rel="icon" type="image/png" href="/机器人.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var btn = document.getElementById('hamburgerBtn');
+  var menu = document.getElementById('navMenu');
+  if(btn && menu){
+    btn.addEventListener('click', function(){
+      btn.classList.toggle('open');
+      menu.classList.toggle('open');
+    });
+    menu.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){ btn.classList.remove('open'); menu.classList.remove('open'); });
+    });
+  }
+
+  // Auto card view on mobile for datasets/standards
+  if(window.innerWidth <= 768){
+    if(typeof state !== 'undefined' && state && 'view' in state){ state.view = 'card';
+      if(typeof update === 'function') update();
+    }
+  }
+});
+</script>
+
+</head>
+<body>
+<nav class="navbar">
+  <a href="/" class="nav-logo">
+    <img src="/学生bot.png" alt="Logo">
+    <span class="nav-logo-text">Superdata RobotAI</span>
+  </a>
+  <div class="nav-menu" id="navMenu">
+    <a href="/" class="nav-link ">首页</a>
+    <a href="/datasets/" class="nav-link ">数据集</a>
+    <a href="/standards/" class="nav-link ">数据标准</a>
+    <a href="/benchmarks/" class="nav-link ">排行榜</a>
+    <a href="/tools/" class="nav-link ">工具/平台</a>
+    <a href="/blog/" class="nav-link active">技术博客</a>
+    <a href="/newsletter/" class="nav-link ">订阅</a>
+    <div class="nav-lang-mobile">
+      <a href="/" class="active">中</a>
+      <a href="/en/">EN</a>
+    </div>
+  </div>
+  <div class="nav-lang">
+    <a href="/" class="nav-lang-link active" title="中文">中</a>
+    <span class="nav-lang-sep">/</span>
+    <a href="/en/" class="nav-lang-link" title="English">EN</a>
+  </div>
+  <div class="nav-cta">
+    <a href="https://github.com/locusinger159/embodiedai-datasets" target="_blank" rel="noopener" class="btn btn-ghost">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+      GitHub
+    </a>
+  </div>
+  <button class="hamburger-btn" id="hamburgerBtn" aria-label="菜单">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main class="detail-main">
+  <a href="/blog/" class="back-link">← 返回博客</a>
+  <div class="blog-detail">
+    <div class="blog-detail-header">
+      <h1 class="blog-detail-title">VLA 的下一站：从生命周期综述看「可控性与统一」</h1>
+      <div class="blog-detail-meta">
+        <span>2026-11-29</span>
+        <span>作者 Superdata RobotAI</span>
+      </div>
+      <div class="blog-detail-tags"><span class="blog-tag">VLA</span><span class="blog-tag">综述</span><span class="blog-tag">GR00T</span><span class="blog-tag">LingBot-VLA</span><span class="blog-tag">WALL-OSS</span><span class="blog-tag">世界模型</span><span class="blog-tag">模型架构</span></div>
+    </div>
+    <div class="blog-detail-content"><p>11 月 13 日，一篇 44 页的综述挂上 arXiv：<a href="https://arxiv.org/abs/2611.18372">《Vision-Language-Action Models: A Life-Cycle Survey of Design, Training and Deployment》</a>（Suvarna Kadam, Witsense AI；Soran Parsa, University of Huddersfield；11 月 19 日更新 v2）。它综述了 2022 年 12 月至 2026 年 10 月的 89 项工作，在 7 个设计轴上对比 22 个模型，覆盖操作、导航、人形控制、世界-动作模型与评测。</p>
+
+<p>这篇综述值得本站读者认真读，因为它提供了一个久违的<strong>全景坐标系</strong>：不再孤立争论某个架构好不好，而是把每个设计决策放进「设计 → 训练 → 部署」的生命周期里，考察它的成本与回报。本文先提炼综述确认的三大趋势，再用一手来源盘点 2026 年的模型格局，最后给出我们的解读。</p>
+
+<h2>综述确认的三大趋势</h2>
+
+<h3>趋势一：训练数据突破遥操作边界</h3>
+<p>综述给出的对比非常直观：π0 时代约 10,000 小时遥操作机器人数据，到 GR00T N1.7 已使用 20,000 小时数据，且来源扩展到社区采集 episodes 与第一视角人类视频。<strong>数据配方的变化比架构变化更深刻</strong>——这也是本站把「采集方式」做成一级筛选维度的原因。</p>
+
+<h3>趋势二：模型尺寸两极分化</h3>
+<p>最新模型大多落在 3–7B 参数区间；同时出现了一个 1B 以下的新族群，可以在消费级 GPU 上微调。前者追求泛化上限，后者追求部署可达性——「能不能在你的显卡上跑」正在成为与「成功率多高」同等重要的选型问题。</p>
+
+<h3>趋势三：通用 VLA 出现</h3>
+<p>同时处理操作与导航的 generalist VLA 开始涌现，综述点名 UniVLA 与 Qwen-VLA。阿里 6 月发布的 Qwen-Robot 系列（Manip + Nav + World 三模型矩阵）是这一方向的国内代表，本站此前已有<a href="/blog/qwen-robot-series/">深度解析</a>。</p>
+
+<h3>一个清醒的注脚</h3>
+<p>综述专门回顾了一类证据：<strong>一些在基准上接近满分的 VLA，场景稍作变化就会失败。</strong>这与新华网记录的产业界判断（产线要求 99.9% 可靠率，当前九成多的水平一换物换环境就露怯）互相印证。评测危机是真实的——这也是 RoboDojo 这类<a href="/standards/robodojo/">仿真-真机统一评测基准</a>出现的背景。</p>
+
+<h2>2026 模型格局：五条路线</h2>
+
+<h3>GR00T 1.7：可商用成为分水岭</h3>
+<p>NVIDIA 在<a href="https://developer.nvidia.com/blog/develop-humanoid-robot-policies-end-to-end-with-nvidia-isaac-gr00t/">官方博客</a>中明确：GR00T 1.7 是<strong>首个开放、可商用</strong>的通用人形机器人技能 VLA，采用 Apache 2.0 许可，3B 参数、Cosmos 后端，跨具身、多模态输入（语言 + 图像）输出动作，模型在 GitHub 与 HuggingFace 可得。对产业用户，「可商用」三个字的意义不亚于任何成功率数字：微调、集成、部署的法律障碍被一次性移除。本站 VLA 筛选中的 gr00t 标签已同步更新为 GR00T 1.7。</p>
+
+<h3>Pi API：从论文到服务</h3>
+<p>Physical Intelligence 于 10 月 13 日宣布 <a href="https://www.pi.website/blog/api-beta">Pi API beta</a>：开发者上传自己的机器人数据，在 PI 托管的算力上微调 π 系列模型（π0 / π0.5），再通过云端推理部署到自己的机器人上。前沿 VLA 第一次以「服务」而非「论文 + 权重」的形态交付。对中小团队，这意味着不必自建训练基础设施也能用上第一梯队模型——代价是数据与推理都经过第三方。</p>
+
+<h3>LingBot-VLA：实用主义路线</h3>
+<p>Robbyant 的 LingBot-VLA 走的是「务实」路线（论文标题就叫 <a href="https://arxiv.org/abs/2601.18692">A Pragmatic VLA Foundation Model</a>，1 月 26 日）：约 20,000 小时真机数据、9 种主流双臂构型，在 4 个平台 × 100 任务 × 每任务 130 条后训练 episodes 的系统评测中验证泛化；8 卡训练吞吐 261 samples/s，较现有 VLA 代码库提速 1.5–2.8 倍。</p>
+<p>7 月 7 日的 <a href="https://arxiv.org/abs/2607.06403">2.0 版本</a>把预训练数据扩到约 60,000 小时（50,000 小时机器人轨迹覆盖 20 种构型 + 10,000 小时第一视角人类视频），动作空间扩展到头部、腰部、移动底盘与灵巧手自由度，并引入预测性动力学建模（视频表征模型提供语义先验、深度估计模型提供几何线索）。开放范围需要说清楚：<strong>代码、基座模型与 GM-100 基准数据开源，全量训练语料并未开放</strong>。项目页见 <a href="https://technology.robbyant.com/lingbot-vla/">technology.robbyant.com/lingbot-vla</a>。</p>
+
+<h3>WALL-OSS-1.0：预训练直接驱动行动</h3>
+<p>自变量机器人 11 月 23 日发布 <a href="https://x2robot.com/blog/wall-oss-1">WALL-OSS-1.0</a>，主张「预训练不再只是下游微调的起点，而是直接驱动开放世界中的行动」：单一预训练策略、无需任务专属示范或微调，在<strong>评测者自由选择的 312 个独立任务上取得 55.1% 零样本成功率</strong>，单 checkpoint、推理延迟 &lt;60ms（+RTC），演示覆盖 12 步桌面整理、新工具使用、双臂协调与错误恢复。此前的 <a href="https://arxiv.org/abs/2605.30877">Wall-OSS-0.5</a>（5 月）已提出「预训练一次、到处行动」的 4B 开源方案。「评测者自由选任务」这个评测设计本身，就是对「基准刷分」问题的回应。</p>
+
+<h3>世界-动作模型：先预测未来，再决定动作</h3>
+<p>综述专门对比了 VLA 与世界-动作模型（world-action models，同时预测未来观测与动作）。2026 年这条路线密集落地：</p>
+<ul>
+<li><a href="https://arxiv.org/abs/2602.10098">VLA-JEPA</a>（2 月）：JEPA 式预训练框架，核心是「无泄漏状态预测」——目标编码器从未来帧生成潜表征，学生路径只看当前观测，未来信息仅作监督目标；在潜空间而非像素空间预测，对相机运动与无关背景变化更鲁棒。</li>
+<li><a href="https://arxiv.org/abs/2606.15768">LaWAM</a>（6 月）：用紧凑的潜视觉子目标（latent visual subgoals）向策略暴露预测性动力学，而不是重建未来视频，降低推理开销。</li>
+<li><a href="https://lab.noematrix.ai/blog/1-noe-0-research-preview/">Noe-0</a>（Noematrix，8 月研究预览）：世界-动作模型 + 自研 RoboPocket 采集（头部 + 双腕三视角同步、无需机器人遥操作），<strong>预训练与后训练统一使用无本体数据</strong>，避免遥操作轨迹的停顿、分段与反复修正压缩预训练学到的自然动作分布。其分布式采集网络覆盖 47 城、18 个省级行政区、2000+ 采集人员，累计数据 97,387.7 小时。</li>
+</ul>
+
+<h2>我们的解读：可控性与统一</h2>
+
+<p>把五条路线放在一起，2026 年的主线可以概括为两个词：</p>
+
+<p><strong>统一（unification）</strong>——动作表征、世界建模与语言理解正在收进同一个框架：WALL-OSS 的原生统一基础、Noe-0 的世界-动作联合建模、LingBot 2.0 的预测性动力学、VLA-JEPA 的潜世界模型预训练，方向一致。综述提到的「世界模型几条技术路线趋于融合」（新华网采访中元禾原点的判断）在模型侧得到了印证。</p>
+
+<p><strong>可控性（steerability）</strong>——生命周期的每个环节都在变得可工程化：设计有默认选项（综述附 practitioner's guide）、训练有托管服务（Pi API）、部署有商用许可（GR00T 1.7 Apache 2.0）、评测有自由选任务的真机协议（WALL-OSS）。「能不能控制成本、控制风险、控制迭代节奏」取代「demo 有多惊艳」，成为模型竞争的主轴。</p>
+
+<p>对数据侧，这意味着三个新判据：</p>
+<ol>
+<li><strong>格式收敛</strong>：LeRobot 已成为事实格式标准（GR00T 生态基于其格式），新数据集优先选 LeRobot / Parquet 可直读的；</li>
+<li><strong>动作空间覆盖</strong>：全身自由度（头 / 腰 / 底盘 / 灵巧手）数据开始决定模型上限，只覆盖双臂夹爪的数据集会越来越不够用；</li>
+<li><strong>人类视频配比</strong>：从 LingBot 2.0 的 10k 小时到 GR00T N1.7 的 20k 小时，第一视角人类视频已是预训练主料而非辅料——本站新收录的 <a href="/datasets/egosuite-open100k/">EgoSuite-Open100K</a>、<a href="/datasets/hifi-umi-2k/">HiFi-UMI-2K</a>、<a href="/datasets/egoinfinity/">EgoInfinity</a> 正是这条供应链上的节点。</li>
+</ol>
+
+<p>本站的 VLA 筛选 chips 已扩充至 π0 / π0.5 / OpenVLA / GR00T 1.7 / LingBot-VLA / WALL-OSS / Qwen-Robot / Octo / RT-2 / RDT-1B / ACT，<a href="/datasets/">数据集列表</a>可按框架直接筛选，<a href="/recommend/">反向推荐</a>会给出匹配理由与训练配方。综述给出的坐标系，正好用来检查你的数据配方缺哪一块。</p>
+
+<h2>参考来源</h2>
+<ol>
+<li>Kadam &amp; Parsa, <a href="https://arxiv.org/abs/2611.18372">Vision-Language-Action Models: A Life-Cycle Survey of Design, Training and Deployment</a>, arXiv:2611.18372, 2026-11-13（v2: 11-19）.</li>
+<li>NVIDIA Technical Blog, <a href="https://developer.nvidia.com/blog/develop-humanoid-robot-policies-end-to-end-with-nvidia-isaac-gr00t/">Develop Humanoid Robot Policies End-to-End with NVIDIA Isaac GR00T</a>（GR00T 1.7, Apache 2.0）.</li>
+<li>Physical Intelligence, <a href="https://www.pi.website/blog/api-beta">Frontier Models for Every Robot: Announcing our API beta</a>, 2026-10-13.</li>
+<li>Wu et al., <a href="https://arxiv.org/abs/2601.18692">A Pragmatic VLA Foundation Model</a>（LingBot-VLA）, arXiv:2601.18692, 2026-01-26；项目页 <a href="https://technology.robbyant.com/lingbot-vla/">technology.robbyant.com/lingbot-vla</a>.</li>
+<li>Wu et al., <a href="https://arxiv.org/abs/2607.06403">From Foundation to Application: Improving VLA Models in Practice</a>（LingBot-VLA 2.0）, arXiv:2607.06403, 2026-07-07.</li>
+<li>X Square Robot, <a href="https://x2robot.com/blog/wall-oss-1">WALL-OSS-1.0：知深，行远</a>, 2026-11-23；<a href="https://arxiv.org/abs/2605.30877">Wall-OSS-0.5 Technical Report</a>, arXiv:2605.30877.</li>
+<li><a href="https://arxiv.org/abs/2602.10098">VLA-JEPA: Enhancing Vision-Language-Action Model with Latent World Model</a>, arXiv:2602.10098.</li>
+<li><a href="https://arxiv.org/abs/2606.15768">LaWAM: Latent World Action Models for Efficient Dynamics-Aware Robot Policies</a>, arXiv:2606.15768.</li>
+<li>Noematrix Lab, <a href="https://lab.noematrix.ai/blog/1-noe-0-research-preview/">Noe-0 Research Preview</a>, 2026-08.</li>
+</ol></div>
+  </div>
+</main>
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <img src="/学生bot.png" alt="Logo">
+        Superdata RobotAI
+      </div>
+      <p class="footer-desc">专注收录全球具身智能、人形机器人、机械臂、移动机器人数据集情报。只做一件事：信息汇总 & 申请导航，助力算法研发。</p>
+      <div class="footer-social">
+        <a href="https://github.com/locusinger159/embodiedai-datasets" target="_blank" rel="noopener" class="social-link" title="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        </a>
+        <a href="mailto:embodisets@163.com" class="social-link" title="邮箱">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-section">
+      <h4>快速链接</h4>
+      <div class="footer-links">
+        <a href="/" class="footer-link">首页</a>
+        <a href="/datasets/" class="footer-link">全部数据集</a>
+        <a href="/standards/" class="footer-link">数据标准</a>
+        <a href="/submit/" class="footer-link">提交数据集</a>
+        <a href="/blog/" class="footer-link">技术博客</a>
+        <a href="/newsletter/" class="footer-link">订阅周报</a>
+      </div>
+    </div>
+    <div class="footer-section">
+      <h4>资源</h4>
+      <div class="footer-links">
+        <a href="https://github.com/locusinger159/embodiedai-datasets" target="_blank" rel="noopener" class="footer-link">GitHub 仓库</a>
+        <a href="mailto:embodisets@163.com" class="footer-link">提交反馈</a>
+        <a href="/blog/" class="footer-link">技术博客</a>
+      </div>
+    </div>
+    <div class="footer-section">
+      <h4>联系我们</h4>
+      <div class="footer-links">
+        <span class="footer-link">embodisets@163.com</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copyright">Copyright © 2026 Superdata RobotAI · <a href="https://github.com/locusinger159/embodiedai-datasets" style="color:inherit">CC BY-NC-SA 4.0</a></div>
+    <div class="footer-disclaimer">声明：本网站仅做信息导航，不提供任何数据集下载。数据集版权归原机构/作者所有。数据内容未经授权禁止商业使用。</div>
+  </div>
+</footer>
+<button class="back-to-top" id="backToTop" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+</button>
+<script>
+(function(){
+  var backToTop = document.getElementById('backToTop');
+  if(!backToTop) return;
+  function onScroll(){
+    var y = window.pageYOffset || document.documentElement.scrollTop;
+    if(y > 500) backToTop.classList.add('visible');
+    else backToTop.classList.remove('visible');
+  }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  backToTop.addEventListener('click', function(){ window.scrollTo({ top:0, behavior:'smooth' }); });
+  // Fade-in scroll animations with stagger
+  // Mount reveal hooks at runtime (no-JS stays fully visible)
+  document.querySelectorAll('.section-header, .feature-card, .blog-home-card, .blog-card, .catalog-preview, .info-grid').forEach(function(el){ el.classList.add('fade-in'); });
+  if('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); }
+      });
+    }, { threshold:0.1, rootMargin:'0px 0px -40px 0px' });
+    document.querySelectorAll('.fade-in, .scroll-animate').forEach(function(el){ obs.observe(el); });
+  } else {
+    document.querySelectorAll('.fade-in, .scroll-animate').forEach(function(el){ el.classList.add('visible'); });
+  }
+  // Hero stat count-up (once, in view; respects reduced motion)
+  var counters=document.querySelectorAll('[data-countup]');
+  if(counters.length){
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function countUp(el){
+      var target=parseInt(el.textContent.replace(/\D/g,''),10)||0;
+      if(reduce){el.textContent=target;return;}
+      var t0=null,dur=900;
+      function step(ts){
+        if(!t0)t0=ts;
+        var p=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-p,3);
+        el.textContent=Math.round(target*e);
+        if(p<1)requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+      // Safety net: guarantee the final value even if rAF stalls (background tab, throttling)
+      setTimeout(function(){ el.textContent = target; }, dur + 200);
+    }
+    if('IntersectionObserver' in window){
+      var cobs=new IntersectionObserver(function(es){
+        es.forEach(function(e){if(e.isIntersecting){countUp(e.target);cobs.unobserve(e.target);}});
+      },{threshold:.4});
+      counters.forEach(function(el){cobs.observe(el);});
+    } else counters.forEach(countUp);
+  }
+})();
+</script>
+
+<!-- AI Search Widget — quiet toolbar + search/chat panel -->
+
+
+<div class="search-widget-btns">
+  <button class="search-widget-btn ai-btn" id="aiChatBtn" title="AI assistant">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span id="aiChatBtnLabel">AI 助手</span>
+  </button>
+  <button class="search-widget-btn search-btn" id="aiSearchBtn" title="Semantic search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <span id="aiSearchBtnLabel">搜索</span>
+  </button>
+</div>
+
+<div class="search-widget-overlay" id="aiSearchOverlay">
+  <div class="search-widget-panel">
+    <div class="search-panel-header">
+      <span class="search-panel-title" id="panelTitle">AI 助手</span>
+      <button class="search-panel-close" id="aiSearchClose" aria-label="Close">×</button>
+    </div>
+    <div class="search-panel-input">
+      <input type="text" id="aiSearchInput" placeholder="描述你的需求，如：人形机器人双臂操作数据集..." />
+      <select id="aiModelSelect">
+        <option value="deepseek-v4-flash">DeepSeek V4 Flash</option>
+        <option value="deepseek-chat">DeepSeek V3</option>
+        <option value="deepseek-reasoner">DeepSeek R1</option>
+      </select>
+      <button id="aiSearchSubmit">搜索</button>
+    </div>
+    <div class="search-panel-body" id="aiSearchBody"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const SEARCH_API = 'https://superdaa-search-kuccdqlnpa.cn-hangzhou.fcapp.run/api/search';
+  const CHAT_API = 'https://superdaa-search-kuccdqlnpa.cn-hangzhou.fcapp.run/api/assistant';
+  const isEn = (document.documentElement.lang || 'zh').toLowerCase().startsWith('en');
+  const L = isEn ? {
+    chat: 'AI assistant', search: 'Search', ask: 'Ask', panelChat: 'AI assistant', panelSearch: 'Semantic search',
+    chatPlaceholder: 'Ask about a dataset, e.g. what should I use for tabletop grasping?',
+    searchPlaceholder: 'Describe what you need, e.g. humanoid dual-arm manipulation datasets...',
+    chatEmpty: 'Ask a question to get dataset recommendations. Multi-turn context is kept.',
+    searchEmpty: 'Search across every dataset, standard, and tool in the index.',
+    datasets: 'Datasets', standards: 'Standards', tools: 'Tools',
+    user: 'You', loadingChat: 'Thinking...', loadingSearch: 'Searching...',
+    noResults: 'No matches. Try a different description.', minChars: 'Enter at least 2 characters.',
+    failed: 'Request failed', retry: 'Check your connection and try again.',
+    srcDataset: 'Dataset', srcStandard: 'Standard', srcTool: 'Tool'
+  } : {
+    chat: 'AI 助手', search: '搜索', ask: '提问', panelChat: 'AI 助手', panelSearch: '语义搜索',
+    chatPlaceholder: '向 AI 助手提问，如：我的机械臂要做桌面抓取，推荐什么数据集？',
+    searchPlaceholder: '描述你的需求，如：人形机器人双臂操作数据集...',
+    chatEmpty: '向 AI 助手提问，获取个性化数据集推荐。支持多轮对话，上下文自动关联。',
+    searchEmpty: '在全部数据集、标准与工具中检索。',
+    datasets: '数据集', standards: '标准', tools: '工具',
+    user: '你', loadingChat: 'AI 正在分析...', loadingSearch: '正在搜索...',
+    noResults: '未找到匹配结果，试试换一种描述？', minChars: '请输入至少 2 个字符',
+    failed: '请求失败', retry: '请检查网络连接，或稍后重试',
+    srcDataset: '数据集', srcStandard: '标准', srcTool: '工具'
+  };
+
+  var chatBtn = document.getElementById('aiChatBtn');
+  var searchBtn = document.getElementById('aiSearchBtn');
+  var overlay = document.getElementById('aiSearchOverlay');
+  var closeBtn = document.getElementById('aiSearchClose');
+  var input = document.getElementById('aiSearchInput');
+  var submit = document.getElementById('aiSearchSubmit');
+  var body = document.getElementById('aiSearchBody');
+  var panelTitle = document.getElementById('panelTitle');
+  var mode = 'chat';
+  var chatHistory = [];
+
+  document.getElementById('aiChatBtnLabel').textContent = L.chat;
+  document.getElementById('aiSearchBtnLabel').textContent = L.search;
+
+  function open(m) {
+    mode = m;
+    chatHistory = [];
+    overlay.classList.add('open');
+    panelTitle.textContent = m === 'chat' ? L.panelChat : L.panelSearch;
+    submit.textContent = m === 'chat' ? L.ask : L.search;
+    input.placeholder = m === 'chat' ? L.chatPlaceholder : L.searchPlaceholder;
+    body.innerHTML = '<div class="search-empty">' + (m === 'chat' ? L.chatEmpty : L.searchEmpty) + '</div>';
+    setTimeout(function() { input.focus(); }, 200);
+  }
+  function close() { overlay.classList.remove('open'); }
+  function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  chatBtn.addEventListener('click', function() { open('chat'); });
+  searchBtn.addEventListener('click', function() { open('search'); });
+  closeBtn.addEventListener('click', close);
+  overlay.addEventListener('click', function(e) { if (e.target === overlay) close(); });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && overlay.classList.contains('open')) close();
+    if (e.key === 'k' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); open('search'); }
+  });
+
+  function renderSearch(data) {
+    var h = '';
+    if (data.datasets && data.datasets.length) {
+      h += '<div class="search-result-section"><h3>' + L.datasets + '</h3>';
+      data.datasets.forEach(function(d) {
+        var tags = (d.robotType || []).concat(d.task || []).slice(0, 3);
+        h += '<a href="' + (isEn ? '/en' : '') + '/datasets/' + d.id + '/" class="search-result-item" target="_blank">'
+          + '<div class="search-result-score">' + d.score + '%</div>'
+          + '<div class="search-result-body">'
+          + '<div class="search-result-name">' + esc(d.name) + '</div>'
+          + '<div class="search-result-desc">' + esc(d.notes || '') + '</div>'
+          + '<div class="search-result-tags">' + tags.map(function(t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>'
+          + '</div></a>';
+      });
+      h += '</div>';
+    }
+    if (data.standards && data.standards.length) {
+      h += '<div class="search-result-section"><h3>' + L.standards + '</h3>';
+      data.standards.forEach(function(s) {
+        h += '<a href="' + (isEn ? '/en' : '') + '/standards/' + s.id + '/" class="search-result-item" target="_blank">'
+          + '<div class="search-result-score">' + s.score + '%</div>'
+          + '<div class="search-result-body"><div class="search-result-name">' + esc(s.name) + '</div>'
+          + '<div class="search-result-desc">' + esc(s.notes || '') + '</div></div></a>';
+      });
+      h += '</div>';
+    }
+    if (data.tools && data.tools.length) {
+      h += '<div class="search-result-section"><h3>' + L.tools + '</h3>';
+      data.tools.forEach(function(t) {
+        h += '<a href="' + (isEn ? '/en' : '') + '/tools/' + t.id + '/" class="search-result-item" target="_blank">'
+          + '<div class="search-result-score">' + t.score + '%</div>'
+          + '<div class="search-result-body"><div class="search-result-name">' + esc(t.name) + '</div>'
+          + '<div class="search-result-desc">' + esc(t.notes || '') + '</div></div></a>';
+      });
+      h += '</div>';
+    }
+    if (!h) h = '<div class="search-empty">' + L.noResults + '</div>';
+    body.innerHTML = h;
+  }
+
+  function renderChatHistory() {
+    var h = '';
+    chatHistory.forEach(function(msg) {
+      if (msg.role === 'user') {
+        h += '<div class="chat-message user"><strong>' + L.user + '</strong><br>' + esc(msg.content) + '</div>';
+      } else {
+        h += '<div class="chat-message assistant">' + (msg.reply || '') + '</div>';
+        if (msg.sources && msg.sources.length) {
+          h += '<div class="chat-sources">';
+          msg.sources.forEach(function(s) {
+            var kind = s.type === 'tool' ? 'tools' : s.type === 'standard' ? 'standards' : 'datasets';
+            var label = s.type === 'tool' ? L.srcTool : s.type === 'standard' ? L.srcStandard : L.srcDataset;
+            var url = (isEn ? '/en' : '') + '/' + kind + '/' + s.id + '/';
+            h += '<a href="' + url + '" class="chat-source" target="_blank"><span class="chat-source-type">' + label + '</span>' + esc(s.name) + ' <span class="chat-source-score">' + s.score + '%</span></a>';
+          });
+          h += '</div>';
+        }
+      }
+    });
+    if (!h) h = '<div class="search-empty">' + L.chatEmpty + '</div>';
+    body.innerHTML = h;
+    body.scrollTop = body.scrollHeight;
+  }
+
+  function simpleMarkdown(text) {
+    return esc(text)
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\n- /g, '\n<li>')
+      .replace(/\n(\d+)\. /g, '\n<li>')
+      .replace(/\n\n/g, '</p><p>')
+      .replace(/\n/g, '<br>');
+  }
+
+  async function doSubmit() {
+    var q = input.value.trim();
+    if (q.length < 2) { body.innerHTML = '<div class="search-empty">' + L.minChars + '</div>'; return; }
+    submit.disabled = true;
+    body.innerHTML = '<div class="loading"><div class="spinner"></div><div style="margin-top:12px">' + (mode === 'chat' ? L.loadingChat : L.loadingSearch) + '</div></div>';
+
+    try {
+      if (mode === 'search') {
+        var res = await fetch(SEARCH_API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query: q, lang: isEn ? 'en' : 'zh' })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        var data = await res.json();
+        if (data.error) throw new Error(data.error);
+        renderSearch(data);
+      } else {
+        chatHistory.push({ role: 'user', content: q });
+        var cres = await fetch(CHAT_API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query: q, history: chatHistory.slice(0, -1), model: document.getElementById('aiModelSelect').value })
+        });
+        if (!cres.ok) throw new Error('HTTP ' + cres.status);
+        var cdata = await cres.json();
+        if (cdata.error) throw new Error(cdata.error);
+        chatHistory.push({ role: 'assistant', reply: simpleMarkdown(cdata.reply), sources: cdata.sources });
+        renderChatHistory();
+        input.value = '';
+      }
+    } catch (err) {
+      console.error('[Search] error:', err);
+      body.innerHTML = '<div class="search-error">' + L.failed + '：' + esc(err.message) + '<br><small>' + L.retry + '</small></div>';
+    }
+    submit.disabled = false;
+    setTimeout(function() { input.focus(); }, 100);
+  }
+
+  submit.addEventListener('click', doSubmit);
+  input.addEventListener('keydown', function(e) { if (e.key === 'Enter') doSubmit(); });
+})();
+</script>
+
+</body>
+</html>
