@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<link rel="canonical" href="https://superdata-robotai.com/blog/embodied-ai-h2-2026-working-era/">
+<link rel="alternate" hreflang="zh-CN" href="https://superdata-robotai.com/blog/embodied-ai-h2-2026-working-era/">
+<link rel="alternate" hreflang="en" href="https://superdata-robotai.com/en/blog/embodied-ai-h2-2026-working-era/">
+<link rel="alternate" hreflang="x-default" href="https://superdata-robotai.com/blog/embodied-ai-h2-2026-working-era/">
+<meta property="og:url" content="https://superdata-robotai.com/blog/embodied-ai-h2-2026-working-era/">
+<meta property="og:site_name" content="Superdata RobotAI">
+<meta property="og:image" content="https://superdata-robotai.com/%E5%AD%A6%E7%94%9Fbot.png">
+<meta name="twitter:card" content="summary">
+<meta property="og:title" content="2026 下半年具身智能变局：机器人进入「打工期」 | Superdata RobotAI">
+<meta property="og:description" content="信通院报告显示 2026 上半年全球人形机器人出货超 2.2 万台、国内融资约 935 亿元，但「演示能力不等于产线作业能力」。本文结合新华网 WRC 观察、优必选 Walker S3 发布、智元 AGIBOT WORLD 第四期与 RoboMIND 5000 万下载里程碑，拆解机器人从「展品」到「商品」的转折，以及它">
+<meta property="og:type" content="website">
+<meta name="twitter:title" content="2026 下半年具身智能变局：机器人进入「打工期」 | Superdata RobotAI">
+<meta name="twitter:description" content="信通院报告显示 2026 上半年全球人形机器人出货超 2.2 万台、国内融资约 935 亿元，但「演示能力不等于产线作业能力」。本文结合新华网 WRC 观察、优必选 Walker S3 发布、智元 AGIBOT WORLD 第四期与 RoboMIND 5000 万下载里程碑，拆解机器人从「展品」到「商品」的转折，以及它">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 下半年具身智能变局：机器人进入「打工期」 | Superdata RobotAI</title><meta name="description" content="信通院报告显示 2026 上半年全球人形机器人出货超 2.2 万台、国内融资约 935 亿元，但「演示能力不等于产线作业能力」。本文结合新华网 WRC 观察、优必选 Walker S3 发布、智元 AGIBOT WORLD 第四期与 RoboMIND 5000 万下载里程碑，拆解机器人从「展品」到「商品」的转折，以及它"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"2026 下半年具身智能变局：机器人进入「打工期」","description":"信通院报告显示 2026 上半年全球人形机器人出货超 2.2 万台、国内融资约 935 亿元，但「演示能力不等于产线作业能力」。本文结合新华网 WRC 观察、优必选 Walker S3 发布、智元 AGIBOT WORLD 第四期与 RoboMIND 5000 万下载里程碑，拆解机器人从「展品」到「商品」的转折，以及它对数据集选型的三个直接影响。","datePublished":"2026-11-29","url":"https://superdata-robotai.com/blog/embodied-ai-h2-2026-working-era/","inLanguage":"zh-CN","author":{"@type":"Organization","name":"Superdata RobotAI"}}</script>
+<link rel="icon" type="image/png" href="/机器人.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var btn = document.getElementById('hamburgerBtn');
+  var menu = document.getElementById('navMenu');
+  if(btn && menu){
+    btn.addEventListener('click', function(){
+      btn.classList.toggle('open');
+      menu.classList.toggle('open');
+    });
+    menu.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){ btn.classList.remove('open'); menu.classList.remove('open'); });
+    });
+  }
+
+  // Auto card view on mobile for datasets/standards
+  if(window.innerWidth <= 768){
+    if(typeof state !== 'undefined' && state && 'view' in state){ state.view = 'card';
+      if(typeof update === 'function') update();
+    }
+  }
+});
+</script>
+
+</head>
+<body>
+<nav class="navbar">
+  <a href="/" class="nav-logo">
+    <img src="/学生bot.png" alt="Logo">
+    <span class="nav-logo-text">Superdata RobotAI</span>
+  </a>
+  <div class="nav-menu" id="navMenu">
+    <a href="/" class="nav-link ">首页</a>
+    <a href="/datasets/" class="nav-link ">数据集</a>
+    <a href="/standards/" class="nav-link ">数据标准</a>
+    <a href="/benchmarks/" class="nav-link ">排行榜</a>
+    <a href="/tools/" class="nav-link ">工具/平台</a>
+    <a href="/blog/" class="nav-link active">技术博客</a>
+    <a href="/newsletter/" class="nav-link ">订阅</a>
+    <div class="nav-lang-mobile">
+      <a href="/" class="active">中</a>
+      <a href="/en/">EN</a>
+    </div>
+  </div>
+  <div class="nav-lang">
+    <a href="/" class="nav-lang-link active" title="中文">中</a>
+    <span class="nav-lang-sep">/</span>
+    <a href="/en/" class="nav-lang-link" title="English">EN</a>
+  </div>
+  <div class="nav-cta">
+    <a href="https://github.com/locusinger159/embodiedai-datasets" target="_blank" rel="noopener" class="btn btn-ghost">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+      GitHub
+    </a>
+  </div>
+  <button class="hamburger-btn" id="hamburgerBtn" aria-label="菜单">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main class="detail-main">
+  <a href="/blog/" class="back-link">← 返回博客</a>
+  <div class="blog-detail">
+    <div class="blog-detail-header">
+      <h1 class="blog-detail-title">2026 下半年具身智能变局：机器人进入「打工期」</h1>
+      <div class="blog-detail-meta">
+        <span>2026-11-29</span>
+        <span>作者 Superdata RobotAI</span>
+      </div>
+      <div class="blog-detail-tags"><span class="blog-tag">具身智能</span><span class="blog-tag">行业趋势</span><span class="blog-tag">人形机器人</span><span class="blog-tag">商业化</span><span class="blog-tag">数据采集</span><span class="blog-tag">政策</span></div>
+    </div>
+    <div class="blog-detail-content"><p>11 月 29 日，优必选发布新一代工业人形机器人 <a href="https://finance.sina.com.cn/stock/t/2026-11-29/doc-inkakuah8649549.shtml">Walker S3</a>。发布会的关键词不再是「能跑能跳」，而是「零代码部署」「越用越聪明」「单次作业 8 小时」。同一天写下这篇文章，我们想回答一个问题：2026 下半年，具身智能行业到底变了什么？</p>
+
+<p>答案可以概括成一句话：<strong>机器人进入了「打工期」——评价标准从「能做什么」变成了「做什么划算」。</strong>这个判断不是我们的发明，新华网在 9 月的世界机器人大会观察中就直接用了<a href="https://www.news.cn/finance/20260910/1a145978d67f44168bd96696437348e6/c.html">「机器人进入打工期」</a>这个标题。本文把政策、资本、产品、数据四条线索拼起来，给出我们的解读。</p>
+
+<h2>数字里的热与冷</h2>
+
+<p>中国信通院 10 月发布的<a href="https://www.caict.ac.cn/kxyj/qwfb/ztbg/202610/P020261024380797577424.pdf">《具身智能发展报告（2026 年）》</a>（82 页）给出了上半年最完整的一组数字：</p>
+
+<ul>
+<li><strong>出货</strong>：2026 上半年全球人形机器人出货量超过 2.2 万台，同比增长近 300%（Counterpoint 口径），其中五家国内整机厂商出货占比合计超过 86%。</li>
+<li><strong>新品</strong>：世界机器人大会发布新品从 2025 年的 123 款增至 2026 年的 311 款，同比增长超过一倍。</li>
+<li><strong>资本</strong>：据 IT 桔子统计，上半年国内具身智能融资 322 起、约 935 亿元，较上年同期提升约 5 倍——仅半年就超过 2025 全年的 735 亿元；百亿估值企业增至 20 家，多数侧重具身大脑。</li>
+<li><strong>政策</strong>：从「十五五」规划定调，到实景实训专项行动提出年底前推动机器人从「演示表演」转向常态化「作业模式」、落地超万台设备。</li>
+</ul>
+
+<p>但报告的另一面同样直白。它明确提醒：<strong>演示级能力进步不等于真实产线作业能力</strong>，技术路线尚未收敛，实际运行仍高度依赖场景改造、定制化调试和人工保障。</p>
+
+<blockquote>出货量增长不等于持续有效运营，意向订单增加也不等于回款、复购和商业闭环。——信通院《具身智能发展报告（2026 年）》</blockquote>
+
+<p>出货结构更能说明问题。按报告引用的 Counterpoint 数据，上半年出货中<strong>文娱商演和科教数采合计占比超过 60%</strong>，导览导购约占 19%，智能制造和仓储物流分别约占 13% 和 5%。也就是说，真正「进厂打工」的机器人仍是少数，「打工期」刚刚开场。</p>
+
+<table>
+<thead><tr><th>应用场景</th><th>H1 2026 出货占比</th><th>性质</th></tr></thead>
+<tbody>
+<tr><td>文娱商演 + 科教数采</td><td>&gt;60%</td><td>展示 / 研究</td></tr>
+<tr><td>导览导购</td><td>约 19%</td><td>轻作业</td></tr>
+<tr><td>智能制造</td><td>约 13%</td><td>真实作业</td></tr>
+<tr><td>仓储物流</td><td>约 5%</td><td>真实作业</td></tr>
+</tbody>
+</table>
+
+<p>这里必须提醒一个<strong>统计口径问题</strong>：新华网在同一篇报道中引用 IDC 数据称「2026 上半年仅中国人形机器人出货量就已超 4 万台」，与 Counterpoint 的「全球 2.2 万+」差异巨大。两家机构的统计范围、品类定义和渠道口径都不同。读任何出货数字之前先问口径——这也是本站坚持每个数字附来源的原因。</p>
+
+<h2>从发布会到采购日：订单成为硬通货</h2>
+
+<p>8 月 19 日开幕的第十一届世界机器人大会（373 家企业、3000 件展品、311 款新品）首次设置「采购日」：49 家央企组团进场，带着 12 个真实工程场景来找机器人。同一天，宇树科技登陆科创板，上市首日收涨 460%。资本没有退潮，但逻辑换了——出货量、产线工时、复购率开始取代炫酷动作成为新的硬通货。</p>
+
+<p>新华网记录的几个现场案例，比任何融资数字都更能说明「打工期」的含义：</p>
+
+<ul>
+<li><strong>智身科技</strong>：成立两年半，截至 2026 年 6 月累计量产机器人超 15000 台，四足机器人在安防部署数千台、电力行业交付上百个巡检项目、进入全国 100 余家消防总队。策略是「沿途下蛋」——先让能落地的产品在真实场景创造价值。</li>
+<li><strong>自变量机器人</strong>：复刻全球直播过的物流分拣产线，分拣效率 1911 件/小时、准确率 98%，相比海外头部企业（约 1250–1300 件/小时）提升近 45%，而整体部署成本仅为对方的 30% 左右。</li>
+<li><strong>非夕、灵初智能等</strong>：清一色展示「底盘 + 双臂」构型，放弃双足、五指变两指夹爪。这不是技术倒退，而是产业对性价比的理性回应。</li>
+</ul>
+
+<p>元禾原点合伙人米菲在采访中的判断值得抄在本子上：本体之间的技术代际差几乎拉不开，投资重心只能落到<strong>数据飞轮、工程执行、商业化验证</strong>上；真正拉开差距的是机器人大脑换一个操作物、换一个环境之后成功率能保住多少。她还提醒：大量所谓「出货」是开发者买回去研究，不是客户买回去干活——持续复购比任何发布会都有说服力。</p>
+
+<h2>Walker S3：把数据飞轮写进产品</h2>
+
+<p>回到 11 月 29 日的 Walker S3。硬件参数足够亮眼：端侧算力 2070 TOPS（较上代提升 5–6 倍）、身高 1.74 米、51 个自由度、整机 59.3kg（减重 14.29%）、单次作业最长 8 小时、双电池热插拔；感知端采用 9 目分布式全景矩阵 + 自研 3MP 双目立体视觉的纯视觉方案，识别精度提升 46%。</p>
+
+<p>但我们认为更值得注意的是三个「软件」设计：</p>
+
+<ul>
+<li><strong>Thinker-RSI 自进化机制</strong>：机器人在现场作业中积累真实工况数据、自动处理异常场景，把实战经验沉淀为自身技能——官方表述是「越用越聪明」。这等于把数据飞轮做成了产品功能。</li>
+<li><strong>Co-Agent 群脑网络 3.0</strong>：多机自主任务拆解与分配、毫秒级同步协同，配套覆盖数据采集、模型训练、仿真测试到真机部署的一站式开发平台。</li>
+<li><strong>VLA 零代码部署</strong>：摆脱定制化编程，新任务适配效率提升 50% 以上。</li>
+</ul>
+
+<p>换句话说，头部厂商的竞争焦点正在从「本体参数」转向「数据闭环的转速」。这与米菲「看数据飞轮结构」的投资判断、与信通院「实景实训」的政策指向，是同一件事的三个侧面。</p>
+
+<h2>数据侧的回应：从操作难度到决策难度</h2>
+
+<p>行业变局在数据集侧有两个标志性事件，本站均已更新条目：</p>
+
+<p><strong>智元 AGIBOT WORLD 第四期「具身推理」（Physical Reasoning）</strong>：10 月 22 日开源，首批 150 小时真机数据，是行业首个真实场景 Physical Agent 数据集。任务设计从「操作难度」转向「决策难度」——围绕物品数量、遮挡关系、位置占用、任务进度，构造同一任务不同状态的决策场景，覆盖属性选择、条件判断、操作可行性评估、目标搜索、长程规划、过程记忆等九类逻辑推理场景。详见 <a href="/datasets/agibot-world/">AGIBOT WORLD 条目</a>与<a href="https://www.agibot.com.cn/article/315/detail/250.html">官方发布</a>。</p>
+
+<p><strong>RoboMIND 全球累计下载突破 5000 万</strong>：10 月 29 日，北京人形机器人创新中心宣布 RoboMIND 成为具身智能领域全球下载量最高、增速最快的开源数据集。详见 <a href="/datasets/robomind/">RoboMIND 条目</a>与<a href="https://www.ncsti.gov.cn/kjdt/scyq/bjjjjskfq/jkdt/202610/t20261029_259811.html">官方通报</a>。</p>
+
+<p>两件事指向同一个结论：<strong>稀缺的数据正在从「难做的动作」变成「难判断的情境」。</strong>当机器人真的进厂打工，它缺的不再是抓取的轨迹，而是「该不该抓、先抓哪个、抓错了怎么办」的决策证据。</p>
+
+<h2>对数据集选型的三个直接影响</h2>
+
+<ol>
+<li><strong>看采集方式与场景多样性</strong>：产线要求 99.9% 的可靠率，而当前模型一换物、换环境就露怯。选型时优先看 quality.collection（真机遥操作 / UMI 便携 / 人类视频）与场景覆盖，而不是只看小时数。本站<a href="/datasets/">数据集列表</a>支持按采集方式筛选。</li>
+<li><strong>看决策与推理覆盖</strong>：AGIBOT 第四期这类「决策难度」数据是下一阶段的稀缺资源；做移动操作或长程任务的团队应开始关注推理标注与思维链数据。</li>
+<li><strong>看开放性与质量证据</strong>：许可证（SPDX）、标注质量、文档完整度决定了数据能不能进商业闭环。本站新增的<a href="/datasets/">五维质量评分</a>与<a href="/recommend/">反向推荐</a>就是为这类决策设计的——每个分数都附得分依据。</li>
+</ol>
+
+<p>「打工期」对数据基础设施的要求，和对机器人本体的要求一样苛刻：可追溯、可复现、可算账。我们会持续跟踪这条线索。</p>
+
+<h2>参考来源</h2>
+<ol>
+<li>中国信通院：<a href="https://www.caict.ac.cn/kxyj/qwfb/ztbg/202610/P020261024380797577424.pdf">《具身智能发展报告（2026 年）》</a>，2026 年 10 月。</li>
+<li>新华网：<a href="https://www.news.cn/finance/20260910/1a145978d67f44168bd96696437348e6/c.html">科创「智」高点丨产需共融引领产业变局：机器人进入「打工期」 真实订单检验企业成色</a>，2026-09-10。</li>
+<li>新浪财经（雷递）：<a href="https://finance.sina.com.cn/stock/t/2026-11-29/doc-inkakuah8649549.shtml">优必选发布新一代人形机器人 Walker S3</a>，2026-11-29。</li>
+<li>智元机器人：<a href="https://www.agibot.com.cn/article/315/detail/250.html">AI WAVE 新品发布（AGIBOT WORLD 第四期具身推理）</a>，2026-10-22。</li>
+<li>北京亦庄（国家科技创新网）：<a href="https://www.ncsti.gov.cn/kjdt/scyq/bjjjjskfq/jkdt/202610/t20261029_259811.html">RoboMIND 全球下载破 5000 万</a>，2026-10-29。</li>
+</ol></div>
+  </div>
+</main>
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <img src="/学生bot.png" alt="Logo">
+        Superdata RobotAI
+      </div>
+      <p class="footer-desc">专注收录全球具身智能、人形机器人、机械臂、移动机器人数据集情报。只做一件事：信息汇总 & 申请导航，助力算法研发。</p>
+      <div class="footer-social">
+        <a href="https://github.com/locusinger159/embodiedai-datasets" target="_blank" rel="noopener" class="social-link" title="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        </a>
+        <a href="mailto:embodisets@163.com" class="social-link" title="邮箱">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-section">
+      <h4>快速链接</h4>
+      <div class="footer-links">
+        <a href="/" class="footer-link">首页</a>
+        <a href="/datasets/" class="footer-link">全部数据集</a>
+        <a href="/standards/" class="footer-link">数据标准</a>
+        <a href="/submit/" class="footer-link">提交数据集</a>
+        <a href="/blog/" class="footer-link">技术博客</a>
+        <a href="/newsletter/" class="footer-link">订阅周报</a>
+      </div>
+    </div>
+    <div class="footer-section">
+      <h4>资源</h4>
+      <div class="footer-links">
+        <a href="https://github.com/locusinger159/embodiedai-datasets" target="_blank" rel="noopener" class="footer-link">GitHub 仓库</a>
+        <a href="mailto:embodisets@163.com" class="footer-link">提交反馈</a>
+        <a href="/blog/" class="footer-link">技术博客</a>
+      </div>
+    </div>
+    <div class="footer-section">
+      <h4>联系我们</h4>
+      <div class="footer-links">
+        <span class="footer-link">embodisets@163.com</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copyright">Copyright © 2026 Superdata RobotAI · <a href="https://github.com/locusinger159/embodiedai-datasets" style="color:inherit">CC BY-NC-SA 4.0</a></div>
+    <div class="footer-disclaimer">声明：本网站仅做信息导航，不提供任何数据集下载。数据集版权归原机构/作者所有。数据内容未经授权禁止商业使用。</div>
+  </div>
+</footer>
+<button class="back-to-top" id="backToTop" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+</button>
+<script>
+(function(){
+  var backToTop = document.getElementById('backToTop');
+  if(!backToTop) return;
+  function onScroll(){
+    var y = window.pageYOffset || document.documentElement.scrollTop;
+    if(y > 500) backToTop.classList.add('visible');
+    else backToTop.classList.remove('visible');
+  }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  backToTop.addEventListener('click', function(){ window.scrollTo({ top:0, behavior:'smooth' }); });
+  // Fade-in scroll animations with stagger
+  // Mount reveal hooks at runtime (no-JS stays fully visible)
+  document.querySelectorAll('.section-header, .feature-card, .blog-home-card, .blog-card, .catalog-preview, .info-grid').forEach(function(el){ el.classList.add('fade-in'); });
+  if('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); }
+      });
+    }, { threshold:0.1, rootMargin:'0px 0px -40px 0px' });
+    document.querySelectorAll('.fade-in, .scroll-animate').forEach(function(el){ obs.observe(el); });
+  } else {
+    document.querySelectorAll('.fade-in, .scroll-animate').forEach(function(el){ el.classList.add('visible'); });
+  }
+  // Hero stat count-up (once, in view; respects reduced motion)
+  var counters=document.querySelectorAll('[data-countup]');
+  if(counters.length){
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function countUp(el){
+      var target=parseInt(el.textContent.replace(/\D/g,''),10)||0;
+      if(reduce){el.textContent=target;return;}
+      var t0=null,dur=900;
+      function step(ts){
+        if(!t0)t0=ts;
+        var p=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-p,3);
+        el.textContent=Math.round(target*e);
+        if(p<1)requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+      // Safety net: guarantee the final value even if rAF stalls (background tab, throttling)
+      setTimeout(function(){ el.textContent = target; }, dur + 200);
+    }
+    if('IntersectionObserver' in window){
+      var cobs=new IntersectionObserver(function(es){
+        es.forEach(function(e){if(e.isIntersecting){countUp(e.target);cobs.unobserve(e.target);}});
+      },{threshold:.4});
+      counters.forEach(function(el){cobs.observe(el);});
+    } else counters.forEach(countUp);
+  }
+})();
+</script>
+
+<!-- AI Search Widget — quiet toolbar + search/chat panel -->
+
+
+<div class="search-widget-btns">
+  <button class="search-widget-btn ai-btn" id="aiChatBtn" title="AI assistant">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span id="aiChatBtnLabel">AI 助手</span>
+  </button>
+  <button class="search-widget-btn search-btn" id="aiSearchBtn" title="Semantic search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <span id="aiSearchBtnLabel">搜索</span>
+  </button>
+</div>
+
+<div class="search-widget-overlay" id="aiSearchOverlay">
+  <div class="search-widget-panel">
+    <div class="search-panel-header">
+      <span class="search-panel-title" id="panelTitle">AI 助手</span>
+      <button class="search-panel-close" id="aiSearchClose" aria-label="Close">×</button>
+    </div>
+    <div class="search-panel-input">
+      <input type="text" id="aiSearchInput" placeholder="描述你的需求，如：人形机器人双臂操作数据集..." />
+      <select id="aiModelSelect">
+        <option value="deepseek-v4-flash">DeepSeek V4 Flash</option>
+        <option value="deepseek-chat">DeepSeek V3</option>
+        <option value="deepseek-reasoner">DeepSeek R1</option>
+      </select>
+      <button id="aiSearchSubmit">搜索</button>
+    </div>
+    <div class="search-panel-body" id="aiSearchBody"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const SEARCH_API = 'https://superdaa-search-kuccdqlnpa.cn-hangzhou.fcapp.run/api/search';
+  const CHAT_API = 'https://superdaa-search-kuccdqlnpa.cn-hangzhou.fcapp.run/api/assistant';
+  const isEn = (document.documentElement.lang || 'zh').toLowerCase().startsWith('en');
+  const L = isEn ? {
+    chat: 'AI assistant', search: 'Search', ask: 'Ask', panelChat: 'AI assistant', panelSearch: 'Semantic search',
+    chatPlaceholder: 'Ask about a dataset, e.g. what should I use for tabletop grasping?',
+    searchPlaceholder: 'Describe what you need, e.g. humanoid dual-arm manipulation datasets...',
+    chatEmpty: 'Ask a question to get dataset recommendations. Multi-turn context is kept.',
+    searchEmpty: 'Search across every dataset, standard, and tool in the index.',
+    datasets: 'Datasets', standards: 'Standards', tools: 'Tools',
+    user: 'You', loadingChat: 'Thinking...', loadingSearch: 'Searching...',
+    noResults: 'No matches. Try a different description.', minChars: 'Enter at least 2 characters.',
+    failed: 'Request failed', retry: 'Check your connection and try again.',
+    srcDataset: 'Dataset', srcStandard: 'Standard', srcTool: 'Tool'
+  } : {
+    chat: 'AI 助手', search: '搜索', ask: '提问', panelChat: 'AI 助手', panelSearch: '语义搜索',
+    chatPlaceholder: '向 AI 助手提问，如：我的机械臂要做桌面抓取，推荐什么数据集？',
+    searchPlaceholder: '描述你的需求，如：人形机器人双臂操作数据集...',
+    chatEmpty: '向 AI 助手提问，获取个性化数据集推荐。支持多轮对话，上下文自动关联。',
+    searchEmpty: '在全部数据集、标准与工具中检索。',
+    datasets: '数据集', standards: '标准', tools: '工具',
+    user: '你', loadingChat: 'AI 正在分析...', loadingSearch: '正在搜索...',
+    noResults: '未找到匹配结果，试试换一种描述？', minChars: '请输入至少 2 个字符',
+    failed: '请求失败', retry: '请检查网络连接，或稍后重试',
+    srcDataset: '数据集', srcStandard: '标准', srcTool: '工具'
+  };
+
+  var chatBtn = document.getElementById('aiChatBtn');
+  var searchBtn = document.getElementById('aiSearchBtn');
+  var overlay = document.getElementById('aiSearchOverlay');
+  var closeBtn = document.getElementById('aiSearchClose');
+  var input = document.getElementById('aiSearchInput');
+  var submit = document.getElementById('aiSearchSubmit');
+  var body = document.getElementById('aiSearchBody');
+  var panelTitle = document.getElementById('panelTitle');
+  var mode = 'chat';
+  var chatHistory = [];
+
+  document.getElementById('aiChatBtnLabel').textContent = L.chat;
+  document.getElementById('aiSearchBtnLabel').textContent = L.search;
+
+  function open(m) {
+    mode = m;
+    chatHistory = [];
+    overlay.classList.add('open');
+    panelTitle.textContent = m === 'chat' ? L.panelChat : L.panelSearch;
+    submit.textContent = m === 'chat' ? L.ask : L.search;
+    input.placeholder = m === 'chat' ? L.chatPlaceholder : L.searchPlaceholder;
+    body.innerHTML = '<div class="search-empty">' + (m === 'chat' ? L.chatEmpty : L.searchEmpty) + '</div>';
+    setTimeout(function() { input.focus(); }, 200);
+  }
+  function close() { overlay.classList.remove('open'); }
+  function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  chatBtn.addEventListener('click', function() { open('chat'); });
+  searchBtn.addEventListener('click', function() { open('search'); });
+  closeBtn.addEventListener('click', close);
+  overlay.addEventListener('click', function(e) { if (e.target === overlay) close(); });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && overlay.classList.contains('open')) close();
+    if (e.key === 'k' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); open('search'); }
+  });
+
+  function renderSearch(data) {
+    var h = '';
+    if (data.datasets && data.datasets.length) {
+      h += '<div class="search-result-section"><h3>' + L.datasets + '</h3>';
+      data.datasets.forEach(function(d) {
+        var tags = (d.robotType || []).concat(d.task || []).slice(0, 3);
+        h += '<a href="' + (isEn ? '/en' : '') + '/datasets/' + d.id + '/" class="search-result-item" target="_blank">'
+          + '<div class="search-result-score">' + d.score + '%</div>'
+          + '<div class="search-result-body">'
+          + '<div class="search-result-name">' + esc(d.name) + '</div>'
+          + '<div class="search-result-desc">' + esc(d.notes || '') + '</div>'
+          + '<div class="search-result-tags">' + tags.map(function(t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>'
+          + '</div></a>';
+      });
+      h += '</div>';
+    }
+    if (data.standards && data.standards.length) {
+      h += '<div class="search-result-section"><h3>' + L.standards + '</h3>';
+      data.standards.forEach(function(s) {
+        h += '<a href="' + (isEn ? '/en' : '') + '/standards/' + s.id + '/" class="search-result-item" target="_blank">'
+          + '<div class="search-result-score">' + s.score + '%</div>'
+          + '<div class="search-result-body"><div class="search-result-name">' + esc(s.name) + '</div>'
+          + '<div class="search-result-desc">' + esc(s.notes || '') + '</div></div></a>';
+      });
+      h += '</div>';
+    }
+    if (data.tools && data.tools.length) {
+      h += '<div class="search-result-section"><h3>' + L.tools + '</h3>';
+      data.tools.forEach(function(t) {
+        h += '<a href="' + (isEn ? '/en' : '') + '/tools/' + t.id + '/" class="search-result-item" target="_blank">'
+          + '<div class="search-result-score">' + t.score + '%</div>'
+          + '<div class="search-result-body"><div class="search-result-name">' + esc(t.name) + '</div>'
+          + '<div class="search-result-desc">' + esc(t.notes || '') + '</div></div></a>';
+      });
+      h += '</div>';
+    }
+    if (!h) h = '<div class="search-empty">' + L.noResults + '</div>';
+    body.innerHTML = h;
+  }
+
+  function renderChatHistory() {
+    var h = '';
+    chatHistory.forEach(function(msg) {
+      if (msg.role === 'user') {
+        h += '<div class="chat-message user"><strong>' + L.user + '</strong><br>' + esc(msg.content) + '</div>';
+      } else {
+        h += '<div class="chat-message assistant">' + (msg.reply || '') + '</div>';
+        if (msg.sources && msg.sources.length) {
+          h += '<div class="chat-sources">';
+          msg.sources.forEach(function(s) {
+            var kind = s.type === 'tool' ? 'tools' : s.type === 'standard' ? 'standards' : 'datasets';
+            var label = s.type === 'tool' ? L.srcTool : s.type === 'standard' ? L.srcStandard : L.srcDataset;
+            var url = (isEn ? '/en' : '') + '/' + kind + '/' + s.id + '/';
+            h += '<a href="' + url + '" class="chat-source" target="_blank"><span class="chat-source-type">' + label + '</span>' + esc(s.name) + ' <span class="chat-source-score">' + s.score + '%</span></a>';
+          });
+          h += '</div>';
+        }
+      }
+    });
+    if (!h) h = '<div class="search-empty">' + L.chatEmpty + '</div>';
+    body.innerHTML = h;
+    body.scrollTop = body.scrollHeight;
+  }
+
+  function simpleMarkdown(text) {
+    return esc(text)
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\n- /g, '\n<li>')
+      .replace(/\n(\d+)\. /g, '\n<li>')
+      .replace(/\n\n/g, '</p><p>')
+      .replace(/\n/g, '<br>');
+  }
+
+  async function doSubmit() {
+    var q = input.value.trim();
+    if (q.length < 2) { body.innerHTML = '<div class="search-empty">' + L.minChars + '</div>'; return; }
+    submit.disabled = true;
+    body.innerHTML = '<div class="loading"><div class="spinner"></div><div style="margin-top:12px">' + (mode === 'chat' ? L.loadingChat : L.loadingSearch) + '</div></div>';
+
+    try {
+      if (mode === 'search') {
+        var res = await fetch(SEARCH_API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query: q, lang: isEn ? 'en' : 'zh' })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        var data = await res.json();
+        if (data.error) throw new Error(data.error);
+        renderSearch(data);
+      } else {
+        chatHistory.push({ role: 'user', content: q });
+        var cres = await fetch(CHAT_API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query: q, history: chatHistory.slice(0, -1), model: document.getElementById('aiModelSelect').value })
+        });
+        if (!cres.ok) throw new Error('HTTP ' + cres.status);
+        var cdata = await cres.json();
+        if (cdata.error) throw new Error(cdata.error);
+        chatHistory.push({ role: 'assistant', reply: simpleMarkdown(cdata.reply), sources: cdata.sources });
+        renderChatHistory();
+        input.value = '';
+      }
+    } catch (err) {
+      console.error('[Search] error:', err);
+      body.innerHTML = '<div class="search-error">' + L.failed + '：' + esc(err.message) + '<br><small>' + L.retry + '</small></div>';
+    }
+    submit.disabled = false;
+    setTimeout(function() { input.focus(); }, 100);
+  }
+
+  submit.addEventListener('click', doSubmit);
+  input.addEventListener('keydown', function(e) { if (e.key === 'Enter') doSubmit(); });
+})();
+</script>
+
+</body>
+</html>

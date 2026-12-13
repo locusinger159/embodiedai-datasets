@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<link rel="canonical" href="https://superdata-robotai.com/blog/datasets-2026q4-roundup/">
+<link rel="alternate" hreflang="zh-CN" href="https://superdata-robotai.com/blog/datasets-2026q4-roundup/">
+<link rel="alternate" hreflang="en" href="https://superdata-robotai.com/en/blog/datasets-2026q4-roundup/">
+<link rel="alternate" hreflang="x-default" href="https://superdata-robotai.com/blog/datasets-2026q4-roundup/">
+<meta property="og:url" content="https://superdata-robotai.com/blog/datasets-2026q4-roundup/">
+<meta property="og:site_name" content="Superdata RobotAI">
+<meta property="og:image" content="https://superdata-robotai.com/%E5%AD%A6%E7%94%9Fbot.png">
+<meta name="twitter:card" content="summary">
+<meta property="og:title" content="2026 年末具身数据集盘点：失败轨迹、人形全身与第一视角规模化 | Superdata RobotAI">
+<meta property="og:description" content="10 月底到 12 月初，具身数据侧出现了三个值得注意的信号：失败轨迹被当成一等公民、人形评测从单技能走向全身长程、第一视角人类操作视频开始按「万小时」计量。本文梳理 5 个可公开下载的新数据集，说明各自解决什么问题、适合谁用，以及选型时该看哪几个字段。">
+<meta property="og:type" content="website">
+<meta name="twitter:title" content="2026 年末具身数据集盘点：失败轨迹、人形全身与第一视角规模化 | Superdata RobotAI">
+<meta name="twitter:description" content="10 月底到 12 月初，具身数据侧出现了三个值得注意的信号：失败轨迹被当成一等公民、人形评测从单技能走向全身长程、第一视角人类操作视频开始按「万小时」计量。本文梳理 5 个可公开下载的新数据集，说明各自解决什么问题、适合谁用，以及选型时该看哪几个字段。">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 年末具身数据集盘点：失败轨迹、人形全身与第一视角规模化 | Superdata RobotAI</title><meta name="description" content="10 月底到 12 月初，具身数据侧出现了三个值得注意的信号：失败轨迹被当成一等公民、人形评测从单技能走向全身长程、第一视角人类操作视频开始按「万小时」计量。本文梳理 5 个可公开下载的新数据集，说明各自解决什么问题、适合谁用，以及选型时该看哪几个字段。"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"2026 年末具身数据集盘点：失败轨迹、人形全身与第一视角规模化","description":"10 月底到 12 月初，具身数据侧出现了三个值得注意的信号：失败轨迹被当成一等公民、人形评测从单技能走向全身长程、第一视角人类操作视频开始按「万小时」计量。本文梳理 5 个可公开下载的新数据集，说明各自解决什么问题、适合谁用，以及选型时该看哪几个字段。","datePublished":"2026-12-13","url":"https://superdata-robotai.com/blog/datasets-2026q4-roundup/","inLanguage":"zh-CN","author":{"@type":"Organization","name":"Superdata RobotAI"}}</script>
+<link rel="icon" type="image/png" href="/机器人.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var btn = document.getElementById('hamburgerBtn');
+  var menu = document.getElementById('navMenu');
+  if(btn && menu){
+    btn.addEventListener('click', function(){
+      btn.classList.toggle('open');
+      menu.classList.toggle('open');
+    });
+    menu.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){ btn.classList.remove('open'); menu.classList.remove('open'); });
+    });
+  }
+
+  // Auto card view on mobile for datasets/standards
+  if(window.innerWidth <= 768){
+    if(typeof state !== 'undefined' && state && 'view' in state){ state.view = 'card';
+      if(typeof update === 'function') update();
+    }
+  }
+});
+</script>
+
+</head>
+<body>
+<nav class="navbar">
+  <a href="/" class="nav-logo">
+    <img src="/学生bot.png" alt="Logo">
+    <span class="nav-logo-text">Superdata RobotAI</span>
+  </a>
+  <div class="nav-menu" id="navMenu">
+    <a href="/" class="nav-link ">首页</a>
+    <a href="/datasets/" class="nav-link ">数据集</a>
+    <a href="/standards/" class="nav-link ">数据标准</a>
+    <a href="/benchmarks/" class="nav-link ">排行榜</a>
+    <a href="/tools/" class="nav-link ">工具/平台</a>
+    <a href="/blog/" class="nav-link active">技术博客</a>
+    <a href="/newsletter/" class="nav-link ">订阅</a>
+    <div class="nav-lang-mobile">
+      <a href="/" class="active">中</a>
+      <a href="/en/">EN</a>
+    </div>
+  </div>
+  <div class="nav-lang">
+    <a href="/" class="nav-lang-link active" title="中文">中</a>
+    <span class="nav-lang-sep">/</span>
+    <a href="/en/" class="nav-lang-link" title="English">EN</a>
+  </div>
+  <div class="nav-cta">
+    <a href="https://github.com/locusinger159/embodiedai-datasets" target="_blank" rel="noopener" class="btn btn-ghost">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+      GitHub
+    </a>
+  </div>
+  <button class="hamburger-btn" id="hamburgerBtn" aria-label="菜单">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main class="detail-main">
+  <a href="/blog/" class="back-link">← 返回博客</a>
+  <div class="blog-detail">
+    <div class="blog-detail-header">
+      <h1 class="blog-detail-title">2026 年末具身数据集盘点：失败轨迹、人形全身与第一视角规模化</h1>
+      <div class="blog-detail-meta">
+        <span>2026-12-13</span>
+        <span>作者 Superdata RobotAI</span>
+      </div>
+      <div class="blog-detail-tags"><span class="blog-tag">数据集盘点</span><span class="blog-tag">人形机器人</span><span class="blog-tag">VLA</span><span class="blog-tag">第一视角</span><span class="blog-tag">评测基准</span></div>
+    </div>
+    <div class="blog-detail-content"><p>每到年末，数据集的数量都会集中爆发一轮。但真正值得收藏的，往往不是「又多了一个大规模」，而是<strong>它把此前没人系统记录的东西记录下来了</strong>。10 月底到 12 月初这批新数据集，恰好呈现三条不同的路线。</p>
+
+<h2>一、把「失败」当成数据：ArmnetBench v0.1</h2>
+
+<p>绝大多数真机数据集只保留成功演示，因为失败看起来像噪声。但策略上线后遇到的问题，几乎都发生在失败附近。<a href="https://arxiv.org/abs/2611.03168">ArmnetBench v0.1</a> 反其道而行：它在低成本 SO-101 机械臂上跑了 12 个桌面任务，7 个模仿学习 / VLA 策略各自用同样的 50 条示教训练、在同一个工位评测，最终公开全部 <strong>3,718 条 episode，其中 73% 是失败</strong>。</p>
+
+<p>更有价值的是标注粒度：每条 rollout 被人工标成成功、次优、失败三档，并且因为「同任务、不同策略」的对照结构，语料里天然存在大量可比较的失败样本。数据以 LeRobot v3.0 与奖励模型两种格式发布，前者直接进训练管线，后者可以直接做 reward model 或偏好学习。想认真做失败恢复、鲁棒性评测的团队，这条值得优先看。详见 <a href="/datasets/armnetbench-v01/">数据集详情</a>。</p>
+
+<h2>二、人形评测进入「全身长程」：HumanoidDojo</h2>
+
+<p>人形机器人的评测长期分成两半：要么测运动控制（能不能走、能不能爬），要么测操作（能不能抓、能不能放）。12 月 7 日提交的 <a href="https://arxiv.org/abs/2612.11989">HumanoidDojo</a> 试图把两者合起来，任务直接按真实工作流设计，并保留步骤之间的依赖与物理约束。</p>
+
+<p>它给出四套设置：Main 是 4 个仿真场景、40 个任务 × 3 个难度；Dex 用 20 自由度手做 4 个全身灵巧操作任务；Tac 用 8 个任务考察触觉反馈；Real 则在真机 Unitree G1 上跑 4 个任务。数据侧提供 <strong>2,800 条专家示教（56 任务 × 50）、164 个可验证的仿真阶段</strong>，评测协议按阶段打分，而不是只看整任务成功率——这比单一成功率更能暴露策略「卡在哪一步」。见 <a href="/datasets/humanoiddojo/">数据集详情</a>。</p>
+
+<h2>三、第一视角人类视频，开始按万小时计量</h2>
+
+<p>VLA 预训练普遍缺「便宜且干净」的第一视角操作数据。两个新数据集给出了不同解法。</p>
+
+<p><a href="https://arxiv.org/abs/2610.39385">UMI-Live</a> 走的是「自己造采集设备」路线：把相机、LiDAR-惯性传感、算力和供电都塞进夹爪，采集时不需要外部动捕、也不需要标定场地；录完由异步流水线做 SLAM 重建，直接产出 LeRobot 数据集。公开发布 <strong>3,255 条双臂 episode（约 39.7 小时）</strong>，覆盖放橙子、倒水、叠毛巾，用 π0.5 与 MolmoAct2 微调分别拿到 10/10 和 8/10。硬件与代码全开源，适合想自建采集能力的团队。</p>
+
+<p><a href="https://arxiv.org/abs/2611.37282">ZEGO</a> 走的是「从网络视频里淘」路线：约 2.3 亿条候选视频、约 90 万个多语言关键词检索，经预览门控、解码校验和镜头切分后，最终留下 <strong>511 万条 ≥1080p 片段（39,400 小时）</strong>，并配 2D 手部关键点与结构化英文标注；去水印去字幕的 ZEGO-Clean 子集也有 258 万条（21,018 小时）。规模是它的核心优势，代价是自定义研究许可 + 需要在 HuggingFace 提交表单申请（自动通过）。</p>
+
+<p>同样的第一视角思路，也出现在导航场景：<a href="https://arxiv.org/abs/2610.09488">SiGNgapore</a> 用 456 个场景、56 条长程任务，专门测「看指示牌做多步导航」，每场景同步提供 RGB、深度、IMU 与里程计。它补的是本站此前较薄的一块：真实公共建筑里的无地图导航数据。</p>
+
+<h2>四、选型时先看这四个字段</h2>
+
+<p>面对「又一个万小时数据集」，建议先确认四件事，而不是先看规模数字：</p>
+
+<ul>
+<li><strong>许可与获取方式</strong>：同样是公开下载，Apache-2.0 与「自定义研究许可 + gated」在商用路径上差别巨大。ZEGO 属于后者，SiGNgapore 是 CC BY-NC-ND 4.0（禁商用、禁改）。</li>
+<li><strong>是否原生 LeRobot</strong>：原生格式能省掉一整层转换与对齐工作。ArmnetBench 与 UMI-Live 都是原生 LeRobot v3。</li>
+<li><strong>标注是人工还是自动</strong>：自动标注决定规模上限，人工标注决定监督质量。两者不是替代关系，混用时要清楚哪部分来自哪一类。</li>
+<li><strong>有没有「负样本」</strong>：只含成功的数据训练出的策略，往往不知道自己什么时候会错。带失败标签的语料，价值正在这里。</li>
+</ul>
+
+<p>这 5 个数据集都已进入本站索引，可按机器人类型、任务、模态筛选，也能按质量分排序。后续每月我们会继续跟进新发布，并把链接健康状况纳入月度巡检。</p></div>
+  </div>
+</main>
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <img src="/学生bot.png" alt="Logo">
+        Superdata RobotAI
+      </div>
+      <p class="footer-desc">专注收录全球具身智能、人形机器人、机械臂、移动机器人数据集情报。只做一件事：信息汇总 & 申请导航，助力算法研发。</p>
+      <div class="footer-social">
+        <a href="https://github.com/locusinger159/embodiedai-datasets" target="_blank" rel="noopener" class="social-link" title="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        </a>
+        <a href="mailto:embodisets@163.com" class="social-link" title="邮箱">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-section">
+      <h4>快速链接</h4>
+      <div class="footer-links">
+        <a href="/" class="footer-link">首页</a>
+        <a href="/datasets/" class="footer-link">全部数据集</a>
+        <a href="/standards/" class="footer-link">数据标准</a>
+        <a href="/submit/" class="footer-link">提交数据集</a>
+        <a href="/blog/" class="footer-link">技术博客</a>
+        <a href="/newsletter/" class="footer-link">订阅周报</a>
+      </div>
+    </div>
+    <div class="footer-section">
+      <h4>资源</h4>
+      <div class="footer-links">
+        <a href="https://github.com/locusinger159/embodiedai-datasets" target="_blank" rel="noopener" class="footer-link">GitHub 仓库</a>
+        <a href="mailto:embodisets@163.com" class="footer-link">提交反馈</a>
+        <a href="/blog/" class="footer-link">技术博客</a>
+      </div>
+    </div>
+    <div class="footer-section">
+      <h4>联系我们</h4>
+      <div class="footer-links">
+        <span class="footer-link">embodisets@163.com</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copyright">Copyright © 2026 Superdata RobotAI · <a href="https://github.com/locusinger159/embodiedai-datasets" style="color:inherit">CC BY-NC-SA 4.0</a></div>
+    <div class="footer-disclaimer">声明：本网站仅做信息导航，不提供任何数据集下载。数据集版权归原机构/作者所有。数据内容未经授权禁止商业使用。</div>
+  </div>
+</footer>
+<button class="back-to-top" id="backToTop" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+</button>
+<script>
+(function(){
+  var backToTop = document.getElementById('backToTop');
+  if(!backToTop) return;
+  function onScroll(){
+    var y = window.pageYOffset || document.documentElement.scrollTop;
+    if(y > 500) backToTop.classList.add('visible');
+    else backToTop.classList.remove('visible');
+  }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  backToTop.addEventListener('click', function(){ window.scrollTo({ top:0, behavior:'smooth' }); });
+  // Fade-in scroll animations with stagger
+  // Mount reveal hooks at runtime (no-JS stays fully visible)
+  document.querySelectorAll('.section-header, .feature-card, .blog-home-card, .blog-card, .catalog-preview, .info-grid').forEach(function(el){ el.classList.add('fade-in'); });
+  if('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); }
+      });
+    }, { threshold:0.1, rootMargin:'0px 0px -40px 0px' });
+    document.querySelectorAll('.fade-in, .scroll-animate').forEach(function(el){ obs.observe(el); });
+  } else {
+    document.querySelectorAll('.fade-in, .scroll-animate').forEach(function(el){ el.classList.add('visible'); });
+  }
+  // Hero stat count-up (once, in view; respects reduced motion)
+  var counters=document.querySelectorAll('[data-countup]');
+  if(counters.length){
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function countUp(el){
+      var target=parseInt(el.textContent.replace(/\D/g,''),10)||0;
+      if(reduce){el.textContent=target;return;}
+      var t0=null,dur=900;
+      function step(ts){
+        if(!t0)t0=ts;
+        var p=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-p,3);
+        el.textContent=Math.round(target*e);
+        if(p<1)requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+      // Safety net: guarantee the final value even if rAF stalls (background tab, throttling)
+      setTimeout(function(){ el.textContent = target; }, dur + 200);
+    }
+    if('IntersectionObserver' in window){
+      var cobs=new IntersectionObserver(function(es){
+        es.forEach(function(e){if(e.isIntersecting){countUp(e.target);cobs.unobserve(e.target);}});
+      },{threshold:.4});
+      counters.forEach(function(el){cobs.observe(el);});
+    } else counters.forEach(countUp);
+  }
+})();
+</script>
+
+<!-- AI Search Widget — quiet toolbar + search/chat panel -->
+
+
+<div class="search-widget-btns">
+  <button class="search-widget-btn ai-btn" id="aiChatBtn" title="AI assistant">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span id="aiChatBtnLabel">AI 助手</span>
+  </button>
+  <button class="search-widget-btn search-btn" id="aiSearchBtn" title="Semantic search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <span id="aiSearchBtnLabel">搜索</span>
+  </button>
+</div>
+
+<div class="search-widget-overlay" id="aiSearchOverlay">
+  <div class="search-widget-panel">
+    <div class="search-panel-header">
+      <span class="search-panel-title" id="panelTitle">AI 助手</span>
+      <button class="search-panel-close" id="aiSearchClose" aria-label="Close">×</button>
+    </div>
+    <div class="search-panel-input">
+      <input type="text" id="aiSearchInput" placeholder="描述你的需求，如：人形机器人双臂操作数据集..." />
+      <select id="aiModelSelect">
+        <option value="deepseek-v4-flash">DeepSeek V4 Flash</option>
+        <option value="deepseek-chat">DeepSeek V3</option>
+        <option value="deepseek-reasoner">DeepSeek R1</option>
+      </select>
+      <button id="aiSearchSubmit">搜索</button>
+    </div>
+    <div class="search-panel-body" id="aiSearchBody"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const SEARCH_API = 'https://superdaa-search-kuccdqlnpa.cn-hangzhou.fcapp.run/api/search';
+  const CHAT_API = 'https://superdaa-search-kuccdqlnpa.cn-hangzhou.fcapp.run/api/assistant';
+  const isEn = (document.documentElement.lang || 'zh').toLowerCase().startsWith('en');
+  const L = isEn ? {
+    chat: 'AI assistant', search: 'Search', ask: 'Ask', panelChat: 'AI assistant', panelSearch: 'Semantic search',
+    chatPlaceholder: 'Ask about a dataset, e.g. what should I use for tabletop grasping?',
+    searchPlaceholder: 'Describe what you need, e.g. humanoid dual-arm manipulation datasets...',
+    chatEmpty: 'Ask a question to get dataset recommendations. Multi-turn context is kept.',
+    searchEmpty: 'Search across every dataset, standard, and tool in the index.',
+    datasets: 'Datasets', standards: 'Standards', tools: 'Tools',
+    user: 'You', loadingChat: 'Thinking...', loadingSearch: 'Searching...',
+    noResults: 'No matches. Try a different description.', minChars: 'Enter at least 2 characters.',
+    failed: 'Request failed', retry: 'Check your connection and try again.',
+    srcDataset: 'Dataset', srcStandard: 'Standard', srcTool: 'Tool'
+  } : {
+    chat: 'AI 助手', search: '搜索', ask: '提问', panelChat: 'AI 助手', panelSearch: '语义搜索',
+    chatPlaceholder: '向 AI 助手提问，如：我的机械臂要做桌面抓取，推荐什么数据集？',
+    searchPlaceholder: '描述你的需求，如：人形机器人双臂操作数据集...',
+    chatEmpty: '向 AI 助手提问，获取个性化数据集推荐。支持多轮对话，上下文自动关联。',
+    searchEmpty: '在全部数据集、标准与工具中检索。',
+    datasets: '数据集', standards: '标准', tools: '工具',
+    user: '你', loadingChat: 'AI 正在分析...', loadingSearch: '正在搜索...',
+    noResults: '未找到匹配结果，试试换一种描述？', minChars: '请输入至少 2 个字符',
+    failed: '请求失败', retry: '请检查网络连接，或稍后重试',
+    srcDataset: '数据集', srcStandard: '标准', srcTool: '工具'
+  };
+
+  var chatBtn = document.getElementById('aiChatBtn');
+  var searchBtn = document.getElementById('aiSearchBtn');
+  var overlay = document.getElementById('aiSearchOverlay');
+  var closeBtn = document.getElementById('aiSearchClose');
+  var input = document.getElementById('aiSearchInput');
+  var submit = document.getElementById('aiSearchSubmit');
+  var body = document.getElementById('aiSearchBody');
+  var panelTitle = document.getElementById('panelTitle');
+  var mode = 'chat';
+  var chatHistory = [];
+
+  document.getElementById('aiChatBtnLabel').textContent = L.chat;
+  document.getElementById('aiSearchBtnLabel').textContent = L.search;
+
+  function open(m) {
+    mode = m;
+    chatHistory = [];
+    overlay.classList.add('open');
+    panelTitle.textContent = m === 'chat' ? L.panelChat : L.panelSearch;
+    submit.textContent = m === 'chat' ? L.ask : L.search;
+    input.placeholder = m === 'chat' ? L.chatPlaceholder : L.searchPlaceholder;
+    body.innerHTML = '<div class="search-empty">' + (m === 'chat' ? L.chatEmpty : L.searchEmpty) + '</div>';
+    setTimeout(function() { input.focus(); }, 200);
+  }
+  function close() { overlay.classList.remove('open'); }
+  function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  chatBtn.addEventListener('click', function() { open('chat'); });
+  searchBtn.addEventListener('click', function() { open('search'); });
+  closeBtn.addEventListener('click', close);
+  overlay.addEventListener('click', function(e) { if (e.target === overlay) close(); });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && overlay.classList.contains('open')) close();
+    if (e.key === 'k' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); open('search'); }
+  });
+
+  function renderSearch(data) {
+    var h = '';
+    if (data.datasets && data.datasets.length) {
+      h += '<div class="search-result-section"><h3>' + L.datasets + '</h3>';
+      data.datasets.forEach(function(d) {
+        var tags = (d.robotType || []).concat(d.task || []).slice(0, 3);
+        h += '<a href="' + (isEn ? '/en' : '') + '/datasets/' + d.id + '/" class="search-result-item" target="_blank">'
+          + '<div class="search-result-score">' + d.score + '%</div>'
+          + '<div class="search-result-body">'
+          + '<div class="search-result-name">' + esc(d.name) + '</div>'
+          + '<div class="search-result-desc">' + esc(d.notes || '') + '</div>'
+          + '<div class="search-result-tags">' + tags.map(function(t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>'
+          + '</div></a>';
+      });
+      h += '</div>';
+    }
+    if (data.standards && data.standards.length) {
+      h += '<div class="search-result-section"><h3>' + L.standards + '</h3>';
+      data.standards.forEach(function(s) {
+        h += '<a href="' + (isEn ? '/en' : '') + '/standards/' + s.id + '/" class="search-result-item" target="_blank">'
+          + '<div class="search-result-score">' + s.score + '%</div>'
+          + '<div class="search-result-body"><div class="search-result-name">' + esc(s.name) + '</div>'
+          + '<div class="search-result-desc">' + esc(s.notes || '') + '</div></div></a>';
+      });
+      h += '</div>';
+    }
+    if (data.tools && data.tools.length) {
+      h += '<div class="search-result-section"><h3>' + L.tools + '</h3>';
+      data.tools.forEach(function(t) {
+        h += '<a href="' + (isEn ? '/en' : '') + '/tools/' + t.id + '/" class="search-result-item" target="_blank">'
+          + '<div class="search-result-score">' + t.score + '%</div>'
+          + '<div class="search-result-body"><div class="search-result-name">' + esc(t.name) + '</div>'
+          + '<div class="search-result-desc">' + esc(t.notes || '') + '</div></div></a>';
+      });
+      h += '</div>';
+    }
+    if (!h) h = '<div class="search-empty">' + L.noResults + '</div>';
+    body.innerHTML = h;
+  }
+
+  function renderChatHistory() {
+    var h = '';
+    chatHistory.forEach(function(msg) {
+      if (msg.role === 'user') {
+        h += '<div class="chat-message user"><strong>' + L.user + '</strong><br>' + esc(msg.content) + '</div>';
+      } else {
+        h += '<div class="chat-message assistant">' + (msg.reply || '') + '</div>';
+        if (msg.sources && msg.sources.length) {
+          h += '<div class="chat-sources">';
+          msg.sources.forEach(function(s) {
+            var kind = s.type === 'tool' ? 'tools' : s.type === 'standard' ? 'standards' : 'datasets';
+            var label = s.type === 'tool' ? L.srcTool : s.type === 'standard' ? L.srcStandard : L.srcDataset;
+            var url = (isEn ? '/en' : '') + '/' + kind + '/' + s.id + '/';
+            h += '<a href="' + url + '" class="chat-source" target="_blank"><span class="chat-source-type">' + label + '</span>' + esc(s.name) + ' <span class="chat-source-score">' + s.score + '%</span></a>';
+          });
+          h += '</div>';
+        }
+      }
+    });
+    if (!h) h = '<div class="search-empty">' + L.chatEmpty + '</div>';
+    body.innerHTML = h;
+    body.scrollTop = body.scrollHeight;
+  }
+
+  function simpleMarkdown(text) {
+    return esc(text)
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\n- /g, '\n<li>')
+      .replace(/\n(\d+)\. /g, '\n<li>')
+      .replace(/\n\n/g, '</p><p>')
+      .replace(/\n/g, '<br>');
+  }
+
+  async function doSubmit() {
+    var q = input.value.trim();
+    if (q.length < 2) { body.innerHTML = '<div class="search-empty">' + L.minChars + '</div>'; return; }
+    submit.disabled = true;
+    body.innerHTML = '<div class="loading"><div class="spinner"></div><div style="margin-top:12px">' + (mode === 'chat' ? L.loadingChat : L.loadingSearch) + '</div></div>';
+
+    try {
+      if (mode === 'search') {
+        var res = await fetch(SEARCH_API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query: q, lang: isEn ? 'en' : 'zh' })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        var data = await res.json();
+        if (data.error) throw new Error(data.error);
+        renderSearch(data);
+      } else {
+        chatHistory.push({ role: 'user', content: q });
+        var cres = await fetch(CHAT_API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query: q, history: chatHistory.slice(0, -1), model: document.getElementById('aiModelSelect').value })
+        });
+        if (!cres.ok) throw new Error('HTTP ' + cres.status);
+        var cdata = await cres.json();
+        if (cdata.error) throw new Error(cdata.error);
+        chatHistory.push({ role: 'assistant', reply: simpleMarkdown(cdata.reply), sources: cdata.sources });
+        renderChatHistory();
+        input.value = '';
+      }
+    } catch (err) {
+      console.error('[Search] error:', err);
+      body.innerHTML = '<div class="search-error">' + L.failed + '：' + esc(err.message) + '<br><small>' + L.retry + '</small></div>';
+    }
+    submit.disabled = false;
+    setTimeout(function() { input.focus(); }, 100);
+  }
+
+  submit.addEventListener('click', doSubmit);
+  input.addEventListener('keydown', function(e) { if (e.key === 'Enter') doSubmit(); });
+})();
+</script>
+
+</body>
+</html>
