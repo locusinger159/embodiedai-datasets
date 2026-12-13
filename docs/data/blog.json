@@ -1,5 +1,28 @@
 [
   {
+    "id": "datasets-2026q4-roundup",
+    "title": "2026 年末具身数据集盘点：失败轨迹、人形全身与第一视角规模化",
+    "titleEn": "Late-2026 Embodied Dataset Roundup: Failure Trajectories, Whole-Body Humanoids, and Scaled Egocentric Video",
+    "date": "2026-12-13",
+    "tags": [
+      "数据集盘点",
+      "人形机器人",
+      "VLA",
+      "第一视角",
+      "评测基准"
+    ],
+    "tagsEn": [
+      "Dataset Roundup",
+      "Humanoid",
+      "VLA",
+      "Egocentric",
+      "Benchmark"
+    ],
+    "summary": "10 月底到 12 月初，具身数据侧出现了三个值得注意的信号：失败轨迹被当成一等公民、人形评测从单技能走向全身长程、第一视角人类操作视频开始按「万小时」计量。本文梳理 5 个可公开下载的新数据集，说明各自解决什么问题、适合谁用，以及选型时该看哪几个字段。",
+    "summaryEn": "Between late October and early December 2026, three signals stood out on the data side of embodied AI: failure trajectories are becoming first-class data, humanoid evaluation is moving from single skills to long-horizon whole-body tasks, and egocentric human-manipulation video is now measured in tens of thousands of hours. We review five newly released datasets with public downloads and explain which problem each solves.",
+    "contentHtml": "<p>每到年末，数据集的数量都会集中爆发一轮。但真正值得收藏的，往往不是「又多了一个大规模」，而是<strong>它把此前没人系统记录的东西记录下来了</strong>。10 月底到 12 月初这批新数据集，恰好呈现三条不同的路线。</p>\n\n<h2>一、把「失败」当成数据：ArmnetBench v0.1</h2>\n\n<p>绝大多数真机数据集只保留成功演示，因为失败看起来像噪声。但策略上线后遇到的问题，几乎都发生在失败附近。<a href=\"https://arxiv.org/abs/2611.03168\">ArmnetBench v0.1</a> 反其道而行：它在低成本 SO-101 机械臂上跑了 12 个桌面任务，7 个模仿学习 / VLA 策略各自用同样的 50 条示教训练、在同一个工位评测，最终公开全部 <strong>3,718 条 episode，其中 73% 是失败</strong>。</p>\n\n<p>更有价值的是标注粒度：每条 rollout 被人工标成成功、次优、失败三档，并且因为「同任务、不同策略」的对照结构，语料里天然存在大量可比较的失败样本。数据以 LeRobot v3.0 与奖励模型两种格式发布，前者直接进训练管线，后者可以直接做 reward model 或偏好学习。想认真做失败恢复、鲁棒性评测的团队，这条值得优先看。详见 <a href=\"/datasets/armnetbench-v01/\">数据集详情</a>。</p>\n\n<h2>二、人形评测进入「全身长程」：HumanoidDojo</h2>\n\n<p>人形机器人的评测长期分成两半：要么测运动控制（能不能走、能不能爬），要么测操作（能不能抓、能不能放）。12 月 7 日提交的 <a href=\"https://arxiv.org/abs/2612.11989\">HumanoidDojo</a> 试图把两者合起来，任务直接按真实工作流设计，并保留步骤之间的依赖与物理约束。</p>\n\n<p>它给出四套设置：Main 是 4 个仿真场景、40 个任务 × 3 个难度；Dex 用 20 自由度手做 4 个全身灵巧操作任务；Tac 用 8 个任务考察触觉反馈；Real 则在真机 Unitree G1 上跑 4 个任务。数据侧提供 <strong>2,800 条专家示教（56 任务 × 50）、164 个可验证的仿真阶段</strong>，评测协议按阶段打分，而不是只看整任务成功率——这比单一成功率更能暴露策略「卡在哪一步」。见 <a href=\"/datasets/humanoiddojo/\">数据集详情</a>。</p>\n\n<h2>三、第一视角人类视频，开始按万小时计量</h2>\n\n<p>VLA 预训练普遍缺「便宜且干净」的第一视角操作数据。两个新数据集给出了不同解法。</p>\n\n<p><a href=\"https://arxiv.org/abs/2610.39385\">UMI-Live</a> 走的是「自己造采集设备」路线：把相机、LiDAR-惯性传感、算力和供电都塞进夹爪，采集时不需要外部动捕、也不需要标定场地；录完由异步流水线做 SLAM 重建，直接产出 LeRobot 数据集。公开发布 <strong>3,255 条双臂 episode（约 39.7 小时）</strong>，覆盖放橙子、倒水、叠毛巾，用 π0.5 与 MolmoAct2 微调分别拿到 10/10 和 8/10。硬件与代码全开源，适合想自建采集能力的团队。</p>\n\n<p><a href=\"https://arxiv.org/abs/2611.37282\">ZEGO</a> 走的是「从网络视频里淘」路线：约 2.3 亿条候选视频、约 90 万个多语言关键词检索，经预览门控、解码校验和镜头切分后，最终留下 <strong>511 万条 ≥1080p 片段（39,400 小时）</strong>，并配 2D 手部关键点与结构化英文标注；去水印去字幕的 ZEGO-Clean 子集也有 258 万条（21,018 小时）。规模是它的核心优势，代价是自定义研究许可 + 需要在 HuggingFace 提交表单申请（自动通过）。</p>\n\n<p>同样的第一视角思路，也出现在导航场景：<a href=\"https://arxiv.org/abs/2610.09488\">SiGNgapore</a> 用 456 个场景、56 条长程任务，专门测「看指示牌做多步导航」，每场景同步提供 RGB、深度、IMU 与里程计。它补的是本站此前较薄的一块：真实公共建筑里的无地图导航数据。</p>\n\n<h2>四、选型时先看这四个字段</h2>\n\n<p>面对「又一个万小时数据集」，建议先确认四件事，而不是先看规模数字：</p>\n\n<ul>\n<li><strong>许可与获取方式</strong>：同样是公开下载，Apache-2.0 与「自定义研究许可 + gated」在商用路径上差别巨大。ZEGO 属于后者，SiGNgapore 是 CC BY-NC-ND 4.0（禁商用、禁改）。</li>\n<li><strong>是否原生 LeRobot</strong>：原生格式能省掉一整层转换与对齐工作。ArmnetBench 与 UMI-Live 都是原生 LeRobot v3。</li>\n<li><strong>标注是人工还是自动</strong>：自动标注决定规模上限，人工标注决定监督质量。两者不是替代关系，混用时要清楚哪部分来自哪一类。</li>\n<li><strong>有没有「负样本」</strong>：只含成功的数据训练出的策略，往往不知道自己什么时候会错。带失败标签的语料，价值正在这里。</li>\n</ul>\n\n<p>这 5 个数据集都已进入本站索引，可按机器人类型、任务、模态筛选，也能按质量分排序。后续每月我们会继续跟进新发布，并把链接健康状况纳入月度巡检。</p>"
+  },
+  {
     "id": "embodied-ai-h2-2026-working-era",
     "title": "2026 下半年具身智能变局：机器人进入「打工期」",
     "titleEn": "The H2 2026 Embodied AI Shift: Robots Enter the Working Era",

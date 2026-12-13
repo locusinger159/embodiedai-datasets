@@ -18092,7 +18092,8 @@
       "documentation": "论文/官网/加载代码/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
-    }
+    },
+    "addedAt": "2026-12-07"
   },
   {
     "id": "robospatial",
@@ -18173,7 +18174,8 @@
       "documentation": "论文/官网/加载代码/BibTeX/详细描述",
       "openness": "partial",
       "community": "待采集"
-    }
+    },
+    "addedAt": "2026-12-07"
   },
   {
     "id": "bop-ask",
@@ -18253,7 +18255,8 @@
       "documentation": "论文/官网/加载代码/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
-    }
+    },
+    "addedAt": "2026-12-07"
   },
   {
     "id": "quard",
@@ -18332,6 +18335,396 @@
       "diversity": "2-4 任务/场景",
       "annotation": "自动标注",
       "documentation": "论文/官网/加载代码/BibTeX/详细描述",
+      "openness": "open",
+      "community": "待采集"
+    },
+    "addedAt": "2026-12-07"
+  },
+  {
+    "id": "armnetbench-v01",
+    "name": "ArmnetBench v0.1",
+    "institution": "Armnet",
+    "addedAt": "2026-12-13",
+    "description": "**ArmnetBench v0.1** is a real-robot evaluation corpus collected on low-cost SO-101 arms, released with all **3,718 episodes**: 600 human teleoperation demonstrations plus 3,118 rollouts of seven imitation-learning / VLA policies across **12 tabletop tasks**.\n\nEvery policy on a task was trained on the same 50 demonstrations and rolled out on the same cell, so the corpus naturally contains many policies' failures on shared tasks. An operator labelled each rollout successful, suboptimal or failure — **73% are failures** — which is exactly what failure modelling, reward modelling and robustness research lack. Each episode has three camera views, joint states and actions, released in both LeRobot v3.0 and a reward-model format.",
+    "modality": [
+      "RGB",
+      "本体状态",
+      "动作"
+    ],
+    "robotType": [
+      "机械臂"
+    ],
+    "task": [
+      "操作"
+    ],
+    "type": "open",
+    "openness": "open",
+    "license": "Apache-2.0",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.03168",
+      "huggingface": "https://huggingface.co/datasets/armnet/armnetbench_v01_lerobot_so101"
+    },
+    "scale": "3,718 episodes (600 demos + 3,118 rollouts) / 12 tasks / 73% failures",
+    "dataFormat": "LeRobot v3.0 (parquet + video, three camera views) plus a reward-model format",
+    "year": 2026,
+    "tags": [
+      "失败建模",
+      "真机评测",
+      "SO-101",
+      "模仿学习"
+    ],
+    "notes": "Split into single-arm (SO-101) and bimanual LeRobot repositories, with an additional reward-model variant; the paper is a CoRL 2026 \"Oops, I Erred\" workshop paper focused on recording failures rather than leaderboard chasing.",
+    "vlaCompatible": [],
+    "quality": {
+      "collection": "人工采集（真实场景）",
+      "annotation": "人工标注",
+      "realWorld": "真机实测",
+      "hasSplit": true
+    },
+    "usage": {
+      "load": "from lerobot.datasets.lerobot_dataset import LeRobotDataset\nds = LeRobotDataset('armnet/armnetbench_v01_lerobot_so101')\nprint(ds[0].keys())  # 三路相机 + state/action + 成功/次优/失败标签",
+      "preprocess": "Native LeRobot v3.0, usable directly with the lerobot training scripts; switch to armnet/armnetbench_v01_robometer for reward modelling"
+    },
+    "citation": {
+      "bibtex": "@misc{selvaraj2026rollout,\n  title={Rollout then Recycle: 3,718 Labelled Real-Robot Episodes from Benchmarking 7 Policies on 12 Tasks},\n  author={Selvaraj, Praveen and Uttini, Lorenzo and Kuosmanen, Ville},\n  year={2026},\n  eprint={2611.03168},\n  archivePrefix={arXiv}\n}",
+      "year": 2026,
+      "venue": "CoRL Workshop"
+    },
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "Added 2026-12-13 after verifying the arXiv abstract and HuggingFace API metadata (license, gated status, scale)"
+      }
+    ],
+    "standards": [],
+    "qualityScore": 68,
+    "qualityScoreBreakdown": {
+      "scale": 15,
+      "diversity": 4,
+      "annotation": 20,
+      "documentation": 12,
+      "openness": 10,
+      "community": 0
+    },
+    "qualityScoreBasis": {
+      "scale": "≥1千轨迹当量",
+      "diversity": "单一任务",
+      "annotation": "人工标注",
+      "documentation": "论文/加载代码/BibTeX/详细描述",
+      "openness": "open",
+      "community": "待采集"
+    }
+  },
+  {
+    "id": "umi-live",
+    "name": "UMI-Live",
+    "institution": "耶鲁大学 / 卡内基梅隆大学 / 宾夕法尼亚大学 / 哈佛大学 / AfterQuery",
+    "addedAt": "2026-12-13",
+    "description": "**UMI-Live** is a full-stack open-source bimanual UMI system for in-the-wild data collection, released with **3,255 bimanual episodes (4,288,182 frames / 39.7 hours at 30fps)** covering orange placement, water pouring and towel folding.\n\nThe hardware packs cameras plus LiDAR–inertial sensing, onboard compute and power into each gripper, so collection needs no external tracking equipment and no environment calibration. One button records while an asynchronous pipeline performs parallel SLAM reconstruction and format validation, publishing LeRobot datasets directly. Fine-tuning π0.5 and MolmoAct2 on this data reaches 10/10 and 8/10 success on a six-orange placement task; hardware designs, teleoperation and policy-training code are all open source.",
+    "modality": [
+      "RGB",
+      "本体状态",
+      "动作",
+      "语言"
+    ],
+    "robotType": [
+      "机械臂"
+    ],
+    "task": [
+      "操作",
+      "家居"
+    ],
+    "type": "open",
+    "openness": "open",
+    "license": "Apache-2.0",
+    "links": {
+      "site": "https://umi-live.github.io/",
+      "paper": "https://arxiv.org/abs/2610.39385",
+      "github": "https://github.com/AfterQuery-Research/umi-live",
+      "huggingface": "https://huggingface.co/datasets/brandonyang/umi-live-dataset"
+    },
+    "scale": "3,255 bimanual episodes / 4,288,182 frames / 39.7 hours at 30fps",
+    "dataFormat": "LeRobot v3 (parquet + dual wrist RGB video) with bimanual poses, gripper openings and task instructions",
+    "year": 2026,
+    "tags": [
+      "UMI",
+      "双臂",
+      "野外采集",
+      "LeRobot"
+    ],
+    "notes": "Released as a LeRobot v3 merge of four sources without filtering or deduplication; open-source dual-YAM teleoperation plus policy training/inference code makes the whole collection stack reproducible.",
+    "vlaCompatible": [],
+    "quality": {
+      "collection": "人工采集（真实场景）",
+      "annotation": "人工标注",
+      "realWorld": "真机实测",
+      "hasSplit": false
+    },
+    "usage": {
+      "load": "from lerobot.datasets.lerobot_dataset import LeRobotDataset\nds = LeRobotDataset('brandonyang/umi-live-dataset')\n# 每帧含双腕图像、双臂位姿、夹爪开度与任务指令",
+      "preprocess": "The repository is a merged LeRobot v3 dataset; official lerobot training/inference code and a dual-YAM teleoperation repo are provided"
+    },
+    "citation": {
+      "bibtex": "@article{velamoor2026umilive,\n  author={Velamoor, Govind and Lin, Adrian and Jung, Sam and Mateega, Spencer and Yang, Brandon Y. and Sethi, Amish},\n  title={UMI-Live for In-The-Wild Bimanual Robotics Data Collection},\n  year={2026},\n  eprint={2610.39385},\n  archivePrefix={arXiv}\n}",
+      "year": 2026,
+      "venue": "CoRL Workshop"
+    },
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "Added 2026-12-13 after verifying the arXiv abstract and HuggingFace API metadata (license, gated status, scale)"
+      }
+    ],
+    "standards": [],
+    "qualityScore": 76,
+    "qualityScoreBreakdown": {
+      "scale": 15,
+      "diversity": 8,
+      "annotation": 20,
+      "documentation": 15,
+      "openness": 10,
+      "community": 0
+    },
+    "qualityScoreBasis": {
+      "scale": "≥1千轨迹当量",
+      "diversity": "2-4 任务/场景",
+      "annotation": "人工标注",
+      "documentation": "论文/官网/加载代码/BibTeX/详细描述",
+      "openness": "open",
+      "community": "待采集"
+    }
+  },
+  {
+    "id": "humanoiddojo",
+    "name": "HumanoidDojo",
+    "institution": "HumanoidLab",
+    "addedAt": "2026-12-13",
+    "description": "**HumanoidDojo** is a humanoid loco-manipulation benchmark targeting whole-body coordination and long-horizon tasks, with tasks designed directly from practical workflows so their dependencies and physical constraints are preserved. It has four evaluation settings:\n\n- **Main**: 4 simulated environments, 40 tasks × 3 difficulty levels for long-horizon execution and whole-body coordination\n- **Dex**: 4 whole-body dexterous manipulation tasks with a 20-DoF hand\n- **Tac**: 8 tasks probing the role of tactile feedback\n- **Real**: 4 real-world tasks on a Unitree G1\n\nThe dataset provides **2,800 expert demonstrations (56 tasks × 50), 164 verifiable simulation stages and 6 environments**, together with a stage-wise evaluation protocol instead of only end-task success rates.",
+    "modality": [
+      "RGB",
+      "本体状态",
+      "动作",
+      "触觉"
+    ],
+    "robotType": [
+      "人形机器人",
+      "仿真",
+      "灵巧手"
+    ],
+    "task": [
+      "操作",
+      "运动控制"
+    ],
+    "type": "open",
+    "openness": "open",
+    "license": "Apache-2.0",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.11989",
+      "huggingface": "https://huggingface.co/datasets/HumanoidLab/HumanoidDojo"
+    },
+    "scale": "2,800 expert demonstrations / 56 tasks / 164 evaluation stages / 6 environments",
+    "dataFormat": "Parquet (split into Humanoid-Dex / Main subsets with 30Hz time series and video)",
+    "year": 2026,
+    "tags": [
+      "人形机器人",
+      "loco-manipulation",
+      "Unitree G1",
+      "触觉"
+    ],
+    "notes": "Demonstrations are Apache-2.0; scene assets live in HumanoidLab/HumanoidDojo-Scenes under a separate \"other\" license, so read the terms before commercial use. The Real subset is evaluated on a physical Unitree G1; the rest is simulation.",
+    "vlaCompatible": [],
+    "quality": {
+      "collection": "仿真生成",
+      "annotation": "自动标注",
+      "realWorld": "仿真",
+      "hasSplit": true
+    },
+    "usage": {
+      "load": "import pandas as pd\ndf = pd.read_parquet('Humanoid-Dex/five-finger-notac/S01/30hz/data/chunk-000/episode_000000.parquet')\n# 30Hz 时序：本体状态、动作与相机帧索引",
+      "preprocess": "Download each subset directory separately; scene assets are in HumanoidDojo-Scenes and must be loaded in the simulator"
+    },
+    "citation": {
+      "bibtex": "@article{guo2026humanoiddojo,\n  title={HumanoidDojo: A Comprehensive Humanoid Loco-Manipulation Benchmark for Whole-Body Coordination and Long-Horizon Tasks},\n  author={Guo, Erxin and Kang, Jiaxu and Huang, Yucheng and others},\n  year={2026},\n  eprint={2612.11989},\n  archivePrefix={arXiv}\n}",
+      "year": 2026,
+      "venue": "arXiv"
+    },
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "Added 2026-12-13 after verifying the arXiv abstract and HuggingFace API metadata (license, gated status, scale)"
+      }
+    ],
+    "standards": [],
+    "qualityScore": 50,
+    "qualityScoreBreakdown": {
+      "scale": 3,
+      "diversity": 8,
+      "annotation": 12,
+      "documentation": 12,
+      "openness": 10,
+      "community": 0
+    },
+    "qualityScoreBasis": {
+      "scale": "有规模描述（量级未明）",
+      "diversity": "2-4 任务/场景",
+      "annotation": "自动标注",
+      "documentation": "论文/加载代码/BibTeX/详细描述",
+      "openness": "open",
+      "community": "待采集"
+    }
+  },
+  {
+    "id": "zego",
+    "name": "ZEGO",
+    "institution": "Zetta Tech",
+    "addedAt": "2026-12-13",
+    "description": "**ZEGO** mines large-scale egocentric human manipulation clips from unconstrained web videos: about 230M candidate videos retrieved with ~900K multilingual keywords, ~96% discarded by a sparse preview gate, then decode-level integrity checks and shot-boundary partitioning, yielding **5,117,314 clips at ≥1080p (39,400.16 hours from 686,914 videos)**.\n\nEach clip ships with 2D hand keypoints and structured English annotations (action, object, tool, on-screen overlay text). The **ZEGO-Clean** subset contains 2,583,138 clips (21,018.85 hours) with watermarks and subtitles removed, ready for VLA pretraining and video world models.",
+    "modality": [
+      "RGB",
+      "语言",
+      "文本"
+    ],
+    "robotType": [
+      "通用"
+    ],
+    "task": [
+      "人类操作",
+      "操作",
+      "物体交互"
+    ],
+    "type": "apply",
+    "openness": "apply",
+    "license": "ZEGO Research License",
+    "licenseNotes": "自定义研究许可（license_name: zego-research-license），商用前需阅读仓库 LICENSE；HuggingFace 为自动审批的 gated 仓库",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.37282",
+      "huggingface": "https://huggingface.co/datasets/zatt-ai/ZEGO"
+    },
+    "scale": "5,117,314 clips / 39,400 hours / 686,914 videos; ZEGO-Clean 2.58M clips / 21,018 hours",
+    "dataFormat": "47 tar.zst shards (video + hands.json / annotation.json / meta.json)",
+    "year": 2026,
+    "tags": [
+      "第一视角",
+      "人类操作视频",
+      "VLA 预训练",
+      "手部关键点"
+    ],
+    "notes": "Sourced from web videos; access requires a HuggingFace request form (auto-approved). Custom research license — confirm terms separately for commercial use. Scale far exceeds comparable egocentric human-manipulation datasets.",
+    "vlaCompatible": [],
+    "quality": {
+      "collection": "网络视频筛选",
+      "annotation": "自动标注",
+      "realWorld": "真实场景",
+      "hasSplit": false
+    },
+    "usage": {
+      "load": "# 需先在 HuggingFace 页面提交表单获取访问权限\nfrom huggingface_hub import snapshot_download\nsnapshot_download('zatt-ai/ZEGO', repo_type='dataset', allow_patterns=['data/0001.tar.zst'])\n# 解压后每条片段含 .mp4 与 hands.json / annotation.json / meta.json",
+      "preprocess": "Download shard by shard and unzip; the example/ directory shows the annotation JSON structure for wiring into a training pipeline"
+    },
+    "citation": {
+      "bibtex": "@article{pan2026zego,\n  title={ZEGO: Large-Scale Egocentric Human Manipulation Video Curation from Unconstrained Web Videos},\n  author={Pan, Qiushen and Zhao, Haoming and Lin, Chen and Ran, Song and Zhong, Ruicheng},\n  year={2026},\n  eprint={2611.37282},\n  archivePrefix={arXiv}\n}",
+      "year": 2026,
+      "venue": "arXiv"
+    },
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "Added 2026-12-13 after verifying the arXiv abstract and HuggingFace API metadata (license, gated status, scale)"
+      }
+    ],
+    "standards": [],
+    "qualityScore": 68,
+    "qualityScoreBreakdown": {
+      "scale": 25,
+      "diversity": 8,
+      "annotation": 12,
+      "documentation": 12,
+      "openness": 4,
+      "community": 0
+    },
+    "qualityScoreBasis": {
+      "scale": "≥10万轨迹当量",
+      "diversity": "2-4 任务/场景",
+      "annotation": "自动标注",
+      "documentation": "论文/加载代码/BibTeX/详细描述",
+      "openness": "apply",
+      "community": "待采集"
+    }
+  },
+  {
+    "id": "signgapore",
+    "name": "SiGNgapore",
+    "institution": "新加坡国立大学 (NUS)",
+    "addedAt": "2026-12-13",
+    "description": "**SiGNgapore** is a multimodal dataset for sign-guided navigation, collected in Singapore public spaces such as shopping malls, transport hubs and hospitals, with multi-floor, multi-building layouts and indoor–outdoor transitions.\n\n**456 scenes** (each capturing a navigational sign and its surroundings) underpin **56 long-horizon navigation missions**. Each scene provides synchronized RGB, depth, IMU and odometry, and selected sites add layout maps and GPS-aligned scene graphs. Tasks cover sign parsing, visual sign grounding and multi-step navigation decisions, aiming to move robots beyond prebuilt high-definition maps toward mapless navigation.",
+    "modality": [
+      "RGB",
+      "深度",
+      "IMU",
+      "本体状态"
+    ],
+    "robotType": [
+      "移动机器人"
+    ],
+    "task": [
+      "导航",
+      "语言推理",
+      "3D场景理解"
+    ],
+    "type": "open",
+    "openness": "open",
+    "license": "CC-BY-NC-ND-4.0",
+    "links": {
+      "paper": "https://arxiv.org/abs/2610.09488",
+      "huggingface": "https://huggingface.co/datasets/NickyZimmerman/SiGNgapore"
+    },
+    "scale": "456 scenes / 56 long-horizon navigation missions / multi-floor public buildings",
+    "dataFormat": "Per scene: rgb.mp4 + depth.zip + imu.csv + odometry.csv, plus VQA annotations and scene graphs",
+    "year": 2026,
+    "tags": [
+      "视觉导航",
+      "指示牌理解",
+      "无地图导航",
+      "多模态"
+    ],
+    "notes": "CC BY-NC-ND 4.0: non-commercial only, and modified redistributions are not allowed. Collected with a handheld device rather than a real robot, but with a sensor configuration matching mobile robots.",
+    "vlaCompatible": [],
+    "quality": {
+      "collection": "人工采集（真实场景）",
+      "annotation": "人工标注",
+      "realWorld": "真实场景",
+      "hasSplit": true
+    },
+    "usage": {
+      "load": "from huggingface_hub import snapshot_download\nsnapshot_download('NickyZimmerman/SiGNgapore', repo_type='dataset', allow_patterns=['E1/S0/*'])\n# 每场景：rgb.mp4 / depth.zip / imu.csv / odometry.csv，VQA 子目录含 query.json 与 parsing_gt.json",
+      "preprocess": "Organised as E1/S0... scene folders; depth comes as zip archives that must be time-aligned with rgb.mp4; VQA is plain JSON"
+    },
+    "citation": {
+      "bibtex": "@article{zimmerman2026signgapore,\n  title={SiGNgapore - An Interactive Dataset for Sign-based Visual Navigation},\n  author={Zimmerman, Nicky and Loo, Joel and Wang, Zishuo and Hsu, David},\n  year={2026},\n  eprint={2610.09488},\n  archivePrefix={arXiv}\n}",
+      "year": 2026,
+      "venue": "arXiv"
+    },
+    "changelog": [
+      {
+        "date": "2026-12",
+        "text": "Added 2026-12-13 after verifying the arXiv abstract and HuggingFace API metadata (license, gated status, scale)"
+      }
+    ],
+    "standards": [],
+    "qualityScore": 59,
+    "qualityScoreBreakdown": {
+      "scale": 3,
+      "diversity": 8,
+      "annotation": 20,
+      "documentation": 12,
+      "openness": 10,
+      "community": 0
+    },
+    "qualityScoreBasis": {
+      "scale": "有规模描述（量级未明）",
+      "diversity": "2-4 任务/场景",
+      "annotation": "人工标注",
+      "documentation": "论文/加载代码/BibTeX/详细描述",
       "openness": "open",
       "community": "待采集"
     }
